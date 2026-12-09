@@ -1,0 +1,27 @@
+{
+ "name": "Aviral Tripathi",
+ "short_name": "Aviral",
+ "description": "Investment memos, sector theses and tools by Aviral Tripathi.",
+ "start_url": "/",
+ "display": "standalone",
+ "background_color": "#0B1428",
+ "theme_color": "#0B1428",
+ "icons": [
+  {
+   "src": "/shared/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/shared/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/shared/icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
