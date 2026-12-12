@@ -1,53 +1,186 @@
 <!doctype html>
-<html lang="en" data-home="home-a" data-base="site/">
+<html lang="en" class="no-gl landing">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aviral Tripathi, finance student and investing analyst</title>
-<meta name="description" content="Aviral Tripathi studies companies and markets, writes investment memos and sector theses, and builds tools. The Roll: travel along a glass road through time, March 2025 to today, with the pen.">
-<meta name="theme-color" content="#0B1428">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aviral Tripathi</title>
+<meta name="description" content="Aviral Tripathi, final year at IIT Kharagpur. Would I invest? My calls on companies, the tools I build, and my CV.">
+<meta name="theme-color" content="#14213D">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://aviraltripathi.in/">
-<link rel="icon" href="shared/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="shared/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="shared/icons/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta property="og:site_name" content="Aviral Tripathi">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Aviral Tripathi, finance student and investing analyst">
-<meta property="og:description" content="Aviral Tripathi studies companies and markets, writes investment memos and sector theses, and builds tools. The Roll: travel along a glass road through time, March 2025 to today, with the pen.">
+<meta property="og:title" content="Aviral Tripathi">
+<meta property="og:description" content="Aviral Tripathi, final year at IIT Kharagpur. Would I invest? My calls on companies, the tools I build, and my CV.">
 <meta property="og:url" content="https://aviraltripathi.in/">
 <meta property="og:image" content="https://aviraltripathi.in/shared/og/og-home.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Roll: a glass road through time with a coral pen, on Aviral Tripathi&#39;s site">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Aviral Tripathi, finance student and investing analyst">
-<meta name="twitter:description" content="Aviral Tripathi studies companies and markets, writes investment memos and sector theses, and builds tools. The Roll: travel along a glass road through time, March 2025 to today, with the pen.">
-<meta name="twitter:image" content="https://aviraltripathi.in/shared/og/og-home.png">
-<link rel="preload" href="shared/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="shared/look.337b62315f.css">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.remove("no-gl")</script>
+<script src="home.js" defer onerror="document.documentElement.classList.add('no-gl')"></script>
 </head>
-<body class="room home-roll">
-<a class="skip" href="#places">Skip to the places</a>
-<canvas id="world" aria-label="The Roll: a glass road through time, from March 2025 to today. Scroll or drag to drive the pen along it. The five places stand beside the road; their labels open them."></canvas>
-<svg class="leaders" aria-hidden="true"></svg>
-<div class="labels" id="places" role="navigation" aria-label="Places along the road"></div>
-<div class="months" aria-hidden="true"></div>
+<body class="home">
+<a class="skip" href="#main">Skip to the text</a>
 <header class="bar">
-<a class="brand" href="site/about.html">Aviral Tripathi<span class="who">Finance student and investing analyst</span></a>
-<nav class="navpill glass" aria-label="Sections"><a href="site/investing.html">Investing</a><a href="site/writing.html">Writing</a><a href="site/tools.html">Tools</a><a href="site/about.html">About</a><a href="site/contact.html">Contact</a></nav>
-<div class="acts"><button class="round glass menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6h10M3 10h10"/></svg></button></div>
+  <a class="brand" href="#top">Aviral Tripathi</a>
+  <nav class="nav" aria-label="Main">
+    <a href="#investing">Investing</a>
+    <a href="#tools">Tools</a>
+    <a href="cv.html">CV</a>
+    <a href="#hello">Say hello</a>
+  </nav>
 </header>
-<section class="hero">
-<h1>Six rule changes in 13 months, then a thesis and two memos.</h1>
-<p>Aviral Tripathi is a finance student and investing analyst. The road runs from March 2025 to today. Scroll to drive the pen along it.</p>
-<div class="acts2"><a class="btn-coral" href="site/memo-rezolv.html">Read the Rezolv memo <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a><a class="link" href="site/investing.html">All investing work <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
+
+<main id="main">
+<div class="journey">
+<div class="scene" aria-hidden="true"><canvas id="world"></canvas><div class="tag"><b></b><span></span><ol class="marks" hidden></ol></div></div>
+
+<section class="hero" id="top" aria-labelledby="name">
+  <div class="who">
+    <img class="face" src="img/aviral.webp" width="381" height="382" alt="Aviral Tripathi" fetchpriority="high">
+    <div>
+      <h1 id="name">Aviral Tripathi</h1>
+      <p class="lead"><span>Final year at IIT Kharagpur.</span> <span>I write about investing and build AI tools.</span></p>
+      <p class="about">I study civil and financial engineering, and I came to markets through macroeconomics. What I like most is spotting, early, the people who are building something useful. I automate the work and keep the judgement.</p>
+      <p class="go"><a class="btn coral" href="#investing">Read my investment calls</a><a class="btn line" href="cv.html">See my CV</a></p>
+    </div>
+  </div>
+
+  <div class="world">
+    <h2 class="vh">The road so far</h2>
+    <ol class="stops">
+      <li class="stop"><a href="cv.html#education"><span class="logo"><img class="seal" src="logos/iit-cream.webp" width="143" height="160" alt=""><span>IIT Kharagpur</span></span><span class="what">Dual degree, final year</span><span class="when">since 2022</span></a></li>
+      <li class="stop"><a href="cv.html#meta-arth"><span class="logo">Meta-Arth Finserve</span><span class="what">Founder's Office intern</span><span class="when">2024</span></a></li>
+      <li class="stop"><a href="cv.html#axis"><span class="logo"><img src="logos/axis-cream.svg" width="259" height="43" alt="Axis Mutual Fund"></span><span class="what">Portfolio risk intern</span><span class="when">2025</span></a></li>
+      <li class="stop"><a href="cv.html#frm"><span class="logo"><img class="frm" src="logos/frm-cream.webp" width="533" height="160" alt="FRM, Financial Risk Manager"></span><span class="what">Part I, GARP</span><span class="when">2025</span></a></li>
+      <li class="stop"><a href="cv.html#nomura"><span class="logo"><img class="nomura" src="logos/nomura-cream.svg" width="498" height="86" alt="Nomura"></span><span class="what">Global markets intern</span><span class="when">2026</span></a></li>
+      <li class="now" aria-hidden="true"><span>Today</span><span class="hint">Ahead: 39 companies I screened. Scroll to see how I picked one.</span></li>
+    </ol>
+  </div>
+  <figure class="quote" aria-label="A line I keep">
+      <div class="q-body" aria-live="polite">
+        <blockquote><p>You can't connect the dots looking forward; you can only connect them looking backwards.</p></blockquote>
+        <figcaption><span class="by">Steve Jobs</span></figcaption>
+      </div>
+      <button class="another" type="button" hidden><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.8-4.1M13.5 1.8v2.9h-2.9"/></svg>Another line I keep</button>
+    </figure>
 </section>
-<p class="cue" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4"/></svg>Swipe up to drive</p>
-<footer class="foot">
-<p class="now" aria-live="polite"><b id="now-m">Mar 2025</b><span id="now-t">Rezolv: software only</span></p>
-<div class="track"><span>Mar 2025</span><span class="rule" id="rule"><i></i></span><span>Nov 2026, today</span></div>
-<div class="keys"><span>Scroll or</span><button class="key" type="button" data-step="1" aria-label="Drive forward"><svg viewBox="0 0 12 12"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5"/></svg></button><button class="key" type="button" data-step="-1" aria-label="Drive back"><svg viewBox="0 0 12 12"><path d="M10 6H2M5.5 2.5L2 6l3.5 3.5"/></svg></button></div>
-</footer>
-<script src="home-a/app.d9108a6c6a.js" defer></script>
+
+<section class="call" id="call" aria-labelledby="call-h">
+  <div class="pin">
+    <p class="fine"><span>My work as a student, from public sources. Not investment advice.</span> <a class="link skipcall" href="#investing">Skip to my calls</a></p>
+    <div class="words">
+      <h2 id="call-h">How I made one call</h2>
+      <p class="count" aria-hidden="true"><span>1</span> of 4</p>
+      <ol class="steps">
+        <li class="step on"><p class="big">39 companies in one market.</p><p class="small">I mapped one whole market: AI for Indian lenders.</p></li>
+        <li class="step"><p class="big">7 left in the box my thesis bets on.</p><p class="small">Collections and servicing for lenders.</p></li>
+        <li class="step"><p class="big">Each scored 0 to 2 on six criteria.</p><p class="small">The screen ranks DPDzero first.</p><p class="more"><a class="link" href="site/thesis.html#screen">See the six criteria and scores</a></p></li>
+        <li class="step"><p class="big">My memo is on Rezolv. <span class="verdict">Not yet.<svg class="ink" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 30 4, 70 11, 118 5"/></svg></span></p><p class="small">The pick is a judgement, not a score. Rezolv tests the open question in my thesis: can a software licence beat pay-per-outcome?</p><p class="more"><a class="link" href="site/memo-rezolv.html">Read the Rezolv memo</a></p></li>
+      </ol>
+      <div class="tally">
+        <p><b>39</b><span>companies mapped in one market: AI for Indian lenders</span></p>
+        <p><b>7</b><span>left in the box my thesis bets on</span></p>
+        <p><b>1</b><span>memo, on Rezolv. My answer: not yet.</span></p>
+      </div>
+      <p class="why">The screen ranks DPDzero first, so my pick is a judgement, not a score.</p>
+    </div>
+    <div class="tag card" role="group" aria-label="Scores"><div class="head"><div><b></b><span></span></div><button class="close" type="button" aria-label="Close the scores"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div><ol class="marks" hidden></ol></div>
+    <ul class="seven" aria-label="The seven left after the screen">
+      <li><button type="button" aria-pressed="false" aria-describedby="sc-0"><span class="nm">DPDzero</span> <span class="tt">10 of 12</span></button><span class="vh" id="sc-0">Scores, 0 to 2: Runs the collections workflow 2, keeps a record the lender can show rbi 1, covers voice, messages, field and legal steps 2, paid per account or per outcome 2, founders ran a lender or a collections business 1, filed revenue, or a client that confirms use 2.</span></li>
+      <li><button type="button" aria-pressed="false" aria-describedby="sc-1"><span class="nm">Rezolv</span> <span class="tt">9 of 12</span></button><span class="vh" id="sc-1">Scores, 0 to 2: Runs the collections workflow 2, keeps a record the lender can show rbi 2, covers voice, messages, field and legal steps 2, paid per account or per outcome 0, founders ran a lender or a collections business 2, filed revenue, or a client that confirms use 1.</span></li>
+      <li><button type="button" aria-pressed="false" aria-describedby="sc-2"><span class="nm">Credgenics</span> <span class="tt">8 of 12</span></button><span class="vh" id="sc-2">Scores, 0 to 2: Runs the collections workflow 2, keeps a record the lender can show rbi 1, covers voice, messages, field and legal steps 2, paid per account or per outcome 0, founders ran a lender or a collections business 1, filed revenue, or a client that confirms use 2.</span></li>
+      <li><button type="button" aria-pressed="false" aria-describedby="sc-3"><span class="nm">GreyLabs AI</span> <span class="tt">6 of 12</span></button><span class="vh" id="sc-3">Scores, 0 to 2: Runs the collections workflow 0, keeps a record the lender can show rbi 2, covers voice, messages, field and legal steps 1, paid per account or per outcome 0, founders ran a lender or a collections business 1, filed revenue, or a client that confirms use 2.</span></li>
+      <li><button type="button" aria-pressed="false" aria-describedby="sc-4"><span class="nm">SquadStack</span> <span class="tt">6 of 12</span></button><span class="vh" id="sc-4">Scores, 0 to 2: Runs the collections workflow 0, keeps a record the lender can show rbi 2, covers voice, messages, field and legal steps 1, paid per account or per outcome 0, founders ran a lender or a collections business 1, filed revenue, or a client that confirms use 2.</span></li>
+      <li><button type="button" aria-pressed="false" aria-describedby="sc-5"><span class="nm">Convin</span> <span class="tt">6 of 12</span></button><span class="vh" id="sc-5">Scores, 0 to 2: Runs the collections workflow 0, keeps a record the lender can show rbi 2, covers voice, messages, field and legal steps 1, paid per account or per outcome 0, founders ran a lender or a collections business 1, filed revenue, or a client that confirms use 2.</span></li>
+      <li><button type="button" aria-pressed="false" aria-describedby="sc-6"><span class="nm">Skit.ai</span> <span class="tt">6 of 12</span></button><span class="vh" id="sc-6">Scores, 0 to 2: Runs the collections workflow 1, keeps a record the lender can show rbi 2, covers voice, messages, field and legal steps 1, paid per account or per outcome 0, founders ran a lender or a collections business 1, filed revenue, or a client that confirms use 1.</span></li>
+    </ul>
+    <div class="scores">
+      <ol class="crit"><li><b>C1</b> Runs the collections workflow</li><li><b>C2</b> Keeps a record the lender can show RBI</li><li><b>C3</b> Covers voice, messages, field and legal steps</li><li><b>C4</b> Paid per account or per outcome</li><li><b>C5</b> Founders ran a lender or a collections business</li><li><b>C6</b> Filed revenue, or a client that confirms use</li></ol>
+      <div class="table-wrap"><table>
+        <caption class="vh">Screening scores, 0 to 2 on six criteria, from my thesis (30 Sep to 2 Oct 2026, public evidence only)</caption>
+        <thead><tr><th scope="col">Company</th><th scope="col">C1</th><th scope="col">C2</th><th scope="col">C3</th><th scope="col">C4</th><th scope="col">C5</th><th scope="col">C6</th><th scope="col">Total</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">DPDzero</th><td>2</td><td>1</td><td>2</td><td>2</td><td>1</td><td>2</td><td>10</td></tr>
+        <tr class="pick"><th scope="row">Rezolv</th><td>2</td><td>2</td><td>2</td><td>0</td><td>2</td><td>1</td><td>9</td></tr>
+        <tr><th scope="row">Credgenics</th><td>2</td><td>1</td><td>2</td><td>0</td><td>1</td><td>2</td><td>8</td></tr>
+        <tr><th scope="row">GreyLabs AI</th><td>0</td><td>2</td><td>1</td><td>0</td><td>1</td><td>2</td><td>6</td></tr>
+        <tr><th scope="row">SquadStack</th><td>0</td><td>2</td><td>1</td><td>0</td><td>1</td><td>2</td><td>6</td></tr>
+        <tr><th scope="row">Convin</th><td>0</td><td>2</td><td>1</td><td>0</td><td>1</td><td>2</td><td>6</td></tr>
+        <tr><th scope="row">Skit.ai</th><td>1</td><td>2</td><td>1</td><td>0</td><td>1</td><td>1</td><td>6</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Where price terms are not public, C4 is scored 0. My pick, Rezolv, is marked. <a class="link" href="site/thesis.html#screen">The thesis</a></p>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="part" aria-labelledby="investing">
+  <h2 id="investing">Would I invest?</h2>
+  <p class="sub">I pick a company, read what is public about it, and commit to an answer.</p>
+  <div class="calls">
+    <a href="site/memo-rezolv.html">
+      <div><h3>Rezolv</h3><p>Software that helps lenders collect overdue loans</p></div>
+      <div><span class="ans">Not yet</span><p>Its only filed revenue is up to March 2025. I found no later revenue filing and no lender that confirmed using it.</p></div>
+      <span class="kind">Memo, Oct 2026 <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+    </a>
+    <a href="site/memo-famcare.html">
+      <div><h3>FamCare</h3><p>Childcare at home, booked at short notice</p></div>
+      <div><span class="ans">Hold</span><p>First it has to show the service works on the ground.</p></div>
+      <span class="kind">Memo, Nov 2026 <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+    </a>
+    <a href="site/thesis.html">
+      <div><h3>AI for Indian lenders</h3><p>One whole market, 39 companies</p></div>
+      <div><span class="ans">Own the record, not the voice</span><p>AI calls will win the first deals. The lasting money will go to whoever keeps the record the regulator asks to see.</p></div>
+      <span class="kind">Thesis, Oct 2026 <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+    </a>
+    <a href="cv.html#persistent">
+      <div><h3>Persistent Systems</h3><p>What is one share of this IT company worth?</p></div>
+      <div><span class="ans">Rs 5,403 to 5,567</span><p>I valued it four ways, one of them against 15 similar companies.</p></div>
+      <span class="kind">CV summary, 2026 <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+    </a>
+  </div>
+  <p class="note"><span>My work as a student, from public sources. Not investment advice.</span> <a class="link" href="site/investing.html">See the market map and the sums</a></p>
+</section>
+
+<section class="part" aria-labelledby="tools">
+  <h2 id="tools">What I no longer do by hand</h2>
+  <p class="sub">If a machine can do a job as well as I can, I build the machine. These four are for my own use.</p>
+  <div class="tools">
+    <div>
+      <a class="tool on" href="site/verbatim.html"><h3><span class="name">Verbatim</span> <span class="job">Finding what I saved</span></h3><p>It answers from my saved videos and names the clip.</p><img class="shot" src="img/verbatim.webp" width="1200" height="675" alt="" loading="lazy"></a>
+      <a class="tool" href="site/agentos.html"><h3><span class="name">AgentOS</span> <span class="job">Being at my desk</span></h3><p>It takes a task from my phone and does it on my Mac.</p><img class="shot" src="img/agentos.webp" width="1200" height="675" alt="" loading="lazy"></a>
+      <a class="tool" href="site/lifeos.html"><h3><span class="name">Life-OS</span> <span class="job">Remembering</span></h3><p>It answers from my own notes and opens the note.</p><img class="shot" src="img/lifeos.webp" width="1200" height="675" alt="" loading="lazy"></a>
+      <a class="tool" href="site/hora.html"><h3><span class="name">Hora</span> <span class="job">Resisting distraction</span></h3><p>It starts a focus timer and locks the sites I chose.</p><img class="shot" src="img/hora.webp" width="1200" height="675" alt="" loading="lazy"></a>
+      <p class="note">Built with AI. All rights reserved.</p>
+    </div>
+    <div class="film" aria-hidden="true">
+      <img class="on" src="img/verbatim.webp" width="1200" height="675" alt="" loading="lazy">
+      <img src="img/agentos.webp" width="1200" height="675" alt="" loading="lazy">
+      <img src="img/lifeos.webp" width="1200" height="675" alt="" loading="lazy">
+      <img src="img/hora.webp" width="1200" height="675" alt="" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="part hello" aria-labelledby="hello">
+  <div>
+    <h2 id="hello">Bring me a hard problem</h2>
+    <p class="sub">New hardware, health tech, a company nobody has noticed yet. Or a film I should see: I also like world cinema, adventure travel and philosophy.</p>
+    <p class="row"><button class="btn line copy-email" type="button"><span>Copy my email</span></button><span class="vh copy-status" role="status"></span></p>
+  </div>
+  <div class="ways">
+    <a href="https://www.linkedin.com/in/avirall/"><b>LinkedIn</b><span>Message me there</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    <a href="https://github.com/avi-786"><b>GitHub</b><span>My profile</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    <a href="cv.html"><b>My CV</b><span>All of it, and a one-page copy</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+  </div>
+</section>
+</main>
 </body>
 </html>

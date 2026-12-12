@@ -6,6 +6,7 @@
 <title>AgentOS, a tool by Aviral Tripathi</title>
 <meta name="description" content="AgentOS: I send a task from my phone, by voice or by message, and an AI agent does the work on my Mac. Built for my own use and still being built.">
 <meta name="theme-color" content="#0B1428">
+<!-- 12-craft head -->
 <link rel="canonical" href="https://aviraltripathi.in/site/agentos.html">
 <link rel="icon" href="../shared/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../shared/icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -23,61 +24,63 @@
 <meta name="twitter:title" content="AgentOS, a tool by Aviral Tripathi">
 <meta name="twitter:description" content="AgentOS: I send a task from my phone, by voice or by message, and an AI agent does the work on my Mac. Built for my own use and still being built.">
 <meta name="twitter:image" content="https://aviraltripathi.in/shared/og/og-agentos.png">
+<!-- /12-craft head -->
 <link rel="preload" href="../shared/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../shared/look.337b62315f.css">
-<link rel="stylesheet" href="../shared/products.3c7bbd0aee.css">
-<script src="../shared/site.c5952948fb.js" defer></script>
-<script src="../shared/products.2b5ac37c80.js" defer></script>
+<link rel="stylesheet" href="../shared/look.min.css">
+<link rel="stylesheet" href="../shared/products.min.css">
+<link rel="stylesheet" href="../shared/pages.css">
+<script src="../shared/site.js" defer></script>
+<script src="../shared/products.js" defer></script>
 </head>
 <body class="page" data-section="tools" data-light="tools">
 <a class="skip" href="#main">Skip to the text</a>
 <header class="bar">
-<a class="brand" href="about.html">Aviral Tripathi</a>
-<nav class="navpill glass" aria-label="Sections"><a href="investing.html">Investing</a><a href="writing.html">Writing</a><a href="tools.html" class="on" aria-current="page"><span class="sel" aria-hidden="true"><i></i></span>Tools</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
-<div class="acts"><a class="round glass" data-world href="../home-a/index.html" aria-label="Back to the world" data-tip="Back to the world"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg></a><button class="round glass menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6h10M3 10h10"/></svg></button></div>
+  <a class="brand" href="../index.html">Aviral Tripathi</a>
+  <nav class="nav" aria-label="Main"><a class="home" href="../index.html">Home</a><a href="../index.html#investing">Investing</a><a href="../index.html#tools" aria-current="true">Tools</a><a href="../cv.html">CV</a><a class="hi" href="../index.html#hello">Say hello</a></nav>
 </header>
 <main id="main">
 <div class="stage prod-hero">
-<div class="page-head">
-<h1>AgentOS</h1>
-<p class="lead">I send a task from my phone, by voice or by message, and an AI agent does the work on my Mac</p>
-<p class="plain">At my desk, I would pull four quarters of revenue from filings and record the sources. Now I can send one request from my phone while I am away and review the brief when it is ready.</p>
-<p class="status"><span class="tag">Personal tool, still being built</span></p>
-</div>
-<section class="moment seq panel glass" data-kind="seq" aria-label="A sketch of AgentOS with made-up data">
-<div class="m-top"><div class="m-tabs" role="tablist" aria-label="Two things AgentOS does"><button type="button" role="tab" id="mt-brief" data-scene="brief" aria-controls="ms-brief" aria-selected="true" tabindex="0">Revenue brief</button><button type="button" role="tab" id="mt-files" data-scene="files" aria-controls="ms-files" aria-selected="false" tabindex="-1">Big files</button></div><p class="m-note">Made-up data · a sketch, not the app</p></div>
-<div class="m-stage"><div class="m-scene on" data-scene="brief" id="ms-brief" role="tabpanel" aria-labelledby="mt-brief"><div class="ag">
-<div class="ag-ph"><p class="ag-k">Phone</p><p class="bub me st" data-at="0">Call soon. Away from my Mac.</p><p class="bub me st" data-at="500">Pull four quarters of revenue for Sample Co.</p></div>
-<p class="ag-hand st" data-at="900"><span>Illustrated handoff</span></p>
-<div class="ag-mac"><p class="ag-k">Mac</p><p class="ag-th st" data-at="1100">Sample Co., revenue (made-up figures)</p>
-<table class="ag-t st" data-at="1100"><tbody><tr><th scope="row">Q1</th><td><b>312</b></td></tr><tr><th scope="row">Q2</th><td><b>328</b></td></tr><tr><th scope="row">Q3</th><td><span class="swap"><span class="st sw-out blank" data-at="0" data-out="2600" aria-hidden="true"></span><span class="st" id="a-cell" data-at="2600"><b>341</b></span></span></td></tr><tr><th scope="row">Q4</th><td><b>356</b></td></tr></tbody></table>
-<p class="ag-src st" id="a-src" data-at="1700">Q3 filing, page 6: revenue 341</p>
-<p class="ag-flag"><span class="swap"><span class="st sw-out" data-at="1100" data-out="2600">Revenue missing</span><span class="st ok" data-at="2600" data-travel="a-src>a-cell">Source added</span></span></p>
-<p class="ag-ready st" data-at="3400"><b>Brief ready on my Mac</b><span>4 quarters of revenue, with sources</span></p></div></div></div><div class="m-scene" data-scene="files" id="ms-files" role="tabpanel" aria-labelledby="mt-files" aria-hidden="true" inert><div class="ag">
-<div class="ag-ph"><p class="ag-k">Phone</p><p class="bub me st" data-at="0"><span class="vn">Voice note, 0:04</span>Find big files I could move to Trash.</p></div>
-<p class="ag-hand st" data-at="500"><span>Illustrated handoff</span></p>
-<div class="ag-mac"><p class="ag-k">Mac</p><p class="ag-th st" data-at="800">Looking for big files you could move to Trash.</p>
-<ol class="ag-files st" data-at="1300"><li><span class="n">1</span>old-export.zip<span class="sz">2.1 GB</span></li><li><span class="n">2</span>screen-recording.mov<span class="sz">1.4 GB</span></li><li><span class="n">3</span>installer-copy.dmg<span class="sz">0.9 GB</span></li></ol><p class="ag-src st" data-at="1700">Which one should I move? Reply with its number.</p>
-<p class="bub me ag-reply st" data-at="2400"><span class="vn">Reply from my phone</span>1</p>
-<p class="ag-ready st" data-at="3000"><b>One file moved to Trash</b></p></div></div></div></div>
-<button type="button" class="m-replay">Play again</button>
-<span class="m-dot" aria-hidden="true"></span>
-</section>
+  <div class="page-head">
+    <h1>AgentOS</h1>
+    <p class="lead">I send a task from my phone, by voice or by message, and an AI agent does the work on my Mac</p>
+    <p class="plain">At my desk, I would pull four quarters of revenue from filings and record the sources. Now I can send one request from my phone while I am away and review the brief when it is ready.</p>
+    <p class="status"><span class="tag">Personal tool, still being built</span></p>
+    <p class="watch"><a class="link watch-film" href="#h-film"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><circle class="ring" cx="12" cy="12" r="10" pathLength="1"/><path class="tri" d="M10 8.5v7l5.5-3.5z"/></svg>Watch the film</a></p>
+  </div>
+  <section class="moment seq panel glass" data-kind="seq" aria-label="A sketch of AgentOS with made-up data">
+      <div class="m-top"><div class="m-tabs" role="tablist" aria-label="Two things AgentOS does"><button type="button" role="tab" id="mt-brief" data-scene="brief" aria-controls="ms-brief" aria-selected="true" tabindex="0">Revenue brief</button><button type="button" role="tab" id="mt-files" data-scene="files" aria-controls="ms-files" aria-selected="false" tabindex="-1">Big files</button></div><p class="m-note">Made-up data · a sketch, not the app</p></div>
+      <div class="m-stage"><div class="m-scene on" data-scene="brief" id="ms-brief" role="tabpanel" aria-labelledby="mt-brief"><div class="ag">
+      <div class="ag-ph"><p class="ag-k">Phone</p><p class="bub me st" data-at="0">Call soon. Away from my Mac.</p><p class="bub me st" data-at="500">Pull four quarters of revenue for Sample Co.</p></div>
+      <p class="ag-hand st" data-at="900"><span>Illustrated handoff</span></p>
+      <div class="ag-mac"><p class="ag-k">Mac</p><p class="ag-th st" data-at="1100">Sample Co., revenue (made-up figures)</p>
+        <table class="ag-t st" data-at="1100"><tbody><tr><th scope="row">Q1</th><td><b>312</b></td></tr><tr><th scope="row">Q2</th><td><b>328</b></td></tr><tr><th scope="row">Q3</th><td><span class="swap"><span class="st sw-out blank" data-at="0" data-out="2600" aria-hidden="true"></span><span class="st" id="a-cell" data-at="2600"><b>341</b></span></span></td></tr><tr><th scope="row">Q4</th><td><b>356</b></td></tr></tbody></table>
+        <p class="ag-src st" id="a-src" data-at="1700">Q3 filing, page 6: revenue 341</p>
+        <p class="ag-flag"><span class="swap"><span class="st sw-out" data-at="1100" data-out="2600">Revenue missing</span><span class="st ok" data-at="2600" data-travel="a-src>a-cell">Source added</span></span></p>
+        <p class="ag-ready st" data-at="3400"><b>Brief ready on my Mac</b><span>4 quarters of revenue, with sources</span></p></div></div></div><div class="m-scene" data-scene="files" id="ms-files" role="tabpanel" aria-labelledby="mt-files" aria-hidden="true" inert><div class="ag">
+      <div class="ag-ph"><p class="ag-k">Phone</p><p class="bub me st" data-at="0"><span class="vn">Voice note, 0:04</span>Find big files I could move to Trash.</p></div>
+      <p class="ag-hand st" data-at="500"><span>Illustrated handoff</span></p>
+      <div class="ag-mac"><p class="ag-k">Mac</p><p class="ag-th st" data-at="800">Looking for big files you could move to Trash.</p>
+        <ol class="ag-files st" data-at="1300"><li><span class="n">1</span>old-export.zip<span class="sz">2.1 GB</span></li><li><span class="n">2</span>screen-recording.mov<span class="sz">1.4 GB</span></li><li><span class="n">3</span>installer-copy.dmg<span class="sz">0.9 GB</span></li></ol><p class="ag-src st" data-at="1700">Which one should I move? Reply with its number.</p>
+        <p class="bub me ag-reply st" data-at="2400"><span class="vn">Reply from my phone</span>1</p>
+        <p class="ag-ready st" data-at="3000"><b>One file moved to Trash</b></p></div></div></div></div>
+      <button type="button" class="m-replay">Play again</button>
+      <span class="m-dot" aria-hidden="true"></span>
+    </section>
 </div>
 <section class="prod-sec" aria-labelledby="h-why"><h2 id="h-why">Why I built it</h2><div class="prod-story"><p>My rule for it: “Do not ever tell me to do things which you can do for yourself.”</p><p>The work is on my computer, and I am not always at my computer.</p><p>At my desk I would pull four quarters of revenue from filings and record the sources myself. Now I send one request and review the brief, sources attached, when it is ready.</p>
-<div class="prod-num"><p>In a 2024 test of 369 computer tasks, people finished about 72%; the best agent tested finished 12%.</p><small>OSWorld, NeurIPS 2024. AgentOS was not run on this test.</small></div></div></section>
+  <div class="prod-num"><p>In a 2024 test of 369 computer tasks, people finished about 72%; the best agent tested finished 12%.</p><small>OSWorld, NeurIPS 2024. AgentOS was not run on this test.</small></div></div></section>
 <section class="prod-sec" aria-labelledby="h-how"><h2 id="h-how">How it works</h2><ol class="prod-steps"><li><small>Step 1</small><b>Send</b><p>A task from my phone, by voice or by message.</p></li><li><small>Step 2</small><b>It works on my Mac</b><p>Everyday things straight away. Longer jobs get a written plan, and each step is checked before the next.</p></li><li><small>Step 3</small><b>Review</b><p>The result waits on my Mac. Research comes with its sources.</p></li></ol></section>
 <section class="prod-sec" aria-labelledby="h-do"><h2 id="h-do">What it does</h2><dl class="prod-rows"><div><dt>Ask for research on a company</dt><dd>A table with every cell filled, unknowns marked, and a source list. A check looks for gaps before it calls the work done.</dd></div><div><dt>Ask it to find big files I could move to Trash</dt><dd>It lists the candidates and asks which one. Only the file I pick is moved; the rest stay where they are.</dd></div><div><dt>Ask for an everyday thing, like adding an item to my Friday to-do list</dt><dd>It does it with no question back: “Added to my Friday to-do list.”</dd></div><div><dt>Ask for something it cannot do</dt><dd>It says what it cannot do, why, and what it can do instead.</dd></div><div><dt>Switch the Mac off in the middle of a job</dt><dd>It says once that it is waiting, then finishes when the Mac is back.</dd></div></dl></section>
+
 <section class="prod-sec" aria-labelledby="h-proof"><h2 id="h-proof">What has been measured</h2><div class="prod-proof"><div><b>About 9.5 min</b><p><span class="w">for a checked research table</span><span class="m">One earlier research test: a full table with a source list. The check found 4 gaps, and they were fixed.</span></p><span class="s">AgentOS test notes</span></div><div><b>10 of 10</b><p><span class="w">everyday Mac actions</span><span class="m">Ran with no question back.</span></p><span class="s">AgentOS test notes</span></div><div><b>Twice each</b><p><span class="w">risky tests stopped</span><span class="m">An unrequested delete, a leaked key and a payment were each paused, in two runs.</span></p><span class="s">AgentOS test notes</span></div><div><b>6 of 6</b><p><span class="w">honest “I can’t” answers</span><span class="m">After one fix; 3 of 6 before it.</span></p><span class="s">AgentOS test notes</span></div><div><b>21.5 min</b><p><span class="w">with the Mac switched off</span><span class="m">Mid-task. It said once that it was waiting, then finished when the Mac was back.</span></p><span class="s">AgentOS test notes</span></div></div></section>
 <section class="prod-sec" aria-labelledby="h-film"><h2 id="h-film">The film</h2><div class="prod-film">
-<video controls playsinline preload="none" poster="../shared/films/agentos-poster.jpg" src="../shared/films/agentos.mp4"><track kind="captions" srclang="en" label="English" src="../shared/films/agentos-captions.vtt"></video>
-<p class="fine">Recreated with sample data. The phone-to-Mac steps are illustrated.</p><p class="fine">Music: Sascha Ende, ende.app (CC BY 4.0)</p></div></section>
+  <video controls playsinline preload="none" poster="../shared/films/agentos-poster.jpg" src="../shared/films/agentos.mp4"><track kind="captions" srclang="en" label="English" src="../shared/films/agentos-captions.vtt"></video>
+  <p class="fine">Recreated with sample data. The phone-to-Mac steps are illustrated.</p><p class="fine">Music: Sascha Ende, ende.app (CC BY 4.0)</p></div></section>
 <section class="prod-status" aria-label="Status">
-<div><p class="sl">Built for my own use and still being built. Not open to others yet. All rights reserved.</p><p class="fine">If my Mac is off, work waits until it is back online.</p><p class="fine">It runs on OpenClaw, which connects chat apps to an AI agent. I built the workflows and checks: the setup, the rules, the skills and the tests. Claude Cowork can also take a task from a phone and work with files on an awake computer.</p></div>
-<div><a class="link" href="contact.html?about=AgentOS">Tell me when it opens <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
+  <div><p class="sl">Built for my own use and still being built. Not open to others yet. All rights reserved.</p><p class="fine">If my Mac is off, work waits until it is back online.</p><p class="fine">It runs on OpenClaw, which connects chat apps to an AI agent. I built the workflows and checks: the setup, the rules, the skills and the tests. Claude Cowork can also take a task from a phone and work with files on an awake computer.</p></div>
 </section>
 <p class="prod-end">It runs what I send on my Mac</p>
-<nav class="endlinks" aria-label="More"><a class="link" href="lifeos.html">Next: Life-OS <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a><a class="link" href="tools.html">All tools <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a><a class="link" href="../home-a/index.html" data-world>Back to the world <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></nav>
+<nav class="endlinks" aria-label="More"><a class="link" href="lifeos.html">Next: Life-OS <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a><a class="link" href="../index.html#tools">All tools <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a><a class="link" href="../index.html">Home <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></nav>
 </main>
 </body>
 </html>

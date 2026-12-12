@@ -1,0 +1,101 @@
+/* Inner pages: the same top bar as the landing page, over the older page styles (look.min.css, products.min.css). */
+:root { --pad-x: max(96px, calc((100vw - 1248px) / 2)); --bar-h: 84px; --text-2: rgba(244,237,224,.9); --text-3: rgba(244,237,224,.84); }
+@view-transition { navigation: none; }
+.paper h2 { scroll-margin-top: 0; }   /* the page's own scroll offset already clears the bar; two offsets stacked */
+.bar { grid-template-columns: 1fr auto 1fr; }
+.page .bar::before, .bar::before { content: ""; position: absolute; inset: 0 0 -20px 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 220ms ease; -webkit-mask: none; mask: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+  background: linear-gradient(180deg, rgba(9,17,35,.98), rgba(9,17,35,.96) 72%, rgba(9,17,35,0)); }
+.scrolled .bar::before, .page.scrolled .bar::before { opacity: 1; }
+.bar .brand { font-size: 17px; text-shadow: none; padding: 10px 0; }
+.bar .nav { display: flex; gap: 2px; padding: 5px; border-radius: 999px; background: rgba(13,22,44,.5); backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%); border: 1px solid rgba(244,237,224,.22); box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 18px 40px -18px rgba(5,10,24,.55); }
+.bar .nav a { padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 450; line-height: 1.55; color: rgba(244,237,224,.88); transition: background-color 180ms ease, color 180ms ease, transform 140ms cubic-bezier(.23,1,.32,1); }
+.bar .nav a[aria-current] { color: #F4EDE0; background: rgba(244,237,224,.13); }
+.bar .nav .home { display: none; }
+.bar .btn { justify-self: end; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; font-size: 15px; font-weight: 550; white-space: nowrap; background: #FF6B5B; color: #0B1428; transition: transform 140ms cubic-bezier(.23,1,.32,1), background-color 180ms ease; }
+.bar .btn:active, .bar .nav a:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .bar .nav a:hover { color: #F4EDE0; background: rgba(244,237,224,.08); } .bar .btn:hover { background: #ff7d6f; } }
+/* one coral button on a screen: "My CV" in the bar. The page's own buttons stay quiet. */
+.btn-coral { background: transparent; color: inherit; border: 1px solid currentColor; box-shadow: none; }
+.prod-status { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1180px) { :root { --pad-x: 56px; } }
+@media (max-width: 1099px) { :root { --pad-x: 24px; --bar-h: 64px; }
+  .bar { grid-template-columns: 1fr auto; padding: 0 16px 0 14px; } .bar .brand, .bar .nav .hi { display: none; }
+  .bar .nav { justify-self: start; padding: 4px; } .bar .nav a { padding: 10px 13px; } .bar .nav .home { display: block; } .bar .btn { padding: 0 18px; } }
+@media (max-width: 859px) { :root { --pad-x: 20px; } }
+@media (max-width: 359px) { .bar .nav a { padding: 10px 9px; } }
+@media (prefers-reduced-transparency: reduce) { .bar .nav { background: #0E182E; backdrop-filter: none; -webkit-backdrop-filter: none; } }
+@media (prefers-reduced-motion: reduce) { .bar .nav a, .bar .btn { transition: none; } }
+@media (min-width: 861px) { .inv-stage .figs { grid-template-columns: .95fr 1.35fr 1fr; gap: 0 14px; } .inv-stage .figs b { font-size: 20px; } }
+/* job 19-moment part 2: the coral "My CV" left the top bar; CV is a plain item in the pill nav (tools/nav.py). Nothing else changes on the inner pages. */
+.bar { grid-template-columns: 1fr auto 1fr; }
+/* Part 3 (job 19-moment): inner-page fixes and small moments. Appended to shared/pages.css by tools/build.sh. */
+
+/* A3: the phone "On this page" list after the opening summary (thesis and both memos). The side index hides below 861 px; this shows there. */
+.toc { display: none; }
+@media (max-width: 860px) {
+  .toc { display: block; margin: 22px 0 6px; border: 1px solid var(--paper-rule, rgba(20,33,61,.16)); border-radius: 14px; color: var(--on-paper-1); }
+  .toc summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 16px; font-weight: 500; cursor: pointer; list-style: none; }
+  .toc summary::-webkit-details-marker { display: none; }
+  .toc summary .ico { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 200ms var(--ease-out); }
+  .toc[open] summary .ico { transform: rotate(180deg); }
+  .toc ol { list-style: none; margin: 0; padding: 0 16px 8px; }
+  .toc li + li { border-top: 1px solid var(--paper-rule, rgba(20,33,61,.12)); }
+  .toc a { display: flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--on-paper-2); }
+  .toc a:active { color: var(--on-paper-1); }
+}
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) { .toc summary .ico { transition: none; } }
+
+/* B9: Investing on a phone. The thesis sheet is no longer half under the memo sheet: its title, date and link sit in full above it. */
+@media (max-width: 860px) {
+  .desk { min-height: 0; }
+  .sheet.thesis { position: relative; left: auto; right: auto; top: auto; margin: 0 6px 14px 12px; padding: 18px 20px 16px; transform: rotate(1.2deg); }
+  .sheet.thesis .meta { display: block; margin-top: 6px; }
+  .sheet.thesis .tl { display: inline-flex; position: static; margin-top: 12px; min-height: 28px; }
+  .sheet.thesis:hover { transform: rotate(1.2deg); }
+}
+
+/* B5: wide tables on a phone. The line shows only while the table is wider than its box (set by shared/site.js). */
+.scroll-cue { display: flex; align-items: center; gap: 8px; margin: 14px 0 -8px; font-size: 13px; color: var(--on-paper-3); }
+.scroll-cue::after { content: "\2192"; font-size: 15px; line-height: 1; }
+.scroll-cue[hidden] { display: none; }
+.paper .table-wrap:focus-visible { outline: 2px solid var(--navy-900); outline-offset: 3px; border-radius: 6px; }
+
+/* B8 + C2: "Watch the film" under each tool intro. The play circle is drawn three quarters round; on hover or focus the pen closes it
+   (700 ms, the landing's "draw"), and it opens again quickly when the pointer leaves. */
+.watch { margin-top: 14px; }
+.watch-film { gap: 10px; }
+.watch-film .play { width: 24px; height: 24px; flex: none; overflow: visible; }
+.watch-film .ring { fill: none; stroke: var(--coral-500, #FF6B5B); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: .26;
+  transform: rotate(-90deg); transform-origin: 12px 12px; transition: stroke-dashoffset 200ms var(--ease-out); }
+.watch-film .tri { fill: var(--text-1, #F4EDE0); }
+.watch-film:focus-visible .ring { stroke-dashoffset: 0; transition-duration: 700ms; }
+@media (hover: hover) and (pointer: fine) { .watch-film:hover .ring { stroke-dashoffset: 0; transition-duration: 700ms; } }
+.watch-film:active { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) { .watch-film .ring { transition: none; } }
+#h-film { scroll-margin-top: calc(var(--bar-h, 72px) + 20px); }
+
+/* C1: the pen's underline under the memo's verdict word, drawn once in 700 ms when it comes into view (shared/site.js adds .inked). */
+.pen-word { position: relative; white-space: nowrap; }
+.pen-ink { position: absolute; left: -2%; bottom: -.22em; width: 104%; height: .34em; overflow: visible; pointer-events: none; }
+.pen-ink path { fill: none; stroke: var(--coral-500, #FF6B5B); stroke-width: 2.6px; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.pen-word.inked .pen-ink path { stroke-dashoffset: 0; transition: stroke-dashoffset 700ms var(--ease-in-out) 120ms; }
+.pen-word.now .pen-ink path { transition: none; }
+.prod-hero .page-head .watch { order: 3; margin-top: 12px; }   /* on a phone the tool intro is reordered with flex order; the link stays under the tag */
+
+/* Keyboard focus on a tool film: same ring as the rest of the site (see keyRing in pages.js). */
+.kbd video:focus, .kbd video:focus-within { outline: var(--focus-ring); outline-offset: 3px; box-shadow: var(--focus-band); border-radius: 6px; }
+
+/* Part 4, item 1: the memo sheet's fixed figures are the memo case; the small check answers live beside its slider */
+.sheet .case { margin-top: 18px; font-size: var(--fs-meta); color: var(--on-paper-3); }
+.sheet .case + .figs { margin-top: 8px; }
+.check .mini-out { font-size: 14px; line-height: 1.45; color: var(--text-2); }
+.check .mini-out b { color: var(--text-1); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* Part 4, item 3: "Why these marks" under the Screening table */
+.paper .why-marks { margin-top: 10px; }
+.paper .why-marks li { margin-top: 12px; }
+.paper .why-marks li b { color: var(--on-paper-1); font-weight: 600; }
+.paper .why-more { margin-top: 18px; border-top: 1px solid rgba(20,33,61,.12); padding-top: 12px; }
+.paper .why-more summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 550; color: var(--on-paper-1); }
+.paper .why-more summary::marker { color: var(--on-paper-3); }
+.check:has(.mini-out) { gap: 10px; padding-top: 16px; padding-bottom: 16px; }   /* part 4: the live line adds height; the panel still ends above the first-screen fold at 1440x900 */
