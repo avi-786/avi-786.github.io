@@ -1,0 +1,367 @@
+/* ==== shared/system.css, part 1 of 3 (job 21-fix part 14): what a new page needs that the old pages got from look.min.css. Only in the
+   stand-alone shared/system.css; site.css and shared/pages.css already have their own. Then src/shell.css (focus, press, footer) and
+   src/system.css (tokens, type, bar, menu). See out/page-system.md. ==== */
+@font-face { font-family: "Hanken Grotesk"; font-weight: 100 900; font-display: swap; src: url(../fonts/hanken-grotesk-latin.woff2) format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 100 900; font-display: swap; src: url(../fonts/hanken-grotesk-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+:root { --pad-x: max(96px, calc((100vw - 1248px) / 2)); }
+@media (max-width: 1180px) { :root { --pad-x: 56px; } }
+@media (max-width: 1099px) { :root { --pad-x: 24px; } }
+@media (max-width: 859px) { :root { --pad-x: 20px; } }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; color-scheme: dark; scroll-padding-top: calc(var(--bar-h, 84px) + 16px); }
+body { margin: 0; min-height: 100vh; background: #0B1428; color: #F4EDE0; font-family: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+h1, h2, h3, h4, p, figure, blockquote, ul, ol { margin: 0; }
+img, svg, video, canvas { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+.skip { position: fixed; left: 12px; top: -80px; z-index: 60; }
+.skip:focus { top: 12px; }
+/* Shared shell (job 21-fix, part 1: F-S-01, F-S-08 footer, F-C-01, F-C-04, F-E-04, F-M-07).
+   One top bar, one footer, one focus ring, one press, one 44 px tap height. tools/build.sh appends this file last to BOTH
+   site.css (home, CV) and shared/pages.css (memos, thesis, investing, tools, 404), so the two style systems share one set of
+   tokens and these rules win over the older ones. The markup comes from tools/p21_shell.py. */
+:root {
+  --ease-out: cubic-bezier(.23,1,.32,1);
+  --press: .97; --t-press: 120ms; --t-hover: 180ms;
+  --ring-c: #F4EDE0; --ring-ink: #14213D; --ring-w: 2px; --ring-off: 3px;
+  --tap: 44px;
+}
+@media (prefers-reduced-motion: reduce) { :root { --press: 1; } }
+
+/* ---- focus: keyboard focus always shows a ring; mouse focus does not (F-C-01) ---- */
+:focus:not(:focus-visible) { outline: none; }
+:focus-visible { outline: var(--ring-w) solid var(--ring-c); outline-offset: var(--ring-off); border-radius: 8px; }
+.paper :focus-visible, .sheet :focus-visible { outline-color: var(--ring-ink); }
+.sheet:focus-visible { outline-color: var(--ring-c); box-shadow: 0 0 0 var(--ring-off) #0B1428; }   /* a focused sheet's ring sits outside the paper, on the navy, with a navy gap so it never merges with the paper */
+.sheet:focus-within { z-index: 6; }   /* L9-I-01: a focused sheet comes to the front, so its ring is never under the sheet beside it */
+.skip { padding: 12px 18px; border-radius: 999px; background: #F4EDE0; color: #0B1428; font-weight: 550; }
+
+/* ---- press: one token everywhere (F-M-07) ---- */
+.btn, .link { transition: transform var(--t-press) var(--ease-out), background-color var(--t-hover) ease, border-color var(--t-hover) ease, color var(--t-hover) ease, text-decoration-color var(--t-hover) ease; }
+.btn:active, .link:active { transform: scale(var(--press)); opacity: 1; }
+.link { min-height: var(--tap); }   /* F-C-04: every stand-alone link is a 44 px target, on both systems */
+
+/* ---- top bar: moved to src/system.css in part 14 (the old centre pill and its phone rules are gone) ---- */
+/* Guard: at 320 px three home labels (a road stop, the road hint, one story label) run up to 32 px past the screen and widened
+   the page, which pushed the bar's last link off screen. Their own fix is Part 3 (F-H-12) and Part 4; this keeps the page, and
+   so the bar, at screen width meanwhile. */
+html.landing { overflow-x: clip; }
+.dl-phone { display: none; }
+@media (max-width: 759px) { .cvtop .dl-phone { display: block; width: 100%; margin: 0; } .cvtop .dl-phone .btn { min-height: 48px; } }
+
+/* ---- footer (F-S-08): the same on every page ---- */
+.site-foot { position: relative; z-index: 1; margin: 0 var(--pad-x); padding: 20px 0 28px; border-top: 1px solid rgba(244,237,224,.16);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 40px; font-size: 15px; line-height: 1.4; color: rgba(244,237,224,.84); }
+.site-foot p { margin: 0; }
+.site-foot nav { display: flex; flex-wrap: wrap; gap: 0 40px; }
+.site-foot ul { display: flex; flex-wrap: wrap; gap: 0 22px; margin: 0; padding: 0; list-style: none; }
+.site-foot li { margin: 0; padding: 0; }
+.site-foot li::before { content: none; }
+.site-foot a, .site-foot button { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); padding: 0; border: 0; background: none; font: inherit; font-weight: 500; color: #F4EDE0; cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(244,237,224,.32); text-underline-offset: 5px;
+  transition: text-decoration-color var(--t-hover) ease, transform var(--t-press) var(--ease-out); }
+.site-foot a:active, .site-foot button:active { transform: scale(var(--press)); }
+.site-foot .copy-email { min-width: 0; justify-content: flex-start; }   /* the home's big Email button keeps a 222 px minimum; the footer's does not */
+.site-foot .ico { width: 13px; height: 13px; stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; flex: none; opacity: .8; }
+@media (hover: hover) and (pointer: fine) { .site-foot a:hover, .site-foot button:hover { text-decoration-color: currentColor; } }
+@media (max-width: 759px) { .site-foot { flex-direction: column; align-items: flex-start; padding: 16px 0 calc(24px + env(safe-area-inset-bottom)); } .site-foot nav { gap: 0 32px; } .site-foot p { order: 2; padding-top: 6px; } }
+.read .site-foot { grid-column: 1 / -1; }
+
+/* ---- phones: sources and tool tabs (F-C-04) ---- */
+@media (max-width: 760px) {
+  .paper .sources p { line-height: 2; }
+  .paper .sources a { padding-block: 7px; }
+  .m-tabs [role=tab] { min-height: var(--tap); }
+}
+.paper a.solo { display: inline-flex; align-items: center; min-height: var(--tap); }
+@media (prefers-reduced-motion: reduce) { .site-foot a, .site-foot button { transition: none; } }
+
+/* ---- the 404 page, inside the shell ---- */
+.nf { max-width: 40rem; padding: calc(var(--bar-h) + 10vh) var(--pad-x) 72px; }
+.nf h1 { font-size: 56px; font-weight: 300; letter-spacing: -.03em; line-height: 1.08; margin: 0 0 14px; }@media (max-width: 759px) { .nf h1 { font-size: 34px; } }
+.nf p { color: rgba(244,237,224,.9); margin: 0 0 12px; }
+.nf ul { list-style: none; margin: 0; padding: 0; }
+.nf .link { font-size: 17px; text-decoration-color: rgba(244,237,224,.42); }
+
+/* ---- job 21-fix part 5 ---- */
+/* F-C-08: the coral button steps up 1 px and lightens 6% under the pointer; a press still scales (F-M-07) */
+@media (hover: hover) and (pointer: fine) {
+  .btn.coral:hover, header.bar .btn:hover { background: color-mix(in oklab, #FF6B5B 94%, #fff); transform: translateY(-1px); }
+  .btn.coral:hover:active, header.bar .btn:hover:active { transform: scale(var(--press)); }
+}
+@media (prefers-reduced-motion: reduce) { .btn.coral:hover, header.bar .btn:hover { transform: none; } }
+/* decision 9: every Email button opens the mail app and copies the address; a short note beside it says "Copied", or, when the
+   browser blocks copying, points to LinkedIn. The address itself is never printed. */
+.em-wrap { position: relative; display: inline-flex; }
+.copy-note { font-size: 15px; line-height: 1.4; color: var(--text-2, rgba(244,237,224,.9)); opacity: 0; transition: opacity 160ms ease; }
+.copy-note.on { opacity: 1; }
+.em-wrap .copy-note { position: absolute; left: 0; top: calc(100% + 4px); z-index: 2; white-space: nowrap; pointer-events: none; }
+.em-wrap .copy-note.on { pointer-events: auto; }
+.site-foot .em-wrap .copy-note { top: auto; bottom: calc(100% + 2px); }
+.copy-note a { display: inline-flex; align-items: center; min-height: var(--tap, 44px); color: var(--text-1, #F4EDE0); text-decoration: underline; text-underline-offset: 4px; }
+/* part 6 (Codex p5 fix 1): the footer's name line and its phone Email note share one 44 px line. On a phone the note shows there, in
+   place of the name, under every footer link; on wider screens the slot stays empty and the note hangs above the button as before. */
+.sf-tail { display: grid; align-items: center; }
+.sf-tail > * { grid-area: 1 / 1; margin: 0; }
+.site-foot .sf-note { position: static; white-space: normal; opacity: 0; visibility: hidden; }
+.site-foot .sf-note.on { opacity: 1; visibility: visible; }
+@media (max-width: 759px) {
+  .site-foot .sf-tail { order: 2; min-height: var(--tap, 44px); padding-top: 4px; }
+  .site-foot .sf-tail p { padding-top: 0; }
+  .sf-tail:has(.sf-note.on) > p:first-child { visibility: hidden; }
+  .site-foot .sf-note a { min-height: var(--tap, 44px); }
+}
+@media (prefers-reduced-motion: reduce) { .copy-note { transition: none; } }
+/* ==== job 21-fix part 14: the page system (out/page-system.md). Tokens, the type scale, the bar and the full-screen grid menu.
+   Appended LAST to site.css (home, CV) and shared/pages.css (every page in site/), and shipped alone, with the fonts and the shared
+   shell, as shared/system.css for new pages. Work order: jobs/fable/05-menu-names-again/answer.md Part 2 sections 2 to 4. ==== */
+:root {
+  --navy-950: #0B1428; --navy-900: #14213D; --navy-800: #1C2C4F; --cream-100: #F4EDE0; --cream-200: #E9E0CF; --coral-500: #FF6B5B; --coral: #FF6B5B;
+  --text-1: #F4EDE0; --text-2: rgba(244,237,224,.9); --text-3: rgba(244,237,224,.72);
+  --on-paper-1: #14213D; --on-paper-2: rgba(20,33,61,.82); --on-paper-3: rgba(20,33,61,.72);
+  --hairline: rgba(244,237,224,.16); --hairline-strong: rgba(244,237,224,.30);
+  --glass-fill: rgba(13,22,44,.5); --glass-edge: rgba(244,237,224,.22);
+  --glass-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 18px 40px -18px rgba(5,10,24,.55);
+  --ease-out: cubic-bezier(.23,1,.32,1); --press: .97; --t-press: 120ms; --t-hover: 180ms; --tap: 44px;
+  --fs-display: 84px; --fs-title: 56px; --fs-heading: 40px; --fs-subhead: 28px; --fs-lead: 21px; --fs-body: 17px; --fs-small: 15px;
+  --bar-h: 84px;
+}
+@media (max-width: 1023px) { :root { --bar-h: 56px; } }
+@media (max-width: 759px) { :root { --fs-display: 40px; --fs-title: 34px; --fs-heading: 28px; --fs-subhead: 22px; --fs-lead: 18px; } }
+@media (prefers-reduced-motion: reduce) { :root { --press: 1; } }
+
+/* ---- the type scale (Hanken Grotesk; weights 300, 400, 500) ---- */
+.t-display { font-size: var(--fs-display); line-height: 1.05; font-weight: 300; letter-spacing: -.035em; }
+.t-title { font-size: var(--fs-title); line-height: 1.1; font-weight: 300; letter-spacing: -.03em; }
+.t-heading { font-size: var(--fs-heading); line-height: 1.15; font-weight: 400; letter-spacing: -.025em; }
+.t-subhead { font-size: var(--fs-subhead); line-height: 1.25; font-weight: 400; letter-spacing: -.015em; }
+.t-lead { font-size: var(--fs-lead); line-height: 1.45; font-weight: 400; }
+.t-body { font-size: var(--fs-body); line-height: 1.6; font-weight: 400; }
+.t-small { font-size: var(--fs-small); line-height: 1.5; font-weight: 400; }
+.glass { background: var(--glass-fill); -webkit-backdrop-filter: blur(22px) saturate(140%); backdrop-filter: blur(22px) saturate(140%); border: 1px solid var(--glass-edge); box-shadow: var(--glass-shadow); }
+@media (prefers-reduced-transparency: reduce) { .glass { background: #0E182E; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- the bar: name at the left, one glass pill at the right (four places, a hairline, the grid mark and "Menu").
+   Clear at the top of a page; a solid navy band with a hairline after 24 px of scroll (html.bar-solid, src/menu.js). It never hides. ---- */
+header.bar { position: fixed; inset: 0 0 auto 0; z-index: 30; height: var(--bar-h); padding: 0 var(--pad-x); display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  pointer-events: none; background: transparent; border-bottom: 1px solid transparent; transition: background-color 200ms ease, border-color 200ms ease; }
+header.bar > * { pointer-events: auto; }
+html.bar-solid header.bar { background: var(--navy-950); border-bottom-color: var(--hairline); }
+header.bar .brand { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0; font-size: 17px; font-weight: 500; line-height: 1.2; letter-spacing: -.01em; white-space: nowrap;
+  color: var(--text-1); text-decoration: none; opacity: 1; visibility: visible; transition: transform var(--t-press) var(--ease-out); }
+header.bar .brand:active { transform: scale(var(--press)); }
+header.bar .bar-r { display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; }
+header.bar .nav { display: flex; gap: 2px; padding: 0; border: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+header.bar .nav a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 16px; border-radius: 999px; font-size: 17px; font-weight: 400; line-height: 1; white-space: nowrap;
+  color: var(--text-2); text-decoration: none; transition: background-color var(--t-hover) ease, color var(--t-hover) ease, transform var(--t-press) var(--ease-out); }
+header.bar .nav a[aria-current] { color: var(--text-1); background: rgba(244,237,224,.13); }
+header.bar .nav a:active { transform: scale(var(--press)); }
+header.bar .bar-rule { flex: none; width: 1px; height: 24px; margin: 0 8px 0 6px; background: var(--hairline-strong); }
+header.bar .menu-btn { display: inline-flex; align-items: center; gap: 10px; min-height: var(--tap); padding: 0 18px 0 14px; border: 0; border-radius: 999px; background: transparent;
+  font: inherit; font-size: 17px; font-weight: 500; line-height: 1; color: var(--text-1); cursor: pointer; transition: background-color var(--t-hover) ease, transform var(--t-press) var(--ease-out); }
+header.bar .menu-btn:active { transform: scale(var(--press)); }
+header.bar .menu-btn .gm { width: 14px; height: 14px; flex: none; fill: currentColor; }
+header.bar .menu-btn .gm rect { transition: transform 200ms var(--ease-out); transform-box: fill-box; transform-origin: center; }
+header.bar .menu-btn .mb-x { display: none; }
+header.bar .menu-btn[aria-expanded="true"] .mb-o { display: none; }
+header.bar .menu-btn[aria-expanded="true"] .mb-x { display: inline; }
+header.bar .menu-btn[aria-expanded="true"] .gm rect { transform: scale(.6); }
+@media (hover: hover) and (pointer: fine) {
+  header.bar .nav a:hover { color: var(--text-1); background: rgba(244,237,224,.08); }
+  header.bar .menu-btn:hover { background: rgba(244,237,224,.08); }
+}
+/* the CV page's Download sits in its page head now, at every width (the pill holds places only) */
+header.bar .btn { display: none; }
+.dl-phone { display: block; }
+/* under 1024 px: the name on one line at the left, "Menu" at the right, 56 px tall, no links */
+@media (max-width: 1023px) {
+  header.bar { padding: 0 12px 0 20px; }
+  header.bar .nav, header.bar .bar-rule { display: none; }
+  header.bar .bar-r { padding: 2px; }
+  header.bar .menu-btn { min-height: 44px; padding: 0 16px 0 13px; font-size: 17px; }
+}
+@media (max-width: 339px) { header.bar { padding: 0 8px 0 14px; } header.bar .brand { font-size: 17px; } header.bar .menu-btn { padding: 0 13px 0 11px; gap: 8px; } }
+/* the grid open: the bar is its top strip; the four places hide and "Menu" reads "Close" in the same spot */
+html.menu-open header.bar { z-index: 50; background: transparent; border-bottom-color: var(--hairline); }
+html.menu-open header.bar .nav, html.menu-open header.bar .bar-rule { visibility: hidden; }
+html.menu-open header.bar .bar-r { background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.menu-open header.bar .menu-btn { background: rgba(244,237,224,.08); box-shadow: inset 0 0 0 1px var(--hairline-strong); }
+html.menu-open { overflow: hidden; }
+html.menu-open body { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { header.bar, header.bar .nav a, header.bar .menu-btn, header.bar .menu-btn .gm rect { transition: none; } }
+
+/* ---- the grid menu: full screen, the same light behind it dimmed (not flat), hairline rules, large light words, no badges or pills.
+   Nothing is boxed except the small paper sheets. Desktop: left 58% (Investing, About me), right 42% (Projects, CV, Contact). ---- */
+.menu { position: fixed; inset: 0; z-index: 45; height: 100vh; height: 100dvh; overflow: hidden; color: var(--text-1);
+  background: radial-gradient(120% 80% at 75% 20%, rgba(40,54,92,.35), transparent 60%), rgba(9,17,35,.74);
+  -webkit-backdrop-filter: blur(28px) saturate(130%); backdrop-filter: blur(28px) saturate(130%);
+  opacity: 0; transition: opacity 160ms var(--ease-out); }
+.menu.in { opacity: 1; transition: opacity 200ms var(--ease-out); }
+.menu[hidden] { display: none; }
+/* the grid scrolls in its own area under the bar, so nothing slides beneath the name or Close */
+.menu .mscroll { position: absolute; inset: var(--bar-h) 0 0 0; overflow-y: auto; overscroll-behavior: contain; }
+.menu .quick-cv { display: none; }
+@media (max-width: 759px) {
+  .menu .quick-cv { display: flex; align-items: center; gap: 20px; padding: 0 20px; border-bottom: 1px solid var(--hairline); }
+  .menu .quick-cv a, .menu .quick-cv button { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0; border: 0;
+    background: none; font: inherit; font-size: var(--fs-small); color: var(--text-1); cursor: pointer;
+    text-decoration: underline; text-decoration-color: var(--hairline-strong); text-underline-offset: 4px; }
+}
+@media (prefers-reduced-transparency: reduce) { .menu { background: #0B1428; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+/* /choreograph: the panel fades (container); each area is content and rises 10 px (the lead, Investing, 14 px) with gaps that shrink:
+   0, 40, 70, 95, 115 ms, 300 ms each, so all is at rest by 415 ms. Leaving: everything at once in 160 ms. Transitions, so a re-open
+   mid-close turns round from where it is. */
+.menu .cell, .menu .mfoot { opacity: 0; transform: translateY(10px); transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out); }
+.menu .cell.inv { transform: translateY(14px); }
+.menu.in .cell, .menu.in .mfoot { opacity: 1; transform: none; transition: opacity 300ms var(--ease-out) var(--d, 0ms), transform 300ms var(--ease-out) var(--d, 0ms); }
+.menu .cell.inv { --d: 0ms; } .menu .cell.pro { --d: 40ms; } .menu .cell.cvc { --d: 70ms; } .menu .cell.abo { --d: 95ms; } .menu .cell.con, .menu .mfoot { --d: 115ms; }
+@media (prefers-reduced-motion: reduce) {
+  .menu, .menu.in, .menu .cell, .menu .mfoot, .menu.in .cell, .menu.in .mfoot { transition: none; transform: none; }
+}
+.menu .grid { display: grid; grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: "inv pro" "inv cvc" "abo con"; min-height: calc(100dvh - var(--bar-h) - 56px); }
+.menu .cell { position: relative; display: flex; flex-direction: column; padding: 20px 40px 18px var(--pad-x); border-bottom: 1px solid var(--hairline); min-width: 0; }
+.menu .cell.inv { grid-area: inv; } .menu .cell.abo { grid-area: abo; border-bottom: 0; }
+.menu .cell.pro, .menu .cell.cvc, .menu .cell.con { padding: 20px var(--pad-x) 18px 40px; border-left: 1px solid var(--hairline); }
+.menu .cell.pro { grid-area: pro; } .menu .cell.cvc { grid-area: cvc; } .menu .cell.con { grid-area: con; border-bottom: 0; }
+.menu .aw { margin: 0 0 10px; font-size: var(--fs-title); font-weight: 300; line-height: 1.1; letter-spacing: -.035em; }
+.menu .aw a { display: inline-flex; color: var(--text-1); text-decoration: none; transition: color var(--t-hover) ease, opacity var(--t-press) var(--ease-out); }
+.menu .aw a:active { opacity: .72; }
+@media (hover: hover) and (pointer: fine) { .menu .aw a:hover { color: #fff; } }
+.menu .gl { margin: 14px 0 2px; font-size: var(--fs-small); font-weight: 500; line-height: 1.5; color: var(--text-3); }
+.menu .g-row { display: grid; grid-template-columns: 8em minmax(0, 1fr) auto; align-items: baseline; column-gap: 20px; width: 100%; min-height: 48px; padding: 10px 0;
+  border: 0; border-top: 1px solid var(--hairline); background: transparent; font: inherit; color: var(--text-1); text-align: left; text-decoration: none; cursor: pointer;
+  transition: background-color var(--t-hover) ease; }
+.menu .g-row .k { font-size: var(--fs-small); line-height: 1.5; color: var(--text-3); }
+.menu .g-row .v { font-size: var(--fs-lead); line-height: 1.35; letter-spacing: -.01em; color: var(--text-1); transition: color var(--t-hover) ease; }
+.menu .g-row .d { font-size: var(--fs-small); line-height: 1.5; color: var(--text-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.menu .g-row .x { font-size: var(--fs-body); line-height: 1.45; color: var(--text-2); }
+.menu .g-row.pr { grid-template-columns: 6.2em minmax(0, 1fr); }
+.menu a.g-row:active, .menu button.g-row:active { background-color: rgba(244,237,224,.06); }
+@media (hover: hover) and (pointer: fine) { .menu a.g-row:hover, .menu button.g-row:hover { background-color: rgba(244,237,224,.035); } .menu a.g-row:hover .v, .menu button.g-row:hover .v { color: #fff; } }
+/* the inner pages still load the old site's look.min.css, whose menu used the same class names (.cell, .sheets, .g-row, .mfoot):
+   these lines undo what it would add, so the grid is the same on every page */
+.menu .cell { gap: 0; }
+.menu .sheets { display: block; gap: 0; padding: 0; grid-template-columns: none; }
+.menu .g-row { position: static; row-gap: 0; }
+.menu .g-row .v { display: block; flex: none; gap: 0; }
+.menu .g-row .k { min-width: 0; }
+.menu .cell .g-row .k, .menu .cell .g-row .d { display: block; }
+.menu .cell .g-row.pill .k { display: inline-flex; }
+.menu .mfoot { flex-direction: row; gap: 0; }
+.menu .mfoot .esc { display: inline; }
+/* rows of several links (CV: View, Download PDF; Contact: Email, LinkedIn, GitHub) */
+.menu .g-row.multi { display: flex; flex-wrap: wrap; align-items: center; gap: 0 32px; cursor: default; padding: 3px 0; }
+.menu .g-row.multi > a, .menu .g-row.multi button { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); padding: 0; border: 0; background: none; font: inherit;
+  font-size: var(--fs-lead); color: var(--text-1); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-color: rgba(244,237,224,.32); cursor: pointer;
+  transition: text-decoration-color var(--t-hover) ease, transform var(--t-press) var(--ease-out); }
+.menu .g-row.multi .em-wrap { display: inline-flex; }
+.menu .g-row.multi > a:active, .menu .g-row.multi button:active { transform: scale(var(--press)); }
+@media (hover: hover) and (pointer: fine) { .menu .g-row.multi > a:hover, .menu .g-row.multi button:hover { text-decoration-color: currentColor; } }
+.menu .g-row.multi .ico { width: 13px; height: 13px; stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
+.menu .m-note { position: static; min-height: 24px; margin: 4px 0 0; font-size: var(--fs-small); }
+/* Investing's glimpse: two tilted paper sheets beside the word, one private and one public; the front one follows the row pointed at */
+.menu .sheets { position: absolute; top: 10px; right: 40px; width: 268px; height: 96px; pointer-events: none; }
+.menu .msheet { position: absolute; display: flex; flex-direction: column; gap: 2px; width: 176px; padding: 12px 14px 14px; border-radius: 8px; background: var(--cream-100); color: var(--navy-900);
+  text-decoration: none; box-shadow: 0 30px 60px -20px rgba(0,0,0,.55), 0 2px 6px rgba(0,0,0,.18); pointer-events: auto;
+  transition: transform 260ms var(--ease-out), opacity 260ms var(--ease-out); }
+.menu .msheet .h { font-size: 17px; font-weight: 400; line-height: 1.15; letter-spacing: -.02em; }
+.menu .msheet .t { font-size: 15px; color: var(--on-paper-3); }
+.menu .msheet i { display: block; height: 4px; margin-top: 5px; border-radius: 8px; background: rgba(20,33,61,.13); }
+.menu .msheet i:last-child { width: 60%; }
+.menu .msheet.pri { left: 0; top: 10px; transform: rotate(-3deg); z-index: 1; }
+.menu .msheet.pub { right: 0; top: 0; background: var(--cream-200); transform: rotate(2.6deg) translateY(10px); z-index: 1; }
+.menu .msheet.front { z-index: 2; }
+.menu .msheet.pri.front { transform: rotate(-2deg) translateY(-4px); }
+.menu .msheet.pub.front { transform: rotate(1.8deg) translateY(4px); }
+@media (prefers-reduced-motion: reduce) { .menu .msheet { transition: none; } }
+/* About me: his photo at 64 px, the line, My journey, Pill for the day */
+.menu .abo-h { display: flex; align-items: center; gap: 18px; margin-bottom: 6px; }
+.menu .abo-h .aw { margin: 0; }
+.menu .mface { width: 64px; height: 64px; flex: none; border-radius: 50%; object-fit: cover; background: #2a3550; }
+.menu .abo-l { margin: 6px 0 14px; font-size: var(--fs-body); line-height: 1.5; color: var(--text-2); }
+/* CV's glimpse: a small upright paper sheet */
+.menu .cv-h { display: flex; align-items: flex-start; justify-content: space-between; }
+.menu .cvsheet { display: flex; flex-direction: column; gap: 6px; width: 54px; height: 70px; padding: 10px 8px; margin: 4px 4px 0 0; border-radius: 8px; background: var(--cream-100);
+  box-shadow: 0 18px 36px -14px rgba(0,0,0,.6); transform: rotate(-2deg); }
+.menu .cvsheet i { display: block; height: 3px; border-radius: 8px; background: rgba(20,33,61,.18); } .menu .cvsheet i:first-child { width: 70%; height: 4px; background: rgba(20,33,61,.35); } .menu .cvsheet i:last-child { width: 55%; }
+.menu .mfoot { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 var(--pad-x); border-top: 1px solid var(--hairline); font-size: var(--fs-small); color: var(--text-3); }
+@media (pointer: coarse) { .menu .mfoot .esc { display: none; } }
+
+/* ---- Pill for the day (jobs/fable/06-quotes/answer.md): a closed row; a click, tap or Enter opens one line ---- */
+.menu .pill { grid-template-columns: 8em minmax(0, 1fr) auto 16px; }
+.menu .pill .k { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+.menu .pill .cap { display: inline-flex; width: 22px; height: 10px; flex: none; }
+.menu .pill .cap i { flex: 1; border: 1.25px solid currentColor; transition: transform 220ms var(--ease-out); }
+.menu .pill .cap i:first-child { border-radius: 8px 0 0 8px; border-right-width: .6px; }
+.menu .pill .cap i:last-child { border-radius: 0 8px 8px 0; border-left-width: .6px; }
+.menu .pill[aria-expanded="true"] .cap i:first-child { transform: translateX(-2px); }
+.menu .pill[aria-expanded="true"] .cap i:last-child { transform: translateX(2px); }
+.menu .pill .chev { width: 16px; height: 16px; align-self: center; fill: none; stroke: var(--text-2); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 220ms var(--ease-out); }
+.menu .pill[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.menu .pill:active { background-color: rgba(244,237,224,.06); }
+.menu .pill-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 280ms var(--ease-out); }
+.menu .pill-body > div { min-height: 0; overflow: hidden; }
+.menu.pill-open .pill-body { grid-template-rows: 1fr; }
+.menu .pill-q { margin: 0; padding: 4px 0 18px; max-width: 620px; opacity: 0; transform: translateY(10px); transition: opacity 140ms var(--ease-out), transform 140ms var(--ease-out); }
+.menu.pill-open .pill-q { opacity: 1; transform: none; transition: opacity 360ms var(--ease-out) 120ms, transform 360ms var(--ease-out) 120ms; }
+.menu .pill-q blockquote { margin: 0; }
+.menu .pill-q p { margin: 0; font-size: var(--fs-lead); line-height: 1.45; color: var(--text-1); }
+.menu .g-row[data-j] { transition: opacity 200ms var(--ease-out); }
+@media (prefers-reduced-motion: reduce) {
+  .menu .pill-body, .menu .pill-q, .menu.pill-open .pill-q, .menu .pill .cap i, .menu .pill .chev, .menu .g-row[data-j] { transition: none; }
+  .menu .pill .cap i:first-child { transform: translateX(-2px); } .menu .pill .cap i:last-child { transform: translateX(2px); }
+}
+
+/* short desktop windows: area words at 40 px, the sheets hide; with the pill open, My journey steps aside */
+@media (min-width: 1024px) and (max-height: 799px) {
+  .menu .aw { font-size: 40px; margin-bottom: 8px; }
+  .menu .sheets, .menu .cvsheet { display: none; }
+  .menu .cell, .menu .cell.pro, .menu .cell.cvc, .menu .cell.con { padding-top: 12px; padding-bottom: 10px; }
+  .menu .g-row[data-j] .v { font-size: 17px; }
+  .menu .pill-q { padding-bottom: 8px; }
+  .menu .g-row { min-height: 44px; padding: 8px 0; }
+  .menu .gl { margin-top: 4px; }
+  .menu .mfoot { height: 36px; }
+  .menu .abo-l { margin: 2px 0 8px; }
+  .menu.pill-open .g-row[data-j] { display: none; }
+}
+@media (min-width: 1024px) and (max-height: 759px) { .menu .pill-q p { font-size: 17px; } .menu .mface { width: 48px; height: 48px; } }
+@media (min-width: 1024px) and (max-height: 599px) { .menu .pill-wrap { display: none; } }
+
+/* phones and anything under 1024 px: one scrolling column, Investing, Projects, CV, Contact, About me; area words 34 px, rows 48 px;
+   one small sheet beside "Investing"; the first link sits directly under the bar */
+@media (max-width: 1023px) {
+  .menu .grid { display: flex; flex-direction: column; min-height: 0; }
+  .menu .cell, .menu .cell.pro, .menu .cell.cvc, .menu .cell.con, .menu .cell.abo { padding: 16px 20px 14px; border-left: 0; border-bottom: 1px solid var(--hairline); }
+  .menu .cell.inv { order: 1; } .menu .cell.pro { order: 2; } .menu .cell.cvc { order: 3; } .menu .cell.con { order: 4; } .menu .cell.abo { order: 5; border-bottom: 0; }
+  .menu .aw { font-size: 34px; margin-bottom: 6px; }
+  .menu .g-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "k d" "v v"; row-gap: 0; min-height: 48px; padding: 8px 0; }
+  .menu .g-row .k { grid-area: k; } .menu .g-row .v { grid-area: v; font-size: 18px; } .menu .g-row .d { grid-area: d; }
+  .menu .g-row.pr { grid-template-columns: 5.4em minmax(0, 1fr); grid-template-areas: none; align-items: baseline; }
+  .menu .g-row.pr .v, .menu .g-row.pr .x { grid-area: auto; }
+  .menu .g-row.pr .x { font-size: 15px; line-height: 1.4; }
+  .menu .g-row.multi { gap: 0 24px; padding: 2px 0; }
+  .menu .g-row.multi > a, .menu .g-row.multi button { font-size: 18px; }
+  .menu .sheets { top: 14px; right: 20px; width: 128px; height: 74px; }
+  .menu .msheet { width: 128px; padding: 10px 12px; gap: 2px; }
+  .menu .msheet:not(.front) { display: none; }
+  .menu .msheet.front { left: auto; right: 0; top: 0; transform: rotate(2.4deg); }
+  .menu .msheet .h { font-size: 15px; } .menu .msheet .t { font-size: 15px; } .menu .msheet i { display: none; }
+  .menu .cvsheet { width: 40px; height: 52px; padding: 8px 6px; gap: 4px; }
+  .menu .pill { grid-template-columns: minmax(0, 1fr) auto 16px; grid-template-areas: "k d c" "v v v"; }
+  .menu .pill .chev { grid-area: c; } .menu .pill .v { font-size: 18px; }
+  .menu .pill-q { max-width: none; } .menu .pill-q p { font-size: 18px; }
+  .menu .mfoot { height: auto; padding: 16px 20px calc(20px + env(safe-area-inset-bottom)); }
+  .menu .abo-h { gap: 14px; }
+  .menu .mface { width: 56px; height: 56px; }
+}
+@media (max-width: 374px) { .menu .aw { font-size: 34px; } .menu .sheets { width: 112px; } .menu .msheet { width: 112px; } }
+
+/* ---- earlier bar rules this replaces: the ::before bands of the old bar (look.css, p6, p12), the home's hidden name (p11) and the
+   memo's name pill on phones (p6). One rule set now: clear at the top, solid navy after 24 px. ---- */
+header.bar::before, body .bar::before, body.page .bar::before, body[data-paper] .bar::before, body.read[data-paper] .bar::before, body.read.scrolled[data-paper] .bar::before { display: none !important; }
+html.landing header.bar .brand, html.landing:not(.scrolled) header.bar .brand { opacity: 1; visibility: visible; }
+.read header.bar .brand, body.read header.bar .brand { padding: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; text-shadow: none; }

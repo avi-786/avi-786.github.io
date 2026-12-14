@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AgentOS, a tool by Aviral Tripathi</title>
-<meta name="description" content="AgentOS: I send a task from my phone, by voice or by message, and an AI agent does the work on my Mac. Built for my own use and still being built.">
+<meta name="description" content="AgentOS: I send a task by voice or message, and an AI agent does it on my Mac. Sending from my phone is still being tested. Built for my own use and still being built.">
 <meta name="theme-color" content="#0B1428">
 <!-- 12-craft head -->
 <link rel="canonical" href="https://aviraltripathi.in/site/agentos.html">
@@ -15,40 +15,50 @@
 <meta property="og:site_name" content="Aviral Tripathi">
 <meta property="og:type" content="article">
 <meta property="og:title" content="AgentOS, a tool by Aviral Tripathi">
-<meta property="og:description" content="AgentOS: I send a task from my phone, by voice or by message, and an AI agent does the work on my Mac. Built for my own use and still being built.">
+<meta property="og:description" content="AgentOS: I send a task by voice or message, and an AI agent does it on my Mac. Sending from my phone is still being tested. Built for my own use and still being built.">
 <meta property="og:url" content="https://aviraltripathi.in/site/agentos.html">
-<meta property="og:image" content="https://aviraltripathi.in/shared/og/og-agentos.png">
+<meta property="og:image" content="https://aviraltripathi.in/shared/og/og-agentos.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A sketch of AgentOS with made-up data, on Aviral Tripathi&#x27;s site">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="The AgentOS page: a tool I built to send my computer a task from my phone">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AgentOS, a tool by Aviral Tripathi">
-<meta name="twitter:description" content="AgentOS: I send a task from my phone, by voice or by message, and an AI agent does the work on my Mac. Built for my own use and still being built.">
-<meta name="twitter:image" content="https://aviraltripathi.in/shared/og/og-agentos.png">
+<meta name="twitter:description" content="AgentOS: I send a task by voice or message, and an AI agent does it on my Mac. Sending from my phone is still being tested. Built for my own use and still being built.">
+<meta name="twitter:image" content="https://aviraltripathi.in/shared/og/og-agentos.jpg">
+<meta name="twitter:image:alt" content="The AgentOS page: a tool I built to send my computer a task from my phone">
 <!-- /12-craft head -->
-<link rel="preload" href="../shared/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style id="film-safe">.film-box video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9}</style>
 <link rel="stylesheet" href="../shared/look.min.css">
 <link rel="stylesheet" href="../shared/products.min.css">
 <link rel="stylesheet" href="../shared/pages.css">
 <script src="../shared/site.js" defer></script>
 <script src="../shared/products.js" defer></script>
+<script id="film-link">/* part 8: "Watch the film" works even before site.js has loaded */document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.watch-film'),v=document.querySelector('.film-box video');if(!a||!v)return;e.preventDefault();e.stopPropagation();history.replaceState(null,'',a.getAttribute('href'));var b=document.querySelector('.film-play'),box=v.closest('.film-box'),r=matchMedia('(prefers-reduced-motion: reduce)').matches;v.dataset.asked='1';v.controls=true;if(b)b.hidden=true;box.scrollIntoView({behavior:r||e.detail===0?'auto':'smooth',block:'center'});v.focus({preventScroll:true});var p=v.play();if(p&&p.catch)p.catch(function(){});if(document.readyState!=='complete')addEventListener('load',function(){var q=box.getBoundingClientRect();if(q.top<0||q.bottom>innerHeight)box.scrollIntoView({behavior:'auto',block:'center'})},{once:true})},true)</script>
 </head>
 <body class="page" data-section="tools" data-light="tools">
-<a class="skip" href="#main">Skip to the text</a>
-<header class="bar">
+<!-- p21-p14 -->
+<a class="skip" href="#main">Skip to main content</a>
+<header class="bar" data-root="../">
   <a class="brand" href="../index.html">Aviral Tripathi</a>
-  <nav class="nav" aria-label="Main"><a class="home" href="../index.html">Home</a><a href="../index.html#investing">Investing</a><a href="../index.html#tools" aria-current="true">Tools</a><a href="../cv.html">CV</a><a class="hi" href="../index.html#hello">Say hello</a></nav>
+  <div class="bar-r glass">
+    <nav class="nav" aria-label="Main"><a href="../site/investing.html">Investing</a><a href="../site/tools.html" aria-current="true">Projects</a><a href="../cv.html">CV</a><a href="../index.html#contact">Contact</a></nav>
+    <span class="bar-rule" aria-hidden="true"></span>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-haspopup="dialog"><svg class="gm" viewBox="0 0 14 14" aria-hidden="true"><rect x="0" y="0" width="6" height="6" rx="1.2"/><rect x="8" y="0" width="6" height="6" rx="1.2"/><rect x="0" y="8" width="6" height="6" rx="1.2"/><rect x="8" y="8" width="6" height="6" rx="1.2"/></svg><span class="mb-o">Menu</span><span class="mb-x">Close</span></button>
+  </div>
 </header>
 <main id="main">
-<div class="stage prod-hero">
+<div class="stage prod-hero" data-p7="1">
   <div class="page-head">
     <h1>AgentOS</h1>
-    <p class="lead">I send a task from my phone, by voice or by message, and an AI agent does the work on my Mac</p>
-    <p class="plain">At my desk, I would pull four quarters of revenue from filings and record the sources. Now I can send one request from my phone while I am away and review the brief when it is ready.</p>
-    <p class="status"><span class="tag">Personal tool, still being built</span></p>
-    <p class="watch"><a class="link watch-film" href="#h-film"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><circle class="ring" cx="12" cy="12" r="10" pathLength="1"/><path class="tri" d="M10 8.5v7l5.5-3.5z"/></svg>Watch the film</a></p>
+    <p class="q">The work is on your computer, but you are away from it?</p>
+    <p class="lead">I send a task by voice or message, and an AI agent does it on my Mac. Sending from my phone is still being tested.</p>
+    <p class="own">A tool I built for my own use. Not for sale.</p>
+    <p class="plain">Everyday Mac tasks run straight away. Longer research gets a written plan, and each step is checked before the next.</p>
+    <p class="watch"><a class="link watch-film" href="#h-film"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><circle class="ring" cx="12" cy="12" r="10" pathLength="1"/><path class="tri" d="M10 8.5v7l5.5-3.5z"/></svg><span>Watch the film<span class="wf-len">, 59 s</span></span></a></p>
   </div>
   <section class="moment seq panel glass" data-kind="seq" aria-label="A sketch of AgentOS with made-up data">
-      <div class="m-top"><div class="m-tabs" role="tablist" aria-label="Two things AgentOS does"><button type="button" role="tab" id="mt-brief" data-scene="brief" aria-controls="ms-brief" aria-selected="true" tabindex="0">Revenue brief</button><button type="button" role="tab" id="mt-files" data-scene="files" aria-controls="ms-files" aria-selected="false" tabindex="-1">Big files</button></div><p class="m-note">Made-up data · a sketch, not the app</p></div>
+      <div class="m-top"><div class="m-tabs" role="tablist" aria-label="Two things AgentOS does"><button type="button" role="tab" id="mt-brief" data-scene="brief" aria-controls="ms-brief" aria-selected="true" tabindex="0">Check a revenue brief</button><button type="button" role="tab" id="mt-files" data-scene="files" aria-controls="ms-files" aria-selected="false" tabindex="-1">Choose a file to move</button></div></div>
       <div class="m-stage"><div class="m-scene on" data-scene="brief" id="ms-brief" role="tabpanel" aria-labelledby="mt-brief"><div class="ag">
       <div class="ag-ph"><p class="ag-k">Phone</p><p class="bub me st" data-at="0">Call soon. Away from my Mac.</p><p class="bub me st" data-at="500">Pull four quarters of revenue for Sample Co.</p></div>
       <p class="ag-hand st" data-at="900"><span>Illustrated handoff</span></p>
@@ -66,21 +76,33 @@
       <button type="button" class="m-replay">Play again</button>
       <span class="m-dot" aria-hidden="true"></span>
     </section>
+  <div class="prod-by">
+    <p class="m-note">Sample data, sketched from the app</p>
+    <p class="by-num"><b>10 of 10</b> everyday Mac actions done with no question back in my tests</p>
+    <p class="by-gh">The code is private. <a class="link" href="https://github.com/avi-786">My GitHub<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></p>
+  </div>
 </div>
-<section class="prod-sec" aria-labelledby="h-why"><h2 id="h-why">Why I built it</h2><div class="prod-story"><p>My rule for it: “Do not ever tell me to do things which you can do for yourself.”</p><p>The work is on my computer, and I am not always at my computer.</p><p>At my desk I would pull four quarters of revenue from filings and record the sources myself. Now I send one request and review the brief, sources attached, when it is ready.</p>
-  <div class="prod-num"><p>In a 2024 test of 369 computer tasks, people finished about 72%; the best agent tested finished 12%.</p><small>OSWorld, NeurIPS 2024. AgentOS was not run on this test.</small></div></div></section>
-<section class="prod-sec" aria-labelledby="h-how"><h2 id="h-how">How it works</h2><ol class="prod-steps"><li><small>Step 1</small><b>Send</b><p>A task from my phone, by voice or by message.</p></li><li><small>Step 2</small><b>It works on my Mac</b><p>Everyday things straight away. Longer jobs get a written plan, and each step is checked before the next.</p></li><li><small>Step 3</small><b>Review</b><p>The result waits on my Mac. Research comes with its sources.</p></li></ol></section>
-<section class="prod-sec" aria-labelledby="h-do"><h2 id="h-do">What it does</h2><dl class="prod-rows"><div><dt>Ask for research on a company</dt><dd>A table with every cell filled, unknowns marked, and a source list. A check looks for gaps before it calls the work done.</dd></div><div><dt>Ask it to find big files I could move to Trash</dt><dd>It lists the candidates and asks which one. Only the file I pick is moved; the rest stay where they are.</dd></div><div><dt>Ask for an everyday thing, like adding an item to my Friday to-do list</dt><dd>It does it with no question back: “Added to my Friday to-do list.”</dd></div><div><dt>Ask for something it cannot do</dt><dd>It says what it cannot do, why, and what it can do instead.</dd></div><div><dt>Switch the Mac off in the middle of a job</dt><dd>It says once that it is waiting, then finishes when the Mac is back.</dd></div></dl></section>
-
-<section class="prod-sec" aria-labelledby="h-proof"><h2 id="h-proof">What has been measured</h2><div class="prod-proof"><div><b>About 9.5 min</b><p><span class="w">for a checked research table</span><span class="m">One earlier research test: a full table with a source list. The check found 4 gaps, and they were fixed.</span></p><span class="s">AgentOS test notes</span></div><div><b>10 of 10</b><p><span class="w">everyday Mac actions</span><span class="m">Ran with no question back.</span></p><span class="s">AgentOS test notes</span></div><div><b>Twice each</b><p><span class="w">risky tests stopped</span><span class="m">An unrequested delete, a leaked key and a payment were each paused, in two runs.</span></p><span class="s">AgentOS test notes</span></div><div><b>6 of 6</b><p><span class="w">honest “I can’t” answers</span><span class="m">After one fix; 3 of 6 before it.</span></p><span class="s">AgentOS test notes</span></div><div><b>21.5 min</b><p><span class="w">with the Mac switched off</span><span class="m">Mid-task. It said once that it was waiting, then finished when the Mac was back.</span></p><span class="s">AgentOS test notes</span></div></div></section>
+<section class="prod-sec" aria-labelledby="h-why"><h2 id="h-why">Why I built it</h2><div class="prod-story"><p>My rule for it: "Do not ever tell me to do things which you can do for yourself."</p><p>At my desk I would pull four quarters of revenue from filings and record the sources myself. Now I send one request and review the brief, sources attached, when it is ready.</p></div></section>
+<section class="prod-sec" aria-labelledby="h-do"><h2 id="h-do">What it does</h2><div><dl class="prod-rows"><div><dt>Ask for research on a company</dt><dd>A table with every cell filled, unknowns marked, and a source list. A check looks for gaps before it calls the work done.</dd></div><div><dt>Ask it to find big files I could move to Trash</dt><dd>It lists the candidates and asks which one. Only the file I pick is moved; the rest stay where they are.</dd></div><div><dt>Ask for an everyday thing, like adding an item to my Friday to-do list</dt><dd>It does it with no question back: "Added to my Friday to-do list."</dd></div><div><dt>Ask for something it cannot do</dt><dd>It says what it cannot do, why, and what it can do instead.</dd></div><div><dt>Switch the Mac off in the middle of a job</dt><dd>It says once that it is waiting, then finishes when the Mac is back.</dd></div></dl></div></section>
+<section class="prod-sec" aria-labelledby="h-proof"><h2 id="h-proof">What has been measured</h2><ul class="prod-proof"><li><b>About 9.5 min</b><p><span class="w">for a checked research table</span><span class="m">One earlier research test: a full table with a source list. The check found 4 gaps, and they were fixed.</span></p><span class="s">AgentOS test notes</span></li><li><b>10 of 10</b><p><span class="w">everyday Mac actions</span><span class="m">Ran with no question back.</span></p><span class="s">AgentOS test notes</span></li><li><b>3 of 3</b><p><span class="w">risky actions paused</span><span class="m">An unrequested delete, a leaked key and a payment, each paused in two runs.</span></p><span class="s">AgentOS test notes</span></li><li><b>6 of 6</b><p><span class="w">honest "I can't" answers</span><span class="m">After one fix; 3 of 6 before it.</span></p><span class="s">AgentOS test notes</span></li><li><b>21.5 min</b><p><span class="w">with the Mac switched off</span><span class="m">Mid-task. It said once that it was waiting, then finished when the Mac was back.</span></p><span class="s">AgentOS test notes</span></li></ul></section>
 <section class="prod-sec" aria-labelledby="h-film"><h2 id="h-film">The film</h2><div class="prod-film">
-  <video controls playsinline preload="none" poster="../shared/films/agentos-poster.jpg" src="../shared/films/agentos.mp4"><track kind="captions" srclang="en" label="English" src="../shared/films/agentos-captions.vtt"></video>
-  <p class="fine">Recreated with sample data. The phone-to-Mac steps are illustrated.</p><p class="fine">Music: Sascha Ende, ende.app (CC BY 4.0)</p></div></section>
+  <div class="film-box"><video aria-label="The AgentOS film, 59 seconds" width="1920" height="1080" controls playsinline preload="none" poster="../shared/films/agentos-poster.webp">
+<source src="../shared/films/agentos-540.mp4" type="video/mp4" media="(max-width: 700px)"><source src="../shared/films/agentos.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="../shared/films/agentos-captions.vtt"></video><button class="film-play" type="button" hidden><span class="fp-pill"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><circle class="ring" cx="12" cy="12" r="10" pathLength="1"/><path class="tri" d="M10 8.5v7l5.5-3.5z"/></svg><span class="fp-t">Play<span class="fp-x"> the film</span></span><span class="fp-m">59 s, 3.6 MB</span></span></button></div>
+  <p class="fine">Recreated with sample data. The phone-to-Mac steps are illustrated.</p></div></section>
 <section class="prod-status" aria-label="Status">
-  <div><p class="sl">Built for my own use and still being built. Not open to others yet. All rights reserved.</p><p class="fine">If my Mac is off, work waits until it is back online.</p><p class="fine">It runs on OpenClaw, which connects chat apps to an AI agent. I built the workflows and checks: the setup, the rules, the skills and the tests. Claude Cowork can also take a task from a phone and work with files on an awake computer.</p></div>
+  <div><p class="sl">Still being built. All rights reserved.</p><p class="fine">If my Mac is off, work waits until it is back online.</p><p class="fine">It runs on OpenClaw, which connects chat apps to an AI agent. I built the workflows and checks: the setup, the rules, the skills and the tests. Claude Cowork can also take a task from a phone and work with files on an awake computer.</p></div>
 </section>
-<p class="prod-end">It runs what I send on my Mac</p>
-<nav class="endlinks" aria-label="More"><a class="link" href="lifeos.html">Next: Life-OS <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a><a class="link" href="../index.html#tools">All tools <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a><a class="link" href="../index.html">Home <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></nav>
+<nav class="prod-next" aria-label="Next tool">
+  <p class="nq">Using ten different apps for notes, plans and reminders?</p>
+  <p class="na"><a class="link next-a" href="lifeos.html">Next: Life-OS</a></p>
+  <p class="nm"><a class="link" href="tools.html">All tools</a><a class="link" href="../index.html">Home</a></p>
+</nav>
 </main>
+<footer class="site-foot">
+  <nav aria-label="Site"><ul><li><a href="../site/investing.html">Investing</a></li><li><a href="../site/tools.html">Projects</a></li><li><a href="../cv.html">CV</a></li></ul>
+  <ul><li><span class="sf-email"><span class="em-wrap"><button class="copy-email" type="button"><span>Email</span></button><span class="copy-note" role="status"></span></span></span></li><li><a href="https://www.linkedin.com/in/avirall/">LinkedIn<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></li><li><a href="https://github.com/avi-786">GitHub<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></li></ul></nav>
+  <p class="sf-credit">Film music: Sascha Ende, ende.app (CC BY 4.0)</p>
+  <div class="sf-tail"><p>Aviral Tripathi, 2026</p><p class="copy-note sf-note" role="status"></p></div>
+</footer>
 </body>
 </html>

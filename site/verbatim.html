@@ -3,10 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Verbatim, a tool by Aviral Tripathi</title>
-<meta name="description" content="Verbatim: I ask everything I have saved, and the answer names where each point came from. Built for my own use.">
+<title>Verbatim, a project by Aviral Tripathi</title>
+<meta name="description" content="Verbatim: I ask my saved videos a question, and it takes me to the exact second. A tool I built and use myself.">
 <meta name="theme-color" content="#0B1428">
-<!-- 12-craft head -->
 <link rel="canonical" href="https://aviraltripathi.in/site/verbatim.html">
 <link rel="icon" href="../shared/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../shared/icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -14,71 +13,324 @@
 <link rel="manifest" href="../site.webmanifest">
 <meta property="og:site_name" content="Aviral Tripathi">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Verbatim, a tool by Aviral Tripathi">
-<meta property="og:description" content="Verbatim: I ask everything I have saved, and the answer names where each point came from. Built for my own use.">
+<meta property="og:title" content="Verbatim, a project by Aviral Tripathi">
+<meta property="og:description" content="I ask my saved videos a question, and it takes me to the exact second. A tool I built and use myself.">
 <meta property="og:url" content="https://aviraltripathi.in/site/verbatim.html">
-<meta property="og:image" content="https://aviraltripathi.in/shared/og/og-verbatim.png">
+<meta property="og:image" content="https://aviraltripathi.in/shared/og/og-verbatim.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A sketch of Verbatim with made-up data, on Aviral Tripathi&#x27;s site">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="The Verbatim page: a tool I built to ask my saved videos a question">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Verbatim, a tool by Aviral Tripathi">
-<meta name="twitter:description" content="Verbatim: I ask everything I have saved, and the answer names where each point came from. Built for my own use.">
-<meta name="twitter:image" content="https://aviraltripathi.in/shared/og/og-verbatim.png">
-<!-- /12-craft head -->
-<link rel="preload" href="../shared/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../shared/look.min.css">
-<link rel="stylesheet" href="../shared/products.min.css">
-<link rel="stylesheet" href="../shared/pages.css">
+<meta name="twitter:title" content="Verbatim, a project by Aviral Tripathi">
+<meta name="twitter:description" content="I ask my saved videos a question, and it takes me to the exact second. A tool I built and use myself.">
+<meta name="twitter:image" content="https://aviraltripathi.in/shared/og/og-verbatim.jpg">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" href="../fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/system.css">
+<link rel="stylesheet" href="verbatim.css">
 <script src="../shared/site.js" defer></script>
-<script src="../shared/products.js" defer></script>
+<script src="verbatim.js" defer></script>
 </head>
-<body class="page" data-section="tools" data-light="tools">
-<a class="skip" href="#main">Skip to the text</a>
-<header class="bar">
+<body class="page sys vb" data-section="projects" data-light="tools">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="bar" data-root="../">
   <a class="brand" href="../index.html">Aviral Tripathi</a>
-  <nav class="nav" aria-label="Main"><a class="home" href="../index.html">Home</a><a href="../index.html#investing">Investing</a><a href="../index.html#tools" aria-current="true">Tools</a><a href="../cv.html">CV</a><a class="hi" href="../index.html#hello">Say hello</a></nav>
+  <div class="bar-r glass">
+    <nav class="nav" aria-label="Main"><a href="../site/investing.html">Investing</a><a href="../site/tools.html" aria-current="true">Projects</a><a href="../cv.html">CV</a><a href="../index.html#contact">Contact</a></nav>
+    <span class="bar-rule" aria-hidden="true"></span>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-haspopup="dialog"><svg class="gm" viewBox="0 0 14 14" aria-hidden="true"><rect x="0" y="0" width="6" height="6" rx="1.2"/><rect x="8" y="0" width="6" height="6" rx="1.2"/><rect x="0" y="8" width="6" height="6" rx="1.2"/><rect x="8" y="8" width="6" height="6" rx="1.2"/></svg><span class="mb-o">Menu</span><span class="mb-x">Close</span></button>
+  </div>
 </header>
 <main id="main">
-<div class="stage prod-hero">
-  <div class="page-head">
-    <h1>Verbatim</h1>
-    <p class="lead">I ask everything I have saved, and the answer names where each point came from</p>
-    <p class="plain">I ask Verbatim questions about the reels, videos and podcast episodes I have added to my library. It also turns new episodes from shows I follow into a morning memo.</p>
-    <p class="status"><span class="tag">Personal tool</span></p>
-    <p class="watch"><a class="link watch-film" href="#h-film"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><circle class="ring" cx="12" cy="12" r="10" pathLength="1"/><path class="tri" d="M10 8.5v7l5.5-3.5z"/></svg>Watch the film</a></p>
-  </div>
-  <section class="moment panel glass" aria-label="A sketch of Verbatim with made-up data">
-      <div class="m-top"><div class="m-tabs" role="tablist" aria-label="Two things Verbatim does"><button type="button" role="tab" id="mt-ask" data-scene="ask" aria-controls="ms-ask" aria-selected="true" tabindex="0">Ask my library</button><button type="button" role="tab" id="mt-memo" data-scene="memo" aria-controls="ms-memo" aria-selected="false" tabindex="-1">Morning memo</button></div><p class="m-note">Made-up data · a sketch, not the app</p></div>
-      <div class="m-stage">
-        <div class="m-scene on" data-scene="ask" id="ms-ask" role="tabpanel" aria-labelledby="mt-ask">
-          <p class="m-q">How should I close an interview? Which skills go on my résumé?</p>
-          <ol class="m-a"><li>Ask what success looks like in the first 90 days.<button type="button" class="cite" data-src="s1" aria-pressed="true" aria-label="Source 1">[1]</button></li><li>Put the tool you used next to each result it gave.<button type="button" class="cite" data-src="s2" aria-pressed="false" aria-label="Source 2">[2]</button></li></ol>
-          <div class="m-srcs"><div class="m-src on lit" id="s1" style="--at:50%"><span class="th" aria-hidden="true"></span><div><p class="col">Soft skills</p><p class="ti">3 lines to close any interview</p><div class="bar2" aria-hidden="true"><i></i><span class="ph"></span></div><p class="tm">Opens at 0:24 of 0:48</p><p class="cap">…and before you leave, ask what success looks like in the first 90 days.</p></div></div><div class="m-src" id="s2" style="--at:31%"><span class="th" aria-hidden="true"></span><div><p class="col">Career</p><p class="ti">Résumé lines that get read</p><div class="bar2" aria-hidden="true"><i></i><span class="ph"></span></div><p class="tm">Opens at 0:11 of 0:35</p><p class="cap">…name the tool first, then the result it gave you.</p></div></div></div>
-        </div>
-        <div class="m-scene m-memo" data-scene="memo" id="ms-memo" role="tabpanel" aria-labelledby="mt-memo" aria-hidden="true" inert>
-          <p class="k">New episodes from shows I follow</p>
-          <ul class="m-eps"><li>Credit after the rate cut<span>A rates podcast, ep. 41</span></li><li>Who is hiring in sales this quarter<span>A careers podcast, ep. 112</span></li><li>Notes from a retail results season<span>A markets podcast, ep. 230</span></li></ul>
-          <p class="m-ins">My instruction: flag changes in hiring and demand.</p>
-          <div class="m-sheet"><p class="h">My 7 a.m. memo, 2 pages in this example</p><p>Hiring: two shows heard that sales hiring slowed this quarter. <em>[A careers podcast, ep. 112] [A markets podcast, ep. 230]</em></p><p class="nc">Demand: not covered in these episodes.</p></div>
-        </div>
-      </div>
-      <span class="m-dot" aria-hidden="true"></span>
-    </section>
-</div>
-<section class="prod-sec" aria-labelledby="h-why"><h2 id="h-why">Why I built it</h2><div class="prod-story"><p>I had saved about 1,000 Instagram reels to learn from, most of them on AI tools and software projects, and many YouTube videos the same way. Before an interview I needed one of them, on what to say at the end. I would scroll through 50 or 60 and might still not find it.</p><p>For a topic like the GMAT there may be a thousand videos and about ten worth watching. I pick those ten myself, then ask all of them at once instead of watching each one end to end.</p><p>Big banks, brokerages and business podcasters publish podcasts, most of them with the full text published too. I wanted the useful signals in a two or three page memo each morning, not a hundred sources to read every day.</p>
-  <div class="prod-num"><p>9 of 119 saved-video searches returned no results in a 2026 SavedThat sample.</p><small>A small sample from one app&#x27;s search logs. It does not count how many saved videos people lose.</small></div></div></section>
-<section class="prod-sec" aria-labelledby="h-how"><h2 id="h-how">How it works</h2><ol class="prod-steps"><li><small>Step 1</small><b>Save</b><p>Reels from my saved collections, YouTube videos I pick, and podcasts I follow.</p></li><li><small>Step 2</small><b>It gets the words out</b><p>From captions, by listening, or by reading the text on screen.</p></li><li><small>Step 3</small><b>Ask</b><p>One question across all of it. Each point in the answer names its reel, video or episode.</p></li></ol></section>
-<section class="prod-sec" aria-labelledby="h-do"><h2 id="h-do">What it does</h2><dl class="prod-rows"><div><dt>Ask a question in plain words</dt><dd>One answer across the whole library, each point naming its source. If the library does not cover it, it says so.</dd></div><div><dt>Save an instruction once, for example “Flag changes in hiring and demand”</dt><dd>A memo every morning from new episodes of the shows I follow. Each point names its show and episode, and it writes “Not covered in these episodes” where they are silent.</dd></div><div><dt>Pick ten videos on one topic</dt><dd>All ten asked at once. The set can also go to Gemini Notebook (formerly NotebookLM) as sources.</dd></div><div><dt>Paste a link from YouTube, Instagram, TikTok, TED and more</dt><dd>The words of the video: in under a second for public YouTube videos with captions, otherwise it listens and writes them down.</dd></div><div><dt>Add a reel that is only text over music</dt><dd>The words on screen are read, so that reel is searchable too.</dd></div></dl></section>
 
-<section class="prod-sec" aria-labelledby="h-proof"><h2 id="h-proof">What has been measured</h2><div class="prod-proof"><div><b>570</b><p><span class="w">videos in the test library</span><span class="m">It has been run on a real collection, not three demo clips.</span></p><span class="s">Verbatim README</span></div><div><b>29 of 30</b><p><span class="w">parts answered right</span><span class="m">20 hard questions, split into 30 parts. One run, so one part either way is noise.</span></p><span class="s">Verbatim answer benchmark</span></div><div><b>About 6 min</b><p><span class="w">to write out an hour of talk</span><span class="m">On an M1 Pro Mac, about 11 times real speed, when a video has no captions.</span></p><span class="s">Verbatim guide</span></div><div><b>12</b><p><span class="w">frame fingerprints per reel</span><span class="m">A reposted reel is spotted and written out once, so five accounts posting it count as one.</span></p><span class="s">Verbatim architecture notes</span></div><div><b>A few cents</b><p><span class="w">my benchmark cost per answer</span><span class="m">$0.04 to $0.16 a question in the benchmark.</span></p><span class="s">Verbatim answer benchmark</span></div></div></section>
-<section class="prod-sec" aria-labelledby="h-film"><h2 id="h-film">The film</h2><div class="prod-film">
-  <video controls playsinline preload="none" poster="../shared/films/verbatim-poster.jpg" src="../shared/films/verbatim.mp4"><track kind="captions" srclang="en" label="English" src="../shared/films/verbatim-captions.vtt"></video>
-  <p class="fine">My video library: I ask everything I have saved, and the answer names its source. Screens rebuilt with sample data.</p><p class="fine">Music: Sascha Ende, ende.app (CC BY 4.0)</p></div></section>
-<section class="prod-status" aria-label="Status">
-  <div><p class="sl">Built for my own use. Not open to others yet. All rights reserved.</p><p class="fine">Library stored on my Mac. OpenAI receives the words to summarise and answer.</p><p class="fine">SavedThat and Gemini Notebook do parts of this too. What I built is one library for my saved reels, the video sets I pick and the shows I follow, and a memo written to my own instruction.</p></div>
+<!-- 1. First screen: name, his question, the one sentence, the status line, the film -->
+<section class="vb-top w" aria-labelledby="vb-name">
+  <div class="vb-intro">
+    <h1 id="vb-name" class="t-title">Verbatim</h1>
+    <p class="vb-q t-subhead">Saved hundreds of reels and cannot find the one you need?</p>
+    <p class="vb-one t-lead">I ask my saved videos a question, and it takes me to the exact <span class="nw">second.<a class="chip" href="#c1" aria-label="Source 1">1</a></span></p>
+    <p class="vb-status">I use it myself. It is not open to others yet.</p>
+  </div>
+  <figure class="vb-film">
+    <div class="film">
+      <video id="vb-video" width="1920" height="1080" playsinline preload="none" poster="verbatim-poster.webp" aria-label="The Verbatim film, 59 seconds, with music and no voice">
+        <source src="../shared/films/verbatim-540.mp4" type="video/mp4" media="(max-width: 700px)">
+        <source src="../shared/films/verbatim.mp4" type="video/mp4">
+        <track kind="captions" srclang="en" label="English" src="../shared/films/verbatim-captions.vtt">
+      </video>
+      <button class="film-play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4l8.4-5.2z"/></svg><span>Play the film, 59 seconds</span></button>
+    </div>
+    <figcaption>
+      <span>With music, no voice. The film and every screen on this page use sample data.</span>
+      <span class="vb-credit">Film music: Sascha Ende, ende.app (CC BY 4.0)</span>
+    </figcaption>
+  </figure>
 </section>
-<p class="prod-end">It answers from what I saved</p>
-<nav class="endlinks" aria-label="More"><a class="link" href="agentos.html">Next: AgentOS <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a><a class="link" href="../index.html#tools">All tools <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a><a class="link" href="../index.html">Home <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></nav>
+
+<!-- 2. The pile and the moment -->
+<section class="vb-pile w" id="pile" aria-labelledby="h-pile">
+  <div class="vb-why">
+    <h2 id="h-pile" class="t-heading">Before an interview, I needed one reel out of about <span class="nw">1,000<a class="chip" href="#c2" aria-label="Source 2">2</a></span></h2>
+    <p>It was the one about what to say at the end. Finding it went like this:</p>
+    <ol class="vb-steps">
+      <li>I saved reels and YouTube videos whenever they looked useful.</li>
+      <li>Later, I remembered a tip from one of them.</li>
+      <li>I opened my saved collection and scrolled through 50 or 60.</li>
+      <li>Sometimes I still left without the answer.</li>
+    </ol>
+  </div>
+
+  <div class="stage" id="stage" aria-label="A sketch of Verbatim with sample data">
+    <div class="field" id="field">
+      <canvas id="tiles" aria-hidden="true"></canvas>
+      <div class="sweep" aria-hidden="true"></div>
+      <div class="reel" id="reel" aria-hidden="true"><span class="reel-head"></span></div>
+      <div class="clip" id="clip" hidden>
+        <p class="clip-k">Soft skills</p>
+        <p class="clip-t">3 lines to close any interview</p>
+        <div class="clip-bar" aria-hidden="true"><span class="clip-fill"></span><span class="clip-head"></span></div>
+        <p class="clip-time"><span id="clip-now">0:24</span> of 0:48</p>
+        <p class="clip-line"><span>…and before you leave, ask what success looks like in the first 90 days.</span></p>
+      </div>
+    </div>
+    <div class="askbar">
+      <p class="askq" id="askq" aria-label="Question">How should I close an interview?</p>
+      <button class="btn-ask" id="ask" type="button">Ask</button>
+    </div>
+    <div class="answer" id="answer" aria-live="polite"><p class="field-cap">1,000 tiles, one for each saved reel</p></div>
+    <div class="after">
+      <button class="btn-ask" id="ask2" type="button" hidden>Ask something I never saved</button>
+      <button class="btn-quiet" id="again" type="button" hidden>Start again</button>
+    </div>
+  </div>
+
+  <div class="vb-now">
+    <h3 class="t-subhead">Now I ask instead of scrolling</h3>
+    <p>It finds the line, shows where it came from, and opens the reel at that second. An answer takes about 14 seconds in my <span class="nw">benchmark.<a class="chip" href="#c3" aria-label="Source 3">3</a></span></p>
+    <p class="quiet">The small numbers open the source for each claim.</p>
+    <p class="vb-refuse" id="refuse">When nothing I saved covers a question, it says so instead of guessing. In my test it did that 7 times out of <span class="nw">7.<a class="chip" href="#c4" aria-label="Source 4">4</a></span></p>
+  </div>
+</section>
+
+<!-- 3. Two more ways -->
+<section class="vb-ways w" aria-labelledby="h-ways">
+  <h2 id="h-ways" class="t-heading">Two more ways I use it</h2>
+  <p class="vb-sub t-lead">It also works on lectures and podcasts.</p>
+
+  <div class="way">
+    <div class="way-text">
+      <h3 class="t-subhead">Learn a topic from videos I pick</h3>
+      <ul class="pts">
+        <li>I put the few videos worth watching in a notebook and ask them all at once, including where they disagree and what none of them <span class="nw">covers.<a class="chip" href="#c5" aria-label="Source 5">5</a></span></li>
+        <li>Learn spots the same reel posted twice and pulls out the ideas and what to know first. Each day it offers one thing to learn, with a condition for when it counts as <span class="nw">done.<a class="chip" href="#c6" aria-label="Source 6">6</a></span></li>
+      </ul>
+    </div>
+    <div class="paper today" id="today" aria-label="Sample Learn card">
+      <p class="pp-k">Today</p>
+      <p class="pp-t">Closing an interview</p>
+      <div class="dupe" aria-hidden="true"><span class="r r1"></span><span class="r r2"></span><span class="r r3"></span><span class="r r4"></span></div>
+      <p class="pp-s">From 4 saved reels. Two are the same video, so it counts 3.</p>
+      <dl class="pp-dl">
+        <div><dt>Know first</dt><dd>What the role needs in its first 90 days</dd></div>
+        <div><dt>Done when</dt><dd>I can say the three closing lines without notes</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="way">
+    <div class="way-text">
+      <h3 class="t-subhead">Keep up with the shows I follow</h3>
+      <p class="big"><span class="t-heading">331.5 hours</span> of new episodes in 30 days from the shows on my list. That is about 11 hours a <span class="nw">day.<a class="chip" href="#c7" aria-label="Source 7">7</a></span></p>
+      <ul class="pts">
+        <li>It fetches each new episode's words with their times and who is speaking, and leaves out the ads where it <span class="nw">can.<a class="chip" href="#c8" aria-label="Source 8">8</a></span></li>
+        <li>I save an instruction once. On a schedule it writes a memo from the new episodes, cites each point, and emails it to <span class="nw">me.<a class="chip" href="#c9" aria-label="Source 9">9</a></span></li>
+      </ul>
+    </div>
+    <div class="paper memo" aria-label="Sample memo">
+      <p class="pp-k">Instruction</p>
+      <p class="pp-t">Flag changes in hiring and demand</p>
+      <p class="pp-line">Hiring: two shows heard that sales hiring slowed this quarter. <span class="cite">A careers podcast, ep. 112</span> <span class="cite">A markets podcast, ep. 230</span></p>
+      <p class="pp-line">Demand: not covered in these episodes.</p>
+      <span class="pp-rule" aria-hidden="true"></span><span class="pp-rule s" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+<!-- 4. How it is built -->
+<section class="vb-built w" id="built" aria-labelledby="h-built">
+  <h2 id="h-built" class="t-heading">How it is built</h2>
+  <p class="vb-sub t-lead">What happens when a video has no captions? Follow one video from the link I paste to the answer I read.</p>
+
+  <figure class="map" id="map" aria-label="How one video travels through Verbatim">
+    <div class="ext ext-in"><p class="x1">Video sites</p><p class="x2">yt-dlp and FFmpeg fetch the media</p></div>
+    <div class="ext ext-out"><p class="x1">OpenAI</p><p class="x2">Gets only the text needed to summarise, search and answer. The library and its index stay on my <span class="nw">Mac.<a class="chip" href="#c10" aria-label="Source 10">10</a></span></p></div>
+    <div class="mac">
+      <p class="mac-k">My Mac</p>
+      <div class="track" aria-hidden="true"><span class="dot" id="dot"></span></div>
+      <ol class="stations">
+        <li><span class="n">1</span><p class="s1">I paste a link</p><p class="s2">The Mac app or the browser. A local FastAPI service puts the job in a queue (Redis and Celery).</p></li>
+        <li><span class="n">2</span><p class="s1">It gets the words</p><p class="s2">If a video has captions, it reads them. If not, it listens and writes down what is said (MLX Whisper). If a reel is only text over music, it reads the text on <span class="nw">screen.<a class="chip" href="#c11" aria-label="Source 11">11</a></span></p><p class="s3">A one-hour lecture, written out on my Mac, was ready to ask in 5 <span class="nw">minutes.<a class="chip" href="#c12" aria-label="Source 12">12</a></span></p></li>
+        <li><span class="n">3</span><p class="s1">It files them with their times</p><p class="s2">Summaries, key facts and labels. Timed passages in PostgreSQL, searchable by keyword and by meaning (pgvector).</p></li>
+        <li><span class="n">4</span><p class="s1">I ask</p><p class="s2">Keyword and meaning search, then reranking. Or a deeper search that starts from the summaries.</p></li>
+        <li><span class="n">5</span><p class="s1">It answers, with the second</p><p class="s2">Each point cites its passage, and the link opens the source at that time.</p></li>
+      </ol>
+    </div>
+  </figure>
+
+
+  <h3 class="t-subhead h-choices">Three choices, and what each costs</h3>
+  <div class="choices">
+    <div class="choice"><p class="c-t">Read words that already exist before listening.</p><p><span class="c-k">Why</span> Captions take almost no computing, so the quick route and the heavy one fill the same index.</p><p><span class="c-k">Cost</span> Results still depend on the site, the language and the sound.</p></div>
+    <div class="choice"><p class="c-t">Keep the time and the source on every passage.</p><p><span class="c-k">Why</span> Any answer can be checked in its place in the video.</p><p><span class="c-k">Cost</span> On some sites the link cannot jump to the second, so I read the timed text in Verbatim instead.</p></div>
+    <div class="choice"><p class="c-t">Give podcasts their own worker and save my instructions.</p><p><span class="c-k">Why</span> A schedule can write the same kind of memo each time new episodes arrive.</p><p><span class="c-k">Cost</span> One more background service on my Mac.</p></div>
+  </div>
+
+  <div class="stack-wrap">
+    <h3 class="t-subhead">Built with</h3>
+    <dl class="stack">
+      <div><dt>Mac app</dt><dd>Swift</dd></div>
+      <div><dt>Screens</dt><dd>React, TypeScript, Vite</dd></div>
+      <div><dt>Service</dt><dd>Python, FastAPI</dd></div>
+      <div><dt>Background jobs</dt><dd>Redis, Celery</dd></div>
+      <div><dt>Library</dt><dd>PostgreSQL with pgvector</dd></div>
+      <div><dt>Fetching media</dt><dd>yt-dlp, FFmpeg</dd></div>
+      <div><dt>Speech to text</dt><dd>MLX Whisper, Parakeet, Qwen3-ASR</dd></div>
+      <div><dt>Summaries and answers</dt><dd>OpenAI models</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 5. Proof -->
+<section class="vb-proof w" aria-labelledby="h-proof">
+  <h2 id="h-proof" class="t-heading">Does it get things right?</h2>
+  <p class="vb-sub t-lead">I tested eight ways of answering. The results are <span class="nw">below.<a class="chip" href="#c13" aria-label="Source 13">13</a></span></p>
+  <div class="bigs">
+    <div class="bign"><p class="t-title">29 of 30</p><p>I wrote 20 questions that asked for 30 separate things. It got 29 right, and nothing was marked as made <span class="nw">up.<a class="chip" href="#c13" aria-label="Source 13">13</a></span></p><p class="quiet">Each engine ran once, so a gap of one means little.</p></div>
+    <div class="bign"><p class="t-title">7 of 7</p><p>Seven of those things were not in my library. Each time, it said <span class="nw">so.<a class="chip" href="#c4" aria-label="Source 4">4</a></span></p></div>
+  </div>
+  <p class="honest t-lead">One add-on engine, LightRAG, scored 30 of 30 and answered in half the time. I can switch to <span class="nw">it.<a class="chip" href="#c14" aria-label="Source 14">14</a></span></p>
+
+  <div class="tables">
+    <figure class="tbl">
+      <figcaption>All eight engines, one run each, 13 October 2026</figcaption>
+      <div class="tbl-scroll">
+      <table>
+        <thead><tr><th scope="col">Engine</th><th scope="col" class="num">Right, of 30</th><th scope="col" class="num">Seconds</th><th scope="col" class="num">Cost</th></tr></thead>
+        <tbody>
+          <tr class="mine"><th scope="row">Built-in quick</th><td class="num"><span class="bar" style="--v:29"></span>29</td><td class="num">14.2</td><td class="num">$0.16</td></tr>
+          <tr><th scope="row">Built-in deep</th><td class="num"><span class="bar" style="--v:27.5"></span>27 to 28</td><td class="num">22.1 to 23.3</td><td class="num">$0.05 to $0.06</td></tr>
+          <tr><th scope="row">LightRAG</th><td class="num"><span class="bar" style="--v:30"></span>30</td><td class="num">7.0</td><td class="num">$0.14</td></tr>
+          <tr><th scope="row">LangGraph</th><td class="num"><span class="bar" style="--v:27"></span>27</td><td class="num">11.4</td><td class="num">$0.11</td></tr>
+          <tr><th scope="row">Haystack</th><td class="num"><span class="bar" style="--v:26"></span>26</td><td class="num">7.4</td><td class="num">$0.04</td></tr>
+          <tr><th scope="row">LlamaIndex agent</th><td class="num"><span class="bar" style="--v:26"></span>26</td><td class="num">8.5</td><td class="num">$0.05</td></tr>
+          <tr><th scope="row">LlamaIndex graph</th><td class="num"><span class="bar" style="--v:23"></span>23</td><td class="num">8.6</td><td class="num">not recorded</td></tr>
+          <tr><th scope="row">GraphRAG, local</th><td class="num"><span class="bar" style="--v:24"></span>24</td><td class="num">13.5</td><td class="num">not recorded</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">"Right" counts a part answered correctly, or correctly said to be missing. Seconds is the median time to answer. Cost is what the models charged for one question.</p>
+    </figure>
+
+    <figure class="chart" id="chart">
+      <figcaption>Finding the right <span class="nw">passage<a class="chip" href="#c15" aria-label="Source 15">15</a></span></figcaption>
+      <p class="note">On a separate test where I knew which passage held each answer: how often it came first, and how often it was in the top five.</p>
+      <div class="legend" aria-hidden="true"><span class="k1">First</span><span class="k2">Top five</span></div>
+      <dl class="bars">
+        <div><dt>Keyword</dt><dd><span class="bv">40% first, 60% top five</span><span class="b b1" style="--v:40"></span><span class="b b2" style="--v:60"></span></dd></div>
+        <div><dt>Meaning</dt><dd><span class="bv">80% first, 92% top five</span><span class="b b1" style="--v:80"></span><span class="b b2" style="--v:92"></span></dd></div>
+        <div><dt>Both</dt><dd><span class="bv">62% first, 88% top five</span><span class="b b1" style="--v:62"></span><span class="b b2" style="--v:88"></span></dd></div>
+        <div class="mine"><dt>Both, then reranked</dt><dd><span class="bv">85% first, 100% top five</span><span class="b b1" style="--v:85"></span><span class="b b2" style="--v:100"></span></dd></div>
+      </dl>
+      <p class="note">That is why it searches both ways and then reranks. In a separate test, reranking added about 5.5 seconds a question.</p>
+    </figure>
+  </div>
+
+  <p class="speech">Writing down English speech, the best of the four models I tried got about 6.6 words in 100 wrong. For Hindi read aloud the best got 17 in 100 wrong, and I have no Hinglish score <span class="nw">yet.<a class="chip" href="#c16" aria-label="Source 16">16</a></span></p>
+</section>
+
+<!-- 6. Status -->
+<section class="vb-status-board w" aria-labelledby="h-status">
+  <h2 id="h-status" class="t-heading">What works, and what is next</h2>
+  <div class="board">
+    <div class="col">
+      <h3 class="t-lead">Works</h3>
+      <ul>
+        <li>Ask, with every point cited, and "not in my library" when that is <span class="nw">true.<a class="chip" href="#c4" aria-label="Source 4">4</a></span></li>
+        <li>Adding links, files and folders, and exporting the <span class="nw">library.<a class="chip" href="#c17" aria-label="Source 17">17</a></span></li>
+        <li>Notebooks, Learn, and podcast memos on a schedule. The first automatic memo went out on 10 <span class="nw">December.<a class="chip" href="#c9" aria-label="Source 9">9</a></span></li>
+        <li>Starting or stopping everything from the Mac app in about 5 seconds, after the first <span class="nw">launch.<a class="chip" href="#c18" aria-label="Source 18">18</a></span></li>
+        <li>In part, and only when I am signed in: my saved Instagram collections, and sending a set to Gemini <span class="nw">Notebook.<a class="chip" href="#c19" aria-label="Source 19">19</a></span></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3 class="t-lead">Testing now</h3>
+      <ul>
+        <li>The Word copy on an automatic memo. This closes when the next scheduled memo arrives with it <span class="nw">attached.<a class="chip" href="#c9" aria-label="Source 9">9</a></span></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3 class="t-lead">Next</h3>
+      <ul>
+        <li>A stopwatch test against doing it by hand.</li>
+        <li>Scored tests of Hindi, Hinglish and who said <span class="nw">what.<a class="chip" href="#c16" aria-label="Source 16">16</a></span></li>
+        <li>A score for RAGFlow, a ninth <span class="nw">engine.<a class="chip" href="#c13" aria-label="Source 13">13</a></span></li>
+        <li>Episodes with no feed and no published transcript.</li>
+        <li>GraphRAG that handles a deleted video without a full rebuild.</li>
+        <li>Opening it to others. There is no date yet.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="t-subhead h-others">Others do parts of this</h3>
+  <dl class="others">
+    <div><dt>SavedThat</dt><dd>Searches inside saved videos and shows the matching second.</dd></div>
+    <div><dt>Gemini Notebook</dt><dd>Answers from the files and links you give it. Verbatim can send it a set.</dd></div>
+    <div><dt>Snipd</dt><dd>Gives podcast transcripts, summaries and search across shows.</dd></div>
+  </dl>
+  <p class="wanted">What I wanted was all of it in one library on my Mac: my saved reels, the videos I pick and the shows I follow, with a Learn queue and memos written to my instruction.</p>
+  <p class="rights">All rights reserved. The code is private.</p>
+</section>
+
+<!-- 7. Sources -->
+<section class="vb-sources w" aria-label="Sources">
+  <details id="sources" open>
+    <summary><span class="t-lead">Where each claim comes from</span><span class="cnt">19 notes</span></summary>
+    <ol class="src">
+      <li id="c1">The answer links each point to its passage. Where the site accepts a time in the link, it opens at that second; elsewhere I read the timed text in Verbatim. From the app's code and my live checks.</li>
+      <li id="c2">About 1,000 is my own count of my saved reels. The 50 or 60 is how many I remember scrolling through. Both are from memory, not measured.</li>
+      <li id="c3">The median for my built-in quick engine in my benchmark of 13 October 2026. Checks in September 2026 took 13 to 21 seconds.</li>
+      <li id="c4">Benchmark of 13 October 2026. Seven parts of my questions asked for things not in the library. Every full run said so all seven times.</li>
+      <li id="c5">From the app's code and a live run in my build log.</li>
+      <li id="c6">From the app's code, its tests and a live run. The time shown on each task is a suggestion, not a measured saving.</li>
+      <li id="c7">One check on 21 November 2026 of the 71 shows on my list: 69 had a working feed, and those put out 797 episodes in 30 days. 331.5 divided by 30 is about 11.</li>
+      <li id="c8">Published transcripts first, otherwise speech to text on my Mac. One 49.6-minute episode went from download to text with speakers in about 2.3 minutes. Coverage and language quality vary.</li>
+      <li id="c9">The first automatic memo went out by email on 10 December 2026. A Word copy was sent on a resend on 11 December. An automatic run with the Word copy is still to be checked.</li>
+      <li id="c10">From the app's design notes. Video sites, OpenAI and, when I use them, hosted speech to text, email and Google's notebook are outside services.</li>
+      <li id="c11">Works in part: results depend on the language, the site, access and sound quality. From the app's code, its tests and live runs.</li>
+      <li id="c12">One one-hour lecture on an M1 Pro Mac, September 2026: 300 seconds from start to ready, written out with MLX Whisper.</li>
+      <li id="c13">Benchmark of 13 October 2026, one run per engine: 20 questions, 30 parts, 7 of them not in the library. One or two parts either way is noise. RAGFlow has no score yet.</li>
+      <li id="c14">Same benchmark: 30 of 30, nothing marked as made up, median 7.0 seconds against 14.2 for my quick engine. LightRAG answered from its own index, built from a 97-document export of my library, so its scope is not the same as the built-in engines'.</li>
+      <li id="c15">A separate test of 13 October 2026, on questions whose source passage was known. Reranking took about 5.5 seconds and about 25,000 tokens a question.</li>
+      <li id="c16">Test of 21 November 2026. English: 265 clips, 41.8 minutes from 3 recordings; best was Parakeet at 6.58 wrong words in 100. Hindi: 217 clips of read speech, 43.5 minutes; best was Qwen3-ASR at 17.00. Small samples. Hinglish and who said what need better checked transcripts.</li>
+      <li id="c17">From the app's code and its tests, and live runs in my build log.</li>
+      <li id="c18">Measured on 2 October 2026 on my Mac, after the first launch.</li>
+      <li id="c19">Instagram: depends on the platform and my sign-in; none of the sign-in is shown here. Gemini Notebook: needs a Google sign-in and depends on Google's service.</li>
+    </ol>
+  </details>
+</section>
+
+<!-- 8. Next project -->
+<nav class="vb-next w" aria-label="Next project">
+  <p class="t-subhead">The work is on your computer, but you are away from it?</p>
+  <p><a class="link next-a" href="agentos.html">Next: AgentOS</a></p>
+  <p><a class="link" href="tools.html">All projects</a></p>
+</nav>
+
 </main>
+<footer class="site-foot">
+  <nav aria-label="Site"><ul><li><a href="../site/investing.html">Investing</a></li><li><a href="../site/tools.html">Projects</a></li><li><a href="../cv.html">CV</a></li></ul>
+  <ul><li><span class="sf-email"><span class="em-wrap"><button class="copy-email" type="button"><span>Email</span></button><span class="copy-note" role="status"></span></span></span></li><li><a href="https://www.linkedin.com/in/avirall/">LinkedIn<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></li><li><a href="https://github.com/avi-786">GitHub<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></li></ul></nav>
+  <div class="sf-tail"><p>Aviral Tripathi, 2026</p><p class="copy-note sf-note" role="status"></p></div>
+</footer>
 </body>
 </html>

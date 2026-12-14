@@ -3,10 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Life-OS, a tool by Aviral Tripathi</title>
-<meta name="description" content="Life-OS: Anything I want to keep goes into one box. Years later I ask, and it answers from my own notes and opens the note. Built for my own use.">
+<title>Life-OS, a project by Aviral Tripathi</title>
+<meta name="description" content="Life-OS: my second brain. Everything I want to keep goes into one place, and it answers from my own notes. A tool I built and use myself.">
 <meta name="theme-color" content="#0B1428">
-<!-- 12-craft head -->
 <link rel="canonical" href="https://aviraltripathi.in/site/lifeos.html">
 <link rel="icon" href="../shared/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../shared/icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -14,70 +13,303 @@
 <link rel="manifest" href="../site.webmanifest">
 <meta property="og:site_name" content="Aviral Tripathi">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Life-OS, a tool by Aviral Tripathi">
-<meta property="og:description" content="Life-OS: Anything I want to keep goes into one box. Years later I ask, and it answers from my own notes and opens the note. Built for my own use.">
+<meta property="og:title" content="Life-OS, a project by Aviral Tripathi">
+<meta property="og:description" content="My second brain. Everything I want to keep goes into one place, and it answers from my own notes. A tool I built and use myself.">
 <meta property="og:url" content="https://aviraltripathi.in/site/lifeos.html">
-<meta property="og:image" content="https://aviraltripathi.in/shared/og/og-lifeos.png">
+<meta property="og:image" content="https://aviraltripathi.in/shared/og/og-lifeos.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A sketch of Life-OS with made-up data, on Aviral Tripathi&#x27;s site">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="The Life-OS page: a notebook and planner I built for myself">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Life-OS, a tool by Aviral Tripathi">
-<meta name="twitter:description" content="Life-OS: Anything I want to keep goes into one box. Years later I ask, and it answers from my own notes and opens the note. Built for my own use.">
-<meta name="twitter:image" content="https://aviraltripathi.in/shared/og/og-lifeos.png">
-<!-- /12-craft head -->
-<link rel="preload" href="../shared/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../shared/look.min.css">
-<link rel="stylesheet" href="../shared/products.min.css">
-<link rel="stylesheet" href="../shared/pages.css">
+<meta name="twitter:title" content="Life-OS, a project by Aviral Tripathi">
+<meta name="twitter:description" content="My second brain. Everything I want to keep goes into one place, and it answers from my own notes. A tool I built and use myself.">
+<meta name="twitter:image" content="https://aviraltripathi.in/shared/og/og-lifeos.jpg">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" href="../fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/system.css">
+<link rel="stylesheet" href="lifeos.css">
 <script src="../shared/site.js" defer></script>
-<script src="../shared/products.js" defer></script>
+<script src="lifeos.js" defer></script>
 </head>
-<body class="page" data-section="tools" data-light="tools">
-<a class="skip" href="#main">Skip to the text</a>
-<header class="bar">
+<body class="page sys lo" data-section="projects" data-light="tools">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="bar" data-root="../">
   <a class="brand" href="../index.html">Aviral Tripathi</a>
-  <nav class="nav" aria-label="Main"><a class="home" href="../index.html">Home</a><a href="../index.html#investing">Investing</a><a href="../index.html#tools" aria-current="true">Tools</a><a href="../cv.html">CV</a><a class="hi" href="../index.html#hello">Say hello</a></nav>
+  <div class="bar-r glass">
+    <nav class="nav" aria-label="Main"><a href="../site/investing.html">Investing</a><a href="../site/tools.html" aria-current="true">Projects</a><a href="../cv.html">CV</a><a href="../index.html#contact">Contact</a></nav>
+    <span class="bar-rule" aria-hidden="true"></span>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-haspopup="dialog"><svg class="gm" viewBox="0 0 14 14" aria-hidden="true"><rect x="0" y="0" width="6" height="6" rx="1.2"/><rect x="8" y="0" width="6" height="6" rx="1.2"/><rect x="0" y="8" width="6" height="6" rx="1.2"/><rect x="8" y="8" width="6" height="6" rx="1.2"/></svg><span class="mb-o">Menu</span><span class="mb-x">Close</span></button>
+  </div>
 </header>
 <main id="main">
-<div class="stage prod-hero">
-  <div class="page-head">
-    <h1>Life-OS</h1><p class="plabel">My second brain</p>
-    <p class="lead">Anything I want to keep goes into one box. Years later I ask, and it answers from my own notes and opens the note</p>
-    <p class="plain">My calendar, tasks and supplement log live in the same app, so one morning&#x27;s checks happen in one place. When nothing matches a question, it says so.</p>
-    <p class="status"><span class="tag">Personal tool</span></p>
-    <p class="watch"><a class="link watch-film" href="#h-film"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><circle class="ring" cx="12" cy="12" r="10" pathLength="1"/><path class="tri" d="M10 8.5v7l5.5-3.5z"/></svg>Watch the film</a></p>
+
+<!-- 1. First screen: name, his question, the one sentence, the status line, the film -->
+<section class="lo-top w" aria-labelledby="lo-name">
+  <div class="lo-intro">
+    <h1 id="lo-name" class="t-title">Life-OS</h1>
+    <p class="lo-q t-subhead">Using ten different apps for notes, plans and reminders?</p>
+    <p class="lo-one t-lead">My second brain. Everything I want to keep goes into one place, and it answers from my own notes.</p>
+    <p class="lo-status">I use it myself. It is not open to others yet.</p>
   </div>
-  <section class="moment seq panel glass" data-kind="seq" aria-label="A sketch of Life-OS with made-up data">
-      <div class="m-top"><div class="m-tabs" role="tablist" aria-label="Two things Life-OS does"><button type="button" role="tab" id="mt-advice" data-scene="advice" aria-controls="ms-advice" aria-selected="true" tabindex="0">Find old advice</button><button type="button" role="tab" id="mt-morning" data-scene="morning" aria-controls="ms-morning" aria-selected="false" tabindex="-1">One morning</button></div><p class="m-note">Made-up data · a sketch, not the app</p></div>
-      <div class="m-stage"><div class="m-scene on" data-scene="advice" id="ms-advice" role="tabpanel" aria-labelledby="mt-advice"><div class="lo">
-      <p class="lo-need st" data-at="0">Memo due. Where&#x27;s that advice?</p>
-      <p class="m-q st" data-at="500">What was my mentor&#x27;s writing advice?</p>
-      <p class="lo-a st" data-at="1200">Write the conclusion first. <span class="cite lo-cite" id="lo-c1">[1]</span> <span class="lo-sped">Sped up</span></p>
-      <div class="lo-note st" id="lo-n1" data-at="1700" data-travel="lo-c1>lo-n1"><p class="lo-date">14 Mar 2023</p><p>Mentor: write the conclusion first.</p></div>
-      <p class="m-q st" data-at="3400">What did my mentor say about pricing?</p>
-      <p class="lo-a lo-miss st" data-at="4000">Your notes don&#x27;t cover this. <span class="lo-tag">No matching note found</span></p></div></div><div class="m-scene" data-scene="morning" id="ms-morning" role="tabpanel" aria-labelledby="mt-morning" aria-hidden="true" inert><div class="lo-app">
-      <div class="lo-col st" data-at="0"><p class="lo-tab">Desk</p><p class="lo-k">To-dos</p><ul class="lo-list"><li><span class="chk"></span>Send memo</li></ul><p class="lo-k">Schedule</p><ul class="lo-list"><li><span class="tm">2 PM</span>Call</li></ul></div>
-      <div class="lo-col st" data-at="900"><p class="lo-tab on">Health</p><p class="lo-k">Today</p><ul class="lo-list lo-supps"><li class="done"><span class="mk">✓</span>Vitamin D <span class="when">09:00</span></li><li class=""><span class="mk"></span>Omega-3 <span class="when">with lunch</span><span class="nr">not reported</span></li><li class=""><span class="mk"></span>Magnesium <span class="when">21:00</span><span class="nr">not reported</span></li></ul>
-        <div class="lo-past st" data-at="3000"><p class="lo-k">&#8249; 12 Jul 2026</p><ul class="lo-list lo-supps"><li class="done"><span class="mk">✓</span>Vitamin D</li><li class="done"><span class="mk">✓</span>Omega-3</li><li class=""><span class="mk"></span>Magnesium</li></ul></div></div>
-      <p class="lo-checks st" data-at="1900">Three checks. One app. <span class="lo-sub st" data-at="3000">See what I logged that day</span></p></div></div></div>
-      <button type="button" class="m-replay">Play again</button>
-      <span class="m-dot" aria-hidden="true"></span>
-    </section>
-</div>
-<section class="prod-sec" aria-labelledby="h-why"><h2 id="h-why">Why I built it</h2><div class="prod-story"><p>Anything I want to remember (a thought, a recipe, a lesson, advice someone gave me) goes into one box on every page. Years later I can ask and get the answer with the note it came from.</p><p>It is also one tool instead of many. My calendar, to-dos and supplement log sit in one interface, so the morning&#x27;s checks happen in one place.</p>
-  <div class="prod-num"><p>People reported forgetting something from the past on about 3 in 10 days they logged in a 258-person diary study.</p><small>It covers things like a misplaced item or a forgotten word, not notes, and it does not measure Life-OS.</small></div></div></section>
-<section class="prod-sec" aria-labelledby="h-how"><h2 id="h-how">How it works</h2><ol class="prod-steps"><li><small>Step 1</small><b>Write it in one box</b><p>Anything, on any page. It is saved at once and sorted later.</p></li><li><small>Step 2</small><b>Plan the day</b><p>To-dos, the notepad and the day&#x27;s schedule side by side, with the supplement log one tab away.</p></li><li><small>Step 3</small><b>Ask my past</b><p>It answers only from what I wrote and opens the note. When nothing matches, it says so.</p></li></ol></section>
-<section class="prod-sec" aria-labelledby="h-do"><h2 id="h-do">What it does</h2><dl class="prod-rows"><div><dt>Type anything into the box at the top and press Enter</dt><dd>Saved at once, with no model involved. Sorting happens later.</dd></div><div><dt>Ask about my own past</dt><dd>An answer from my own notes, with the note it came from. If no note matches, it says so instead of guessing.</dd></div><div><dt>Plan the day</dt><dd>To-dos, the notepad and the day&#x27;s schedule side by side on the Desk. Events can be added in plain words.</dd></div><div><dt>Tick the day&#x27;s supplements</dt><dd>Each one done, missed or not reported. No score, rating or streak.</dd></div><div><dt>Open a past day</dt><dd>The day arrows move through history. Editing the plan saves a new version from today, so past days keep their meaning.</dd></div></dl></section>
-<section class="prod-sec" aria-labelledby="h-holds"><h2 id="h-holds">What it holds</h2><div><p class="prod-holds-lead">One tool instead of many, in my own list:</p><ul class="prod-holds"><li>Calendar</li><li>To-dos</li><li>Supplements</li><li>Medicines</li><li>Health management</li><li>Health reports</li><li>My personal database</li></ul></div></section>
-<section class="prod-sec" aria-labelledby="h-proof"><h2 id="h-proof">What has been measured</h2><div class="prod-proof"><div><b>54.5 ms</b><p><span class="w">for the search step</span><span class="m">On about 130,000 notes, in the reported test. Not the time of a full answer.</span></p><span class="s">Life-OS docs</span></div><div><b>12 of 12</b><p><span class="w">questions answered</span><span class="m">By the final design, on a 12-question test with real data. The earlier design answered 8 or 9.</span></p><span class="s">Life-OS README</span></div><div><b>Every number</b><p><span class="w">in an answer is checked</span><span class="m">It must appear in the notes the answer used, or the answer is rejected.</span></p><span class="s">Life-OS docs</span></div><div><b>0.30</b><p><span class="w">cut-off for a match</span><span class="m">It sits between the weakest real match measured (0.357) and the strongest false one (0.187), so an unrelated question returns nothing.</span></p><span class="s">Life-OS README</span></div><div><b>All 4</b><p><span class="w">real PDFs kept every number</span><span class="m">Nothing goes missing when a document is added.</span></p><span class="s">Life-OS README</span></div></div></section>
-<section class="prod-sec" aria-labelledby="h-film"><h2 id="h-film">The film</h2><div class="prod-film">
-  <video controls playsinline preload="none" poster="../shared/films/lifeos-poster.jpg" src="../shared/films/lifeos.mp4"><track kind="captions" srclang="en" label="English" src="../shared/films/lifeos-captions.vtt"></video>
-  <p class="fine">Recreated with sample data.</p><p class="fine">Music: Sascha Ende, ende.app (CC BY 4.0)</p></div></section>
-<section class="prod-status" aria-label="Status">
-  <div><p class="sl">Built for my own use. Not open to others yet. All rights reserved.</p><p class="fine">Notes stored on my Mac. OpenAI receives text to sort notes and answer questions.</p><p class="fine">Reflect Open answers from notes with links to sources and shows calendar events. NotePlan puts notes, tasks and calendars together and can connect them to a chat assistant. Life-OS brings my old notes, daily plan and supplement log into the same app.</p></div>
+  <figure class="lo-film">
+    <div class="film">
+      <video id="lo-video" width="1920" height="1080" playsinline preload="none" poster="../shared/films/lifeos-poster.webp" aria-label="The Life-OS film, 59 seconds, with music and no voice">
+        <source src="../shared/films/lifeos-540.mp4" type="video/mp4" media="(max-width: 700px)">
+        <source src="../shared/films/lifeos.mp4" type="video/mp4">
+        <track kind="captions" srclang="en" label="English" src="../shared/films/lifeos-captions.vtt">
+      </video>
+      <button class="film-play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4l8.4-5.2z"/></svg><span>Play the film, 59 seconds</span></button>
+    </div>
+    <figcaption>
+      <span>With music, no voice. The film and every screen on this page use sample data.</span>
+      <span class="lo-credit">Film music: Sascha Ende, ende.app (CC BY 4.0)</span>
+    </figcaption>
+  </figure>
 </section>
-<p class="prod-end">It answers from what I wrote</p>
-<nav class="endlinks" aria-label="More"><a class="link" href="hora.html">Next: Hora <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a><a class="link" href="../index.html#tools">All tools <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a><a class="link" href="../index.html">Home <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></nav>
+
+<!-- 2 and 3. One notebook: loose notes settle into it, then a question rolls it back years -->
+<div class="lo-spine w">
+  <section class="lo-before" id="before" aria-labelledby="h-before">
+    <h2 id="h-before" class="t-heading">Everything used to live in a different app</h2>
+    <p class="lo-sub">Before, keeping one thing took five steps.</p>
+    <ol class="lo-steps">
+      <li>Decide where it belongs.</li>
+      <li>Put it in a note, a journal, a document or a list.</li>
+      <li>Months later, remember which app I used and how I worded it.</li>
+      <li>Open the likely places and check the original.</li>
+      <li>To plan the day, open the calendar, the to-do list and my routines one by one.</li>
+    </ol>
+    <p class="lo-now t-lead">Now it all goes into one place. I save it in one line, and later I ask for it.</p>
+    <p class="quiet">That is how I used to work. I have not timed it.</p>
+  </section>
+
+  <div class="lo-stage" role="group" aria-label="Notebook">
+    <div class="nb" id="nb">
+      <form class="nb-cap" id="nb-cap" novalidate>
+        <label class="vh" for="nb-in">Type anything you want to keep</label>
+        <input id="nb-in" type="text" placeholder="Type anything you want to keep" autocomplete="off" maxlength="140" enterkeyhint="done">
+        <button class="nb-save" type="submit">Save</button>
+      </form>
+      <p class="nb-said" id="nb-said" role="status">Saved at once, before any AI model sees it. Here it stays in your browser.</p>
+      <div class="nb-head"><span class="nb-lk" id="nb-lk">Notebook, newest first</span><span class="nb-month" id="nb-month" aria-hidden="true"></span></div>
+      <div class="nb-win">
+        <ol class="nb-list" id="nb-list">
+          <li class="e mine"><span class="d"><span class="dd" id="mine-d">Today</span></span><span class="x"><span class="k">My note</span><span class="t" id="mine-t">Your note goes here</span></span></li>
+          <li class="e slip"><span class="d"><span class="dd">11 Dec 2026</span><span class="da" aria-hidden="true">To-do list</span></span><span class="x"><span class="k">To-do</span><span class="t">Send the memo</span></span></li>
+          <li class="e slip"><span class="d"><span class="dd">9 Dec 2026</span><span class="da" aria-hidden="true">Calendar</span></span><span class="x"><span class="k">Event</span><span class="t">Call at 2 PM</span></span></li>
+          <li class="e slip"><span class="d"><span class="dd">2 Dec 2026</span><span class="da" aria-hidden="true">Chat with myself</span></span><span class="x"><span class="k">Recipe</span><span class="t">Soak the lentils for an hour first.</span></span></li>
+          <li class="e slip"><span class="d"><span class="dd">30 Sep 2026</span><span class="da" aria-hidden="true">Bookmarks</span></span><span class="x"><span class="k">Link</span><span class="t">A long read on monsoon forecasts, to finish later.</span></span></li>
+          <li class="e slip"><span class="d"><span class="dd">6 May 2025</span><span class="da" aria-hidden="true">Journal</span></span><span class="x"><span class="k">Reflection</span><span class="t">I work better when I plan the night before.</span></span></li>
+          <li class="e slip"><span class="d"><span class="dd">21 Nov 2024</span><span class="da" aria-hidden="true">Documents</span></span><span class="x"><span class="k">Document</span><span class="t">Course reading, chapter 3</span></span></li>
+          <li class="e slip hit-t" id="n-2023" tabindex="-1"><span class="d"><span class="dd">14 Mar 2023</span><span class="da" aria-hidden="true">Notes app</span></span><span class="x"><span class="k">Lesson</span><span class="t">Mentor: write the conclusion first.</span></span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <section class="lo-ask" id="ask" aria-labelledby="h-ask">
+    <h2 id="h-ask" class="t-heading">Years later, I ask</h2>
+    <div class="ask-q">
+      <button class="q q1" id="q1" type="button">What was my mentor’s writing advice?</button>
+      <button class="q q2" id="q2" type="button">What did my mentor say about pricing?</button>
+    </div>
+    <div class="ask-a" id="ask-a" aria-live="polite"></div>
+    <noscript>
+      <div class="ask-a">
+        <p class="a1">Write the conclusion first. [1]</p>
+        <p class="a2">[1] Saved on 14 Mar 2023: “Mentor: write the conclusion first.”</p>
+        <p class="a3">Numbers in an answer are checked against the notes it shows. That is not a full check of every fact.</p>
+        <p class="a1">Your notes don’t cover this.</p>
+        <p class="a2">None of my notes was close enough, so it does not guess.</p>
+      </div>
+    </noscript>
+  </section>
+</div>
+
+<!-- 4. The day -->
+<section class="lo-day w" aria-labelledby="h-day">
+  <div class="day-read">
+    <h2 id="h-day" class="t-heading">It also runs my day</h2>
+    <p class="lo-sub t-lead">My to-dos, my plan and my routines sit on one screen.</p>
+    <ul class="rows">
+      <li>I plan in 15-minute blocks. Calendars I subscribe to appear in the same grid, and I can add an event in plain words. The Mac app sends the reminders.</li>
+      <li>Each routine is marked done, missed or not reported. A day I did not log stays blank. It is not counted as a miss.</li>
+      <li>When I change a routine, the change starts that day. Older days keep what they said.</li>
+    </ul>
+  </div>
+  <div class="sheet" id="sheet">
+    <div class="sh-hd">
+      <p class="sh-day" id="sh-day" aria-live="polite">Today</p>
+      <button class="sh-btn" id="sh-btn" type="button" aria-controls="sheet">Go back to 12 Jul 2026</button>
+    </div>
+    <div class="sh-body">
+      <div class="sh-todo">
+        <p class="sh-k">To-dos</p>
+        <ul class="sh-list" data-day="today"><li>Send memo</li><li>Read chapter 3</li></ul>
+        <ul class="sh-list" data-day="past" hidden><li class="done">Book the train tickets</li><li class="done">Draft the memo outline</li></ul>
+      </div>
+      <div class="sh-plan">
+        <p class="sh-k">Plan</p>
+        <div class="plan" aria-label="Plan for the day, 9 AM to 5 PM">
+          <span class="hr" style="--at:0">9 AM</span><span class="hr" style="--at:12">12 PM</span><span class="hr" style="--at:20">2 PM</span><span class="hr" style="--at:28">4 PM</span>
+          <div class="blks" data-day="today"><span class="blk" style="--at:0;--len:6">9:00 to 10:30 Write</span><span class="blk feed" style="--at:20;--len:2">2:00 Call, from my calendar feed</span><span class="blk" style="--at:28;--len:4">4:00 to 5:00 Read</span></div>
+          <div class="blks" data-day="past" hidden><span class="blk" style="--at:4;--len:8">10:00 to 12:00 Class</span><span class="blk feed" style="--at:24;--len:2">3:00 Call, from my calendar feed</span></div>
+        </div>
+      </div>
+      <div class="sh-rout">
+        <p class="sh-k">Routines</p>
+        <ul class="sh-r" data-day="today"><li><span>Read, 9 AM</span><span class="st done">done</span></li><li><span>Walk, after lunch</span><span class="st">not reported</span></li><li><span>Plan tomorrow, 9 PM</span><span class="st">not reported</span></li></ul>
+        <ul class="sh-r" data-day="past" hidden><li><span>Read, 9 AM</span><span class="st done">done</span></li><li><span>Walk, after lunch</span><span class="st done">done</span></li><li><span>Plan tomorrow, 9 PM</span><span class="st">not reported</span></li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. How it is built -->
+<section class="lo-built w" id="built" aria-labelledby="h-built">
+  <h2 id="h-built" class="t-heading">How it is built</h2>
+  <p class="lo-sub t-lead">Follow one note from the moment I save it to the moment it answers a question.</p>
+  <figure class="map" id="map" aria-label="How one note travels through Life-OS">
+    <div class="mac">
+      <p class="mac-k">My Mac</p>
+      <div class="track" aria-hidden="true"><span class="dot" id="dot"></span></div>
+      <ol class="stations">
+        <li><span class="n">1</span><p class="s1">I save or import it</p><p class="s2">From the Mac app, a browser, the phone view or the command line. PDFs, chat exports and calendar files come in too.</p></li>
+        <li><span class="n">2</span><p class="s1">It is stored at once</p><p class="s2">One SQLite store for notes, events, routines and logs. No model call.</p><a class="tag link" href="#proof">Ahead in 4 of 5 runs, level in 1</a></li>
+        <li class="cloud"><span class="n">3</span><p class="s1">Tags and links are added later</p><p class="s2">A language model tags it and pulls out facts and links. Embeddings make it searchable by meaning.</p></li>
+        <li><span class="n">4</span><p class="s1">A question finds it</p><p class="s2">Keyword and meaning search, a bar for how close a note must be, then re-ranking where it is installed.</p></li>
+        <li class="cloud"><span class="n">5</span><p class="s1">It answers, or says it cannot</p><p class="s2">From the evidence, with a link to each source note and a check on numbers. Web or general answers carry their own label.</p></li>
+      </ol>
+    </div>
+    <div class="ext">
+      <p class="x1">OpenAI</p>
+      <p class="x2">At steps 3 and 5, the note or the question goes to OpenAI with the passages used as evidence. Tags and answers come back. As of December 2026 the models are GPT-5.4 and text-embedding-3-large, and both can be changed.</p>
+    </div>
+  </figure>
+  <p class="lo-data">My notes and their search indexes stay on my Mac.</p>
+
+  <h3 class="t-subhead h-choices">Three choices, and what each costs</h3>
+  <div class="choices" role="table" aria-label="Three choices, why, and what each costs">
+    <div class="ch-hd" role="row"><span role="columnheader">Choice</span><span role="columnheader">Why</span><span role="columnheader">What it costs</span></div>
+    <div class="choice" role="row"><p class="c-t" role="cell">One store for everything</p><p role="cell"><span class="c-k">Why</span>Splitting notes across stores had caused a real counting bug, and one store was ahead in 4 of 5 test runs.</p><p role="cell"><span class="c-k">Cost</span>Some older parts still save the old way. I have not moved them yet.</p></div>
+    <div class="choice" role="row"><p class="c-t" role="cell">Save first, add tags later</p><p role="cell"><span class="c-k">Why</span>Saving never waits for a reply from a model.</p><p role="cell"><span class="c-k">Cost</span>A new note sits in the inbox without tags or links until that later step runs.</p></div>
+    <div class="choice" role="row"><p class="c-t" role="cell">A note must be close enough to count</p><p role="cell"><span class="c-k">Why</span>If no note is close enough, it says so instead of guessing.</p><p role="cell"><span class="c-k">Cost</span>The bar can shut out right notes. On 119 test cases a bar of 0.30 left out 11 of them, so I lowered it to 0.26.</p></div>
+  </div>
+
+  <div class="stack-wrap">
+    <h3 class="t-subhead">Built with</h3>
+    <dl class="stack">
+      <div><dt>Mac app</dt><dd>SwiftUI, WebKit</dd></div>
+      <div><dt>Service</dt><dd>Python, FastAPI</dd></div>
+      <div><dt>Screens</dt><dd>HTML with HTMX</dd></div>
+      <div><dt>Store</dt><dd>SQLite, with FTS5</dd></div>
+      <div><dt>Search</dt><dd>BM25, embeddings, ColBERT</dd></div>
+      <div><dt>Vector search</dt><dd>NumPy, on my Mac</dd></div>
+      <div><dt>Documents</dt><dd>Docling, PyMuPDF</dd></div>
+      <div><dt>Models</dt><dd>OpenAI GPT-5.4, as of December 2026</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 6. Proof -->
+<section class="lo-proof w" id="proof" aria-labelledby="h-proof">
+  <h2 id="h-proof" class="t-heading">What I measured</h2>
+  <div class="bigs">
+    <div class="bign">
+      <p class="big t-title">Ahead in 4 of 5 runs, level in 1</p>
+      <p>The same 12 questions, asked of one store and of the old split stores, five times. A small test on my own questions, August 2026.</p>
+      <figure class="runs" aria-label="Right answers out of 12 in each run">
+        <figcaption><span class="k1">One store</span><span class="k2">Split stores</span><span class="sc">Right, of 12</span></figcaption>
+        <dl>
+          <div><dt>Run 1</dt><dd><span class="b b1" style="--v:11"></span><span class="bv">11</span><span class="b b2" style="--v:9"></span><span class="bv">9</span></dd></div>
+          <div><dt>Run 2</dt><dd><span class="b b1" style="--v:11"></span><span class="bv">11</span><span class="b b2" style="--v:9"></span><span class="bv">9</span></dd></div>
+          <div><dt>Run 3</dt><dd><span class="b b1" style="--v:8"></span><span class="bv">8</span><span class="b b2" style="--v:8"></span><span class="bv">8</span></dd></div>
+          <div><dt>Run 4</dt><dd><span class="b b1" style="--v:10"></span><span class="bv">10</span><span class="b b2" style="--v:9"></span><span class="bv">9</span></dd></div>
+          <div><dt>Run 5</dt><dd><span class="b b1" style="--v:12"></span><span class="bv">12</span><span class="b b2" style="--v:8"></span><span class="bv">8</span></dd></div>
+        </dl>
+      </figure>
+    </div>
+    <div class="bign">
+      <p class="big t-title">54.5 ms</p>
+      <p>to search 130,000 test entries, about 66 times the size of my library today. That is the search step only, not a full answer.</p>
+      <div class="scale" aria-hidden="true">
+        <p>130,000 test entries</p><span class="sb sb-all"></span>
+        <p>My library today, 1,966 passages</p><span class="sb sb-me"></span>
+      </div>
+    </div>
+  </div>
+
+  <details class="more" id="checks" open>
+  <summary><h3 class="t-subhead">Smaller checks</h3><span class="more-k" aria-hidden="true"></span></summary>
+  <div class="tbl-scroll">
+    <table class="checks">
+      <thead><tr><th scope="col">What</th><th scope="col">Result</th><th scope="col">Scope</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">200 searches of 130,000 test entries</th><td>Half took under 116 ms, and 19 of 20 under 152 ms. The first, from a cold start, took 5.0 seconds.</td><td>Synthetic entries, August 2026</td></tr>
+        <tr><th scope="row">Hard questions</th><td>32 of 38 right</td><td>One run, August 2026, with GPT-5.4</td></tr>
+        <tr><th scope="row">My library today</th><td>105 sources, 1,966 searchable passages</td><td>Counted 14 Dec 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+  </details>
+  <p class="lo-not">I have not measured how much time it saves. That test is under Next, below.</p>
+</section>
+
+<!-- 7. Status, others -->
+<section class="lo-status-board w" aria-labelledby="h-status">
+  <h2 id="h-status" class="t-heading">What works, and what is next</h2>
+  <div class="board">
+    <div class="col">
+      <h3 class="t-lead">Works</h3>
+      <ul>
+        <li>Saving, and asking with a link to the source note</li>
+        <li>Questions in several parts, with the gaps shown</li>
+        <li>The Desk, the 15-minute plan and calendar feeds</li>
+        <li>Routines and habits marked done, missed or not reported</li>
+        <li>Importing chat exports, calendars, documents and tables</li>
+        <li>The Mac app: a quick-ask shortcut, saving from the menu bar, reminders</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3 class="t-lead">Testing now</h3>
+      <ul>
+        <li>Passing a task to another tool. Life-OS writes the instruction and shows it to me first. Letting it run without me is not checked yet.</li>
+        <li>The phone view. It works while my phone can reach my Mac.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3 class="t-lead">Next</h3>
+      <ul>
+        <li>A stopwatch test against doing it by hand.</li>
+        <li>A signed, packaged Mac app</li>
+        <li>Adding events straight to Google Calendar</li>
+        <li>Stronger blind tests of the answers</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="t-subhead h-others">Others do parts of this</h3>
+  <dl class="others">
+    <div><dt>Reflect</dt><dd>Answers from your notes with links to sources, and keeps tasks and calendar events.</dd></div>
+    <div><dt>NotePlan</dt><dd>Notes, tasks, calendar and time blocks together. An AI assistant can read and edit them.</dd></div>
+    <div><dt>Notion AI</dt><dd>Answers with sources from a workspace and connected apps.</dd></div>
+  </dl>
+  <p class="wanted">What I wanted was all of it in one place: everything I keep in one store, my day on one screen with routine logs that keep their history, and an answer that says when my notes do not cover a question.</p>
+  <p class="rights">All rights reserved. The code is private.</p>
+</section>
+
+<!-- 8. Next project -->
+<nav class="lo-next w" aria-label="Next project">
+  <p class="t-subhead">No willpower against distractions? You do not need it.</p>
+  <p><a class="link next-a" href="hora.html">Next: Hora</a></p>
+  <p><a class="link" href="tools.html">All projects</a></p>
+</nav>
+
 </main>
+<footer class="site-foot">
+  <nav aria-label="Site"><ul><li><a href="../site/investing.html">Investing</a></li><li><a href="../site/tools.html">Projects</a></li><li><a href="../cv.html">CV</a></li></ul>
+  <ul><li><span class="sf-email"><span class="em-wrap"><button class="copy-email" type="button"><span>Email</span></button><span class="copy-note" role="status"></span></span></span></li><li><a href="https://www.linkedin.com/in/avirall/">LinkedIn<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></li><li><a href="https://github.com/avi-786">GitHub<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></li></ul></nav>
+  <div class="sf-tail"><p>Aviral Tripathi, 2026</p><p class="copy-note sf-note" role="status"></p></div>
+</footer>
 </body>
 </html>

@@ -1,0 +1,330 @@
+/* ==== job 21-fix part 14 (next-part14.md change 4): the story "How I got from 39 companies to one", moved from the home page to the
+   Rezolv memo. Its rules are the home page's (src/moment.css, src/p11.css items 1 and 2, src/p9.css, src/p10.css), copied here once;
+   tools/p21_p14.py scopes every selector under .story39, writes the plain-list block out four times as tools/p21_story.py did, and
+   saves it as shared/story.css, linked only by the memo. The memo-only frame (the navy band, its heading) is at the end. ==== */
+
+
+/* ==== job 19-moment, part 2: the moment "A judgement, not a score". Added after the 18b styles; overrides where needed. ==== */
+.story39 .journey { position: relative; }
+.story39 .scene { position: sticky; top: 0; height: 100lvh; z-index: 0; overflow: hidden; }
+.story39 .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 500ms ease; }
+.gl-ready .story39 .scene canvas { opacity: 1; }
+.story39 .world { pointer-events: none; }
+.story39 .s39-head, .story39 .call { position: relative; z-index: 1; }
+.story39 .scene + .s39-head { margin-top: -100lvh; }
+
+/* the line under Today: what lies ahead on the road (DRAFT for Aviral) */
+
+/* the tag that answers a pointer on a marker (a preview only; the score card below is the panel a press opens) */
+.story39 .tag { position: absolute; left: 0; top: 0; padding: 8px 12px; border-radius: 8px; background: rgba(11,20,40,.86); border: 1px solid rgba(244,237,224,.24); box-shadow: 0 14px 30px -14px rgba(3,7,18,.8); font-size: 15px; line-height: 1.35; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 140ms ease; }
+.story39 .tag.on { opacity: 1; transition-duration: 100ms; }
+.story39 .tag b, .story39 .card b { display: block; font-weight: 550; }
+.story39 .tag span, .story39 .card .head span { display: block; font-size: 15px; color: var(--text-2); }
+.story39 .tag:has(.marks:not([hidden])) { white-space: normal; }
+.story39 .tag .marks, .story39 .card .marks { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 18px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(244,237,224,.16); font-size: 15px; }
+.story39 .tag .marks li, .story39 .card .marks li { display: contents; }
+.story39 .tag .marks i, .story39 .card .marks i { font-style: normal; color: var(--text-2); }
+.story39 .tag .marks em, .story39 .card .marks em { font-style: normal; font-weight: 550; text-align: right; font-variant-numeric: tabular-nums; }
+.story39 .tag .marks .m0 em, .story39 .card .marks .m0 em { color: var(--text-3); }
+
+/* ---- job 21-fix part 4: the story "How I picked one company from 39" (F-S-05, F-H-06, F-M-01, F-M-02, F-C-05, F-C-06, F-E-03, F-H-11) ---- */
+/* the pinned stage: about two screens of scroll (was four), so the story is at most 35% of the desktop home */
+.story39 .call { height: calc(100lvh + 100vh); }
+.story39 .pin { position: sticky; top: 0; height: 100lvh; overflow: hidden; pointer-events: none; }
+.story39 .pin a, .story39 .pin .seven > li > button.on, .story39 .pin .card.on { pointer-events: auto; }
+.story39 .words { position: absolute; left: var(--pad-x); top: 50%; transform: translateY(-50%); width: min(400px, 28vw); }
+/* the title and its line: a real heading, quieter than the step it frames */
+.story39 .call h2 { font-size: 28px; font-weight: 400; line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
+/* the line under the title, the skip link and the quiet "1 of 4": one wrapping row (on a phone the count shares the skip link's row) */
+.story39 .lede { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin-top: 6px; font-size: 17px; color: var(--text-2); }
+.story39 .lede .link { display: inline-flex; align-items: center; min-height: var(--tap, 44px); font-size: 15px; color: var(--text-1); }
+.story39 .count { flex-basis: 100%; margin: 14px 0 12px; font-size: 15px; color: var(--text-3); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+/* F-M-02: the count and the caption wait until the camera has brought the 39 into the frame */
+.story39 .count, .story39 .steps { transition: opacity 240ms var(--ease-out); }
+@media (prefers-reduced-motion: no-preference) and (min-height: 501px) { html.gl-ready:not(.flat):not(.no-gl) .story39 .call:not(.arrived) .count, html.gl-ready:not(.flat):not(.no-gl) .story39 .call:not(.arrived) .steps { opacity: 0; } }   /* pinned story only */
+.story39 .steps { display: grid; }
+/* one caption at a time, opacity only (L3-H-09): the outgoing one goes in 120 ms, the incoming one comes in 240 ms after a 120 ms wait.
+   Which caption shows is decided from the same scroll value that moves the picture (world.js story.i). */
+.story39 .step { grid-area: 1 / 1; opacity: 0; transition: opacity 100ms var(--ease-out); }
+.story39 .step.on { opacity: 1; transition: opacity 180ms var(--ease-out) 80ms; }
+/* job 21-fix part 5 (Codex P4 fix 3): the "1 of 4" goes out and comes back with the caption, so the number never runs ahead of the words */
+/* part 9: the number now changes with the captions at the halfway point (world-entry.js); the 80 ms swap rule is gone */
+.story39 .step:not(.on):not(:focus-within) a { pointer-events: none; }   /* still in the tab order and read aloud; just not clickable while unseen */
+.story39 .step:focus-within { opacity: 1; }
+.story39 .steps:focus-within .step:not(:focus-within) { opacity: 0; }
+/* job 21-fix run 10 (Codex P6 fix 4): in the pinned story the caption cross-fades in exact step with its picture. world-entry.js sets
+   --o on each step from the picture's own progress (part 8: outgoing max(0, 1 - 2v), incoming max(0, 2v - 1), never both), so there is no timed fade to lag behind the scroll. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 501px) {
+  html.gl-ready:not(.flat):not(.no-gl) .story39 .call .steps .step { opacity: var(--o, 0); transition: none; }
+  html.gl-ready:not(.flat):not(.no-gl) .story39 .call .steps .step:first-child { --o: 1; }
+  html.gl-ready:not(.flat):not(.no-gl) .story39 .call .steps .step:focus-within { opacity: 1; }
+  html.gl-ready:not(.flat):not(.no-gl) .story39 .call .steps:focus-within .step:not(:focus-within) { opacity: 0; }
+}
+.story39 .big { font-size: 56px; line-height: 1.08; letter-spacing: -.035em; font-weight: 300; text-wrap: balance; }@media (max-width: 1099px) { .story39 .big { font-size: 34px; } }
+.story39 .small { margin-top: 16px; font-size: 17px; line-height: 1.5; color: var(--text-2); max-width: 36ch; }
+.story39 .more { margin-top: 10px; }
+.story39 .verdict { position: relative; display: inline-block; white-space: nowrap; }
+.story39 .ink { position: absolute; left: -3%; bottom: -.16em; width: 106%; height: .3em; overflow: visible; }
+.story39 .ink path { fill: none; stroke: var(--coral); stroke-width: 3px; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; vector-effect: non-scaling-stroke; }
+.story39 .scores { display: none; }
+/* the hand-off: the story's last line, at the foot of the stage, then the calls start right under it (F-W-16, F-H-11).
+   Kept inside the small viewport, so a phone's browser bar never covers it (L9-H-08). */
+.story39 .handoff { position: absolute; left: var(--pad-x); right: var(--pad-x); bottom: calc(30px + 100lvh - 100svh); font-size: 21px; line-height: 1.35; color: var(--text-1); opacity: 0; transition: opacity 240ms var(--ease-out); }
+.story39 .call.end .handoff { opacity: 1; }
+
+/* the seven: plain cream names with a hairline to their marker, real buttons that ride on the markers (F-H-06, F-C-06) */
+.story39 .seven li { position: static; }
+.story39 .seven > li > button { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; min-height: 44px; padding: 4px 6px 10px; border-radius: 8px; line-height: 1.25; text-align: center; color: var(--text-1); text-shadow: 0 1px 12px rgba(11,20,40,.95), 0 0 2px rgba(11,20,40,.9); opacity: 0; pointer-events: none; transition: opacity 200ms ease; }
+.story39 .seven > li > button::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 1px; height: 8px; background: rgba(244,237,224,.5); }
+.story39 .seven > li > button.on, .story39 .seven > li > button:focus-visible { opacity: 1; pointer-events: auto; }
+.story39 .seven > li > button:focus-visible { transition: none; } /* keyboard focus shows at once, no fade */
+.story39 .seven .nm { max-width: 14ch; font-size: 15px; font-weight: 550; white-space: normal; overflow-wrap: anywhere; text-wrap: balance; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: transparent; transition: text-decoration-color 140ms ease; }
+.story39 .seven .tt { font-size: 15px; color: var(--text-2); white-space: nowrap; opacity: 0; transition: opacity 200ms ease; }
+.story39 .seven .scored .tt, .story39 .seven > li > button:focus-visible .tt { opacity: 1; }
+.story39 .seven > li > button[aria-expanded="true"] .nm { text-decoration-color: currentColor; }
+.story39 .seven .pick .nm, .story39 .seven .pick[aria-expanded="true"] .nm { text-decoration-color: var(--coral); text-decoration-thickness: 2px; }
+.story39 .seven > li > button:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .story39 .seven > li > button:hover .nm { text-decoration-color: rgba(244,237,224,.6); } }
+
+/* the score card: the panel a press on one of the seven opens. Wide screens: under that company's label, rising 4 px (F-M-05). */
+.story39 .card { position: absolute; left: 0; top: 0; z-index: 3; width: 300px; padding: 6px 6px 12px 14px; border-radius: 8px; background: var(--navy-950); border: 1px solid rgba(244,237,224,.24); box-shadow: 0 14px 30px -14px rgba(3,7,18,.8); font-size: 15px; line-height: 1.35; text-align: left; white-space: normal;
+  visibility: hidden; opacity: 0; transform: translateY(4px); transition: opacity 140ms ease, transform 140ms ease, visibility 0s 140ms; }
+.story39 .card.on { visibility: visible; opacity: 1; transform: none; transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out); }
+.story39 .card .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.story39 .card .head > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+.story39 .card .marks { margin: 4px 8px 0 0; }
+.story39 .card .close { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: 0; border-radius: 8px; color: var(--text-2); }
+.story39 .card .close .ico { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.story39 .card .close:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .story39 .card .close:hover { color: var(--text-1); } }
+
+@media (max-width: 1099px) {
+  .story39 .words { top: calc(var(--bar-h) + 10px); transform: none; left: 24px; right: 24px; width: auto; }
+  .story39 .call h2 { font-size: 21px; }
+  .story39 .lede { margin-top: 0; font-size: 15px; gap: 0 14px; }
+  .story39 .lede > p:first-child { flex-basis: 100%; }
+  .story39 .lede .link { font-size: 15px; }
+  .story39 .count { flex-basis: auto; margin: 0 0 0 auto; font-size: 15px; }
+  .story39 .big { font-size: 28px; line-height: 1.12; }
+  .story39 .small { margin-top: 8px; font-size: 17px; }
+  .story39 .more { margin-top: 2px; }
+  .story39 .handoff { left: 24px; right: 24px; bottom: calc(18px + 100lvh - 100svh); font-size: 18px; }
+  /* a dark ground behind the words at the top, feathered at its edges */
+  .story39 .pin::before, .story39 .pin::after { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; }
+  .story39 .pin::before { top: 0; height: 440px; background: linear-gradient(180deg, rgba(11,20,40,0) 0, rgba(11,20,40,.92) 64px, rgba(11,20,40,.88) 74%, rgba(11,20,40,0)); }
+  .story39 .pin::after { display: none; }
+  .story39 .handoff { text-shadow: 0 1px 12px rgba(11,20,40,.95), 0 0 3px rgba(11,20,40,.9); }
+  /* while the stage is up, the picture fades out at its foot, so the road never ends on a hard line when the stage lets go (F-H-11) */
+  .story39 .journey.staged .scene canvas { -webkit-mask-image: linear-gradient(#000 calc(100% - 170px), transparent calc(100% - 16px)); mask-image: linear-gradient(#000 calc(100% - 170px), transparent calc(100% - 16px)); }
+  .story39 .words, .story39 .handoff { z-index: 1; }
+  /* the names sit to the right of their markers; the hairline runs from the marker to the name */
+  .story39 .seven > li > button { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0 8px; padding: 4px 8px; text-align: left; }
+  .story39 .seven > li > button::after { left: -12px; top: 50%; bottom: auto; width: 14px; height: 1px; }
+  .story39 .seven .nm { max-width: none; }
+  /* phones: the card opens right under (or above) the company that was tapped, clear of the caption, and grows from it (job 21-fix part 5;
+     its top and transform-origin are set by the script) */
+  .story39 .card { left: 12px !important; right: 12px; width: auto; transform: scale(.97); }
+  .story39 .card.on { transform: none; }
+  .story39 .crit { grid-template-columns: 1fr; }
+  .story39 .scores th, .story39 .scores td { padding: 10px 7px; font-size: 15px; }
+}
+@media (max-width: 1099px) and (max-height: 760px) { .story39 .card { line-height: 1.25; } .story39 .card .marks { font-size: 15px; gap: 1px 18px; } }   /* short phones: a shorter card */
+@media (prefers-reduced-motion: reduce) { .story39 .card, .story39 .card.on { transition: none; transform: none; } }
+
+/* the score table: shown when the story is a plain list */
+.story39 .scores { margin-top: 36px; max-width: 900px; }
+.story39 .crit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 32px; font-size: 15px; color: var(--text-2); }
+.story39 .crit b { font-weight: 550; color: var(--text-1); margin-right: 8px; }
+.story39 .table-wrap { overflow-x: auto; margin-top: 22px; }
+.story39 .scores table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.story39 .scores th, .story39 .scores td { padding: 11px 12px; border-bottom: 1px solid var(--hairline); text-align: center; font-size: 17px; }
+.story39 .scores thead th { font-size: 15px; font-weight: 500; color: var(--text-2); }
+.story39 .scores th[scope="row"], .story39 .scores thead th:first-child { text-align: left; font-weight: 450; }
+.story39 .scores td:last-child { font-weight: 550; }
+.story39 .scores tr.pick th { text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.story39 .scores .note { display: flex; flex-wrap: wrap; gap: 0 20px; align-items: center; }
+@media (max-width: 1099px) { .story39 .crit { grid-template-columns: 1fr; } .story39 .scores th, .story39 .scores td { padding: 10px 7px; font-size: 15px; } }
+
+/* ==== the story as a plain list: reduced motion, no 3D, or a short screen. Written once below between the markers; tools/p21_story.py
+   writes it out three times (under @media (prefers-reduced-motion: reduce), under @media (max-height: 500px), and behind .no-gl). ==== */
+@media (prefers-reduced-motion: reduce) {
+.story39 .scene { display: none; }
+.story39 .call { height: auto; }
+.story39 .pin { position: static; height: auto; overflow: visible; pointer-events: auto; padding: 88px var(--pad-x) 0; }
+.story39 .pin::before, .story39 .pin::after { display: none; }
+.story39 .words { position: static; transform: none; width: auto; max-width: 760px; }
+.story39 .call h2 { font-size: 84px; font-weight: 300; line-height: 1.04; letter-spacing: -.038em; }@media (max-width: 1099px) { .story39 .call h2 { font-size: 56px; } }@media (max-width: 759px) { .story39 .call h2 { font-size: 40px; } }
+.story39 .lede { margin-top: 14px; font-size: 17px; }
+.story39 .count, .story39 .steps { opacity: 1; }
+.story39 .count { display: none; }
+.story39 .steps { display: block; }
+.story39 .step, .story39 .step.on { opacity: 1; transform: none; transition: none; margin-top: 22px; }
+.story39 .step a, .story39 .steps .step:not(.on):not(:focus-within) a { pointer-events: auto; }   /* job 21-fix part 5 (Codex P4 fix 1): beats the pinned rule that blocks unseen steps */
+.story39 .steps:focus-within .step:not(:focus-within) { opacity: 1; }
+.story39 .step .big { font-size: 28px; line-height: 1.2; }
+.story39 .step .small { margin-top: 6px; font-size: 17px; max-width: 60ch; }
+.story39 .tap { display: none; }
+.story39 .ink path { stroke-dashoffset: 0; }
+.story39 .seven, .story39 .card { display: none; }
+.story39 .scores { display: block; }
+.story39 .handoff { position: static; margin-top: 28px; opacity: 1; font-size: 21px; transition: none; }
+.story39 .step, .story39 .seven > li > button, .story39 .tag, .story39 .btn, .story39 .link { transition: none; }
+.story39 .journey .s39-head { height: auto; padding-bottom: 8px; }
+.story39 .scene + .s39-head { margin-top: 0; }
+.story39 .world { display: none; }
+.story39 .pin { padding-top: 24px; }
+}
+@media (max-height: 500px) {
+.story39 .scene { display: none; }
+.story39 .call { height: auto; }
+.story39 .pin { position: static; height: auto; overflow: visible; pointer-events: auto; padding: 88px var(--pad-x) 0; }
+.story39 .pin::before, .story39 .pin::after { display: none; }
+.story39 .words { position: static; transform: none; width: auto; max-width: 760px; }
+.story39 .call h2 { font-size: 84px; font-weight: 300; line-height: 1.04; letter-spacing: -.038em; }@media (max-width: 1099px) { .story39 .call h2 { font-size: 56px; } }@media (max-width: 759px) { .story39 .call h2 { font-size: 40px; } }
+.story39 .lede { margin-top: 14px; font-size: 17px; }
+.story39 .count, .story39 .steps { opacity: 1; }
+.story39 .count { display: none; }
+.story39 .steps { display: block; }
+.story39 .step, .story39 .step.on { opacity: 1; transform: none; transition: none; margin-top: 22px; }
+.story39 .step a, .story39 .steps .step:not(.on):not(:focus-within) a { pointer-events: auto; }   /* job 21-fix part 5 (Codex P4 fix 1): beats the pinned rule that blocks unseen steps */
+.story39 .steps:focus-within .step:not(:focus-within) { opacity: 1; }
+.story39 .step .big { font-size: 28px; line-height: 1.2; }
+.story39 .step .small { margin-top: 6px; font-size: 17px; max-width: 60ch; }
+.story39 .tap { display: none; }
+.story39 .ink path { stroke-dashoffset: 0; }
+.story39 .seven, .story39 .card { display: none; }
+.story39 .scores { display: block; }
+.story39 .handoff { position: static; margin-top: 28px; opacity: 1; font-size: 21px; transition: none; }
+.story39 .step, .story39 .seven > li > button, .story39 .tag, .story39 .btn, .story39 .link { transition: none; }
+.story39 .journey .s39-head { height: auto; padding-bottom: 8px; }
+.story39 .scene + .s39-head { margin-top: 0; }
+.story39 .world { display: none; }
+.story39 .pin { padding-top: 24px; }
+}
+.no-gl .story39 .scene { display: none; }
+.no-gl .story39 .call { height: auto; }
+.no-gl .story39 .pin { position: static; height: auto; overflow: visible; pointer-events: auto; padding: 88px var(--pad-x) 0; }
+.no-gl .story39 .pin::before, .no-gl .story39 .pin::after { display: none; }
+.no-gl .story39 .words { position: static; transform: none; width: auto; max-width: 760px; }
+.no-gl .story39 .call h2 { font-size: 84px; font-weight: 300; line-height: 1.04; letter-spacing: -.038em; }@media (max-width: 1099px) { .no-gl .story39 .call h2 { font-size: 56px; } }@media (max-width: 759px) { .no-gl .story39 .call h2 { font-size: 40px; } }
+.no-gl .story39 .lede { margin-top: 14px; font-size: 17px; }
+.no-gl .story39 .count, .no-gl .story39 .steps { opacity: 1; }
+.no-gl .story39 .count { display: none; }
+.no-gl .story39 .steps { display: block; }
+.no-gl .story39 .step, .no-gl .story39 .step.on { opacity: 1; transform: none; transition: none; margin-top: 22px; }
+.no-gl .story39 .step a, .no-gl .story39 .steps .step:not(.on):not(:focus-within) a { pointer-events: auto; }   /* job 21-fix part 5 (Codex P4 fix 1): beats the pinned rule that blocks unseen steps */
+.no-gl .story39 .steps:focus-within .step:not(:focus-within) { opacity: 1; }
+.no-gl .story39 .step .big { font-size: 28px; line-height: 1.2; }
+.no-gl .story39 .step .small { margin-top: 6px; font-size: 17px; max-width: 60ch; }
+.no-gl .story39 .tap { display: none; }
+.no-gl .story39 .ink path { stroke-dashoffset: 0; }
+.no-gl .story39 .seven, .no-gl .story39 .card { display: none; }
+.no-gl .story39 .scores { display: block; }
+.no-gl .story39 .handoff { position: static; margin-top: 28px; opacity: 1; font-size: 21px; transition: none; }
+.no-gl .story39 .step, .no-gl .story39 .seven > li > button, .no-gl .story39 .tag, .no-gl .story39 .btn, .no-gl .story39 .link { transition: none; }
+.no-gl .story39 .journey .s39-head { height: auto; padding-bottom: 8px; }
+.no-gl .story39 .scene + .s39-head { margin-top: 0; }
+.no-gl .story39 .world { display: none; }
+.no-gl .story39 .pin { padding-top: 24px; }
+.flat .story39 .scene { display: none; }
+.flat .story39 .call { height: auto; }
+.flat .story39 .pin { position: static; height: auto; overflow: visible; pointer-events: auto; padding: 88px var(--pad-x) 0; }
+.flat .story39 .pin::before, .flat .story39 .pin::after { display: none; }
+.flat .story39 .words { position: static; transform: none; width: auto; max-width: 760px; }
+.flat .story39 .call h2 { font-size: 84px; font-weight: 300; line-height: 1.04; letter-spacing: -.038em; }@media (max-width: 1099px) { .flat .story39 .call h2 { font-size: 56px; } }@media (max-width: 759px) { .flat .story39 .call h2 { font-size: 40px; } }
+.flat .story39 .lede { margin-top: 14px; font-size: 17px; }
+.flat .story39 .count, .flat .story39 .steps { opacity: 1; }
+.flat .story39 .count { display: none; }
+.flat .story39 .steps { display: block; }
+.flat .story39 .step, .flat .story39 .step.on { opacity: 1; transform: none; transition: none; margin-top: 22px; }
+.flat .story39 .step a, .flat .story39 .steps .step:not(.on):not(:focus-within) a { pointer-events: auto; }   /* job 21-fix part 5 (Codex P4 fix 1): beats the pinned rule that blocks unseen steps */
+.flat .story39 .steps:focus-within .step:not(:focus-within) { opacity: 1; }
+.flat .story39 .step .big { font-size: 28px; line-height: 1.2; }
+.flat .story39 .step .small { margin-top: 6px; font-size: 17px; max-width: 60ch; }
+.flat .story39 .tap { display: none; }
+.flat .story39 .ink path { stroke-dashoffset: 0; }
+.flat .story39 .seven, .flat .story39 .card { display: none; }
+.flat .story39 .scores { display: block; }
+.flat .story39 .handoff { position: static; margin-top: 28px; opacity: 1; font-size: 21px; transition: none; }
+.flat .story39 .step, .flat .story39 .seven > li > button, .flat .story39 .tag, .flat .story39 .btn, .flat .story39 .link { transition: none; }
+.flat .story39 .journey .s39-head { height: auto; padding-bottom: 8px; }
+.flat .story39 .scene + .s39-head { margin-top: 0; }
+.flat .story39 .world { display: none; }
+.flat .story39 .pin { padding-top: 24px; }
+@media (max-width: 1099px) and (prefers-reduced-motion: reduce) { .story39 .pin { padding-top: 64px; } }
+@media (max-width: 1099px) and (max-height: 500px) { .story39 .pin { padding-top: 64px; } }
+@media (max-width: 1099px) { .no-gl .story39 .pin, .flat .story39 .pin { padding-top: 64px; } }
+
+/* ---- item 1: the desktop story. Words above (title row, then the step: headline at 56 px on at most two lines, 800 px wide, its line
+   and link beside it), the picture below and large, across the content width. Pinned story only: the plain list (reduced motion, a short
+   screen, no 3D) keeps its own rules. world.js frames the picture into the band left between the words and the hand-off line. ---- */
+@media (min-width: 1100px) and (min-height: 501px) and (prefers-reduced-motion: no-preference) {
+  html:not(.no-gl):not(.flat) .story39 .call .words { top: clamp(calc(var(--bar-h) + 20px), 16.4vh, 148px); left: var(--pad-x); right: var(--pad-x); width: auto; transform: none;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 32px; }
+  html:not(.no-gl):not(.flat) .story39 .call h2 { grid-column: 1; font-size: 21px; font-weight: 450; letter-spacing: -.01em; }
+  html:not(.no-gl):not(.flat) .story39 .call .lede { grid-column: 2; margin: 0; flex-wrap: nowrap; gap: 0 28px; }
+  html:not(.no-gl):not(.flat) .story39 .call .count { flex-basis: auto; margin: 0; order: -1; }
+  html:not(.no-gl):not(.flat) .story39 .call .steps { grid-column: 1 / -1; margin-top: 18px; }
+  html:not(.no-gl):not(.flat) .story39 .call .step { display: grid; grid-template-columns: minmax(0, 800px) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 48px; align-content: start; }
+  html:not(.no-gl):not(.flat) .story39 .call .step .big { grid-column: 1; grid-row: 1 / span 2; max-width: 800px; font-size: 56px; line-height: 1.08; letter-spacing: -.035em; }
+  html:not(.no-gl):not(.flat) .story39 .call .step .small { grid-column: 2; margin-top: 8px; max-width: 40ch; font-size: 17px; line-height: 1.5; }
+  html:not(.no-gl):not(.flat) .story39 .call .step .more { grid-column: 2; margin-top: 4px; }
+  /* the seven's names and scores: names 17 px, scores 14 px */
+  html:not(.no-gl):not(.flat) .story39 .seven .nm { font-size: 17px; }
+}
+/* 1100 to 1279 px: the line and link go under the headline (an 800 px headline leaves no column beside it) */
+@media (min-width: 1100px) and (max-width: 1279px) and (min-height: 501px) and (prefers-reduced-motion: no-preference) {
+  html:not(.no-gl):not(.flat) .story39 .call .step { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  html:not(.no-gl):not(.flat) .story39 .call .step .big { grid-row: auto; }
+  html:not(.no-gl):not(.flat) .story39 .call .step .small, html:not(.no-gl):not(.flat) .story39 .call .step .more { grid-column: 1; }
+  html:not(.no-gl):not(.flat) .story39 .call .step .small { margin-top: 12px; max-width: 64ch; }
+}
+
+/* ---- item 2: the underline under "Not yet." is revealed by a mask set by world-entry.js (timed with the ring); no dash offset. Until the
+   script sets it, the pinned story keeps it hidden; the plain list shows it drawn. ---- */
+.story39 .call .verdict .ink path { stroke-dasharray: none; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) and (min-height: 501px) {
+  html.gl-ready:not(.flat):not(.no-gl) .story39 .call .verdict .ink { -webkit-mask-image: linear-gradient(90deg, transparent, transparent); mask-image: linear-gradient(90deg, transparent, transparent); }
+}
+
+@media (max-width: 1099px) and (min-height: 501px) and (prefers-reduced-motion: no-preference) {
+  html:not(.flat):not(.no-gl) .story39 .call .words h2 { letter-spacing: -.03em; }
+  html:not(.flat):not(.no-gl) .story39 .call .step .small { font-size: 15px; line-height: 1.5; }
+}
+@media (prefers-reduced-motion: reduce) { .story39 .scene canvas { transition: none; } }
+html.gl-ready:not(.gl-road) .story39 .scene canvas { opacity: 0; }
+
+
+/* ---- memo frame ---- */
+/* ---- the memo's frame (not scoped again): a full-width navy band after the paper, before the footer. Conflicts with the old shared
+   styles (look.min.css .tag, .steps, .call) are reset here. ---- */
+html:has(.story39) { overflow-x: clip; }
+.read main > .story39 { grid-column: 1 / -1; }
+.story39 { position: relative; width: 100vw; margin: 72px calc(50% - 50vw) -96px; background: #0B1428; color: var(--text-1); border-top: 1px solid var(--hairline); }
+.story39 .s39-head { display: flex; flex-direction: column; height: 100lvh; padding: calc(var(--bar-h) + 40px) var(--pad-x) 0; pointer-events: none; }
+.story39 .s39-head a { pointer-events: auto; }
+.story39 .s39-head h2 { max-width: 18em; font-size: 40px; font-weight: 400; line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
+.story39 .s39-head p { margin-top: 12px; max-width: 36em; font-size: 17px; line-height: 1.6; color: var(--text-2); }
+.story39 .s39-head .world { position: relative; flex: 1; min-height: 0; margin: 24px calc(-1 * var(--pad-x)) 0; }
+.story39 .call h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.story39 .s39-end { display: block; height: 1px; }
+.story39 .tag { display: block; color: var(--text-1); font-weight: 400; }
+.story39 .call { display: block; margin-top: 0; padding-top: 0; border-top: 0; gap: 0; }
+.story39 .steps { margin-top: 0; grid-template-columns: minmax(0, 1fr); gap: 0; counter-reset: none; }
+.story39 .big { margin-top: 0; }
+.story39 .lede > p:first-child:empty { display: none; }
+.story39 .s39-entry { display: none; }
+@media (max-width: 1099px) { .story39 .s39-head { padding: calc(var(--bar-h) + 28px) 20px 0; } .story39 .s39-head h2 { font-size: 28px; } .story39 .s39-head .world { margin-inline: -20px; } }
+/* the pinned story's words sit under the memo's bar (84 px, 56 px on phones), as they sat under the home's */
+@media (max-width: 1099px) { .story39 .words { top: calc(var(--bar-h) + 10px); } }
+@media (max-width: 759px) {
+  .story39 .s39-head { height: auto; padding-top: 24px; }
+  /* the 3D scene takes its scale from this box: keep its full height, out of the flow (ORCH, 14 Dec: 1 px collapsed the scene) */
+  .story39 .s39-head { position: relative; padding-bottom: 36px; background: linear-gradient(to bottom, #0B1428 calc(100% - 36px), transparent); }   /* the road starts under the words, never behind them */
+  .story39 .s39-head .world { position: absolute; inset: 0 0 auto 0; height: 100svh; min-height: 480px; margin: 0; pointer-events: none; }
+  .story39 .s39-entry { display: flex; align-items: center; gap: 18px; margin-top: 8px; color: var(--text-3); font-size: var(--fs-small); }
+  .story39 .s39-entry a { display: inline-flex; align-items: center; min-height: var(--tap); }
+  .story39 .lede .skipcall { display: none; }
+  .story39 .call:not(.arrived) .count { visibility: hidden; }
+  html.gl-ready:not(.flat):not(.no-gl) .story39 .call:not(.arrived) .steps { opacity: 1; }
+}
