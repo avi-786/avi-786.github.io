@@ -44,8 +44,9 @@
     return r ? `${ys} and ${ms} ago` : `${ys} ago`;
   };
 
-  // Loose notes: each starts a little off the column, tilted, showing the app it used to live in.
-  const seed = [[-20, 46, -6], [24, -22, 5], [-14, 58, -4], [20, 14, 7], [-24, -10, -5], [16, 40, 4], [-8, -30, -7]];
+  // Loose notes: each starts a little off true, tilted, showing the app it used to live in.
+  // Job 34: shifts stay inside the column (-10 to -4 px) and the tilts and drops are picked so no card covers the label of the card before it.
+  const seed = [[-10, 30, -3], [-4, 50, 3], [-8, 14, -3], [-5, 24, 4], [-10, -4, -4], [-6, 10, 3], [-9, -20, -3]];
   let forced = false, lastK = -1;
   function settle() {
     if (forced || reduced()) { apply(0); return; }
@@ -98,8 +99,8 @@
     const d = head.getBoundingClientRect().top - top;
     if (Math.abs(d) > 24) scrollBy({ top: d, behavior: reduced() ? 'auto' : 'smooth' });
   }
-  function beginAsk(btn) {
-    forced = true; apply(0); frame();
+  function beginAsk(btn, auto) {
+    forced = true; apply(0); if (!auto) frame();
     const id = ++run;
     [q1, q2].forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
     nb.classList.add('asking');
@@ -110,8 +111,11 @@
     return id;
   }
 
-  q1.addEventListener('click', async () => {
-    const id = beginAsk(q1);
+  // auto: the first question runs once by itself when the section is half in view (no page scroll is moved for it)
+  let asked = false;
+  async function askOne(auto) {
+    asked = true;
+    const id = beginAsk(q1, auto);
     await rollTo(maxY(), 1300, id);
     if (id !== run) return;
     target.classList.add('hit');
@@ -119,13 +123,16 @@
     ans.innerHTML = `<p class="a1 fade">Write the conclusion first.<button class="chip" type="button" aria-label="Show note 1 in the notebook">1</button></p>`
       + `<p class="a2 fade">[1] Saved on 14 Mar 2023, ${ago()}: “Mentor: write the conclusion first.”</p>`
       + `<p class="a3 fade">Numbers in an answer are checked against the notes it shows. That is not a full check of every fact.</p>`;
+    if (auto && reduced()) ans.querySelectorAll('.fade').forEach(p => p.classList.remove('fade'));   // reduced motion: the answer is simply there
     $('.chip', ans).addEventListener('click', () => {
       if (innerWidth < 860) nb.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' });
       target.focus({ preventScroll: innerWidth >= 860 });
     });
-  });
+  }
+  q1.addEventListener('click', () => askOne(false));
 
   q2.addEventListener('click', async () => {
+    asked = true;
     const id = beginAsk(q2);
     await rollTo(maxY(), 900, id);
     if (id !== run) return;
@@ -137,6 +144,16 @@
     lk.textContent = 'Nothing close enough';
     ans.innerHTML = `<p class="a1 fade">Your notes don’t cover this.</p><p class="a2 fade">None of my notes was close enough, so it does not guess.</p>`;
   });
+
+  // The first question answers itself once: at once, still, under reduced motion; otherwise when the section is half in view.
+  const askSec = $('#ask');
+  if (reduced()) askOne(true);
+  else if (askSec && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => {
+      if (es.some(e => e.isIntersecting)) { io.disconnect(); if (!asked) askOne(true); }
+    }, { threshold: 0.5 });
+    io.observe(askSec);
+  }
 
   // Saving: the reader's line becomes today's note at the top. It stays in this page.
   input.addEventListener('focus', () => nb.classList.remove('asking'));
@@ -157,11 +174,12 @@
     input.value = '';
   });
 
-  /* ---- smaller checks: open on wide screens, folded on phones ---- */
+  /* ---- smaller checks: open at every width (job 34: only "Others do parts of this" and long source lists may fold) ---- */
   const more = $('#checks');
   if (more) {
-    if (innerWidth < 860) more.open = false;
-    else $('summary', more).tabIndex = -1;
+    more.open = true;
+    const sum = $('summary', more); sum.tabIndex = -1;
+    sum.addEventListener('click', e => e.preventDefault());
   }
 
   /* ---- the day sheet: one press shows an earlier day ---- */

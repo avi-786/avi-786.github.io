@@ -146,7 +146,8 @@ html.landing { overflow-x: clip; }
 /* ---- the bar: name at the left, one glass pill at the right (four places, a hairline, the grid mark and "Menu").
    Clear at the top of a page; a solid navy band with a hairline after 24 px of scroll (html.bar-solid, src/menu.js). It never hides. ---- */
 header.bar { position: fixed; inset: 0 0 auto 0; z-index: 30; height: var(--bar-h); padding: 0 var(--pad-x); display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  pointer-events: none; background: transparent; border-bottom: 1px solid transparent; transition: background-color 200ms ease, border-color 200ms ease; }
+  pointer-events: none; background: transparent; border-bottom: 1px solid transparent; transition: background-color 200ms ease, border-color 200ms ease;
+  color: var(--text-1); }   /* job 34: full cream on every page, so a page that sets its body text to 90% does not reach the bar */
 header.bar > * { pointer-events: auto; }
 html.bar-solid header.bar { background: var(--navy-950); border-bottom-color: var(--hairline); }
 header.bar .brand { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0; font-size: 17px; font-weight: 500; line-height: 1.2; letter-spacing: -.01em; white-space: nowrap;
@@ -365,3 +366,6 @@ html.menu-open body { overflow: hidden; }
 header.bar::before, body .bar::before, body.page .bar::before, body[data-paper] .bar::before, body.read[data-paper] .bar::before, body.read.scrolled[data-paper] .bar::before { display: none !important; }
 html.landing header.bar .brand, html.landing:not(.scrolled) header.bar .brand { opacity: 1; visibility: visible; }
 .read header.bar .brand, body.read header.bar .brand { padding: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; text-shadow: none; }
+
+/* job 34: the footer Email button keeps weight 500 and full cream even where a page resets its own buttons (".ag button { font: inherit }") */
+.site-foot .copy-email { font-weight: 500; color: var(--text-1); }

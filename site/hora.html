@@ -3,10 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hora, a tool by Aviral Tripathi</title>
-<meta name="description" content="Hora: one shortcut starts my timer and locks the sites I chose in Cold Turkey, a site blocker, and Hora checks that the lock came on. Built for my own use.">
+<title>Hora, a project by Aviral Tripathi</title>
+<meta name="description" content="Hora: one shortcut starts my timer and blocks the sites I chose. Cold Turkey, a separate app, does the blocking, and Hora checks that it came on. A tool I built and use myself.">
 <meta name="theme-color" content="#0B1428">
-<!-- 12-craft head -->
 <link rel="canonical" href="https://aviraltripathi.in/site/hora.html">
 <link rel="icon" href="../shared/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../shared/icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -14,30 +13,25 @@
 <link rel="manifest" href="../site.webmanifest">
 <meta property="og:site_name" content="Aviral Tripathi">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Hora, a tool by Aviral Tripathi">
-<meta property="og:description" content="Hora: one shortcut starts my timer and locks the sites I chose in Cold Turkey, a site blocker, and Hora checks that the lock came on. Built for my own use.">
+<meta property="og:title" content="Hora, a project by Aviral Tripathi">
+<meta property="og:description" content="One shortcut starts my timer and blocks the sites I chose. Cold Turkey, a separate app, does the blocking, and Hora checks that it came on.">
 <meta property="og:url" content="https://aviraltripathi.in/site/hora.html">
 <meta property="og:image" content="https://aviraltripathi.in/shared/og/og-hora.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="The Hora page: a tool I built that starts a timer and locks distracting sites">
+<meta property="og:image:alt" content="The Hora page: a Mac focus timer I built that hands the site lock to Cold Turkey">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Hora, a tool by Aviral Tripathi">
-<meta name="twitter:description" content="Hora: one shortcut starts my timer and locks the sites I chose in Cold Turkey, a site blocker, and Hora checks that the lock came on. Built for my own use.">
+<meta name="twitter:title" content="Hora, a project by Aviral Tripathi">
+<meta name="twitter:description" content="One shortcut starts my timer and blocks the sites I chose. Cold Turkey, a separate app, does the blocking, and Hora checks that it came on.">
 <meta name="twitter:image" content="https://aviraltripathi.in/shared/og/og-hora.jpg">
-<meta name="twitter:image:alt" content="The Hora page: a tool I built that starts a timer and locks distracting sites">
-<!-- /12-craft head -->
+<script>document.documentElement.classList.add("js")</script>
 <link rel="preload" href="../fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<style id="film-safe">.film-box video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9}</style>
-<link rel="stylesheet" href="../shared/look.min.css">
-<link rel="stylesheet" href="../shared/products.min.css">
-<link rel="stylesheet" href="../shared/pages.css">
+<link rel="stylesheet" href="../shared/system.css">
+<link rel="stylesheet" href="hora.css">
 <script src="../shared/site.js" defer></script>
-<script src="../shared/products.js" defer></script>
-<script id="film-link">/* part 8: "Watch the film" works even before site.js has loaded */document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.watch-film'),v=document.querySelector('.film-box video');if(!a||!v)return;e.preventDefault();e.stopPropagation();history.replaceState(null,'',a.getAttribute('href'));var b=document.querySelector('.film-play'),box=v.closest('.film-box'),r=matchMedia('(prefers-reduced-motion: reduce)').matches;v.dataset.asked='1';v.controls=true;if(b)b.hidden=true;box.scrollIntoView({behavior:r||e.detail===0?'auto':'smooth',block:'center'});v.focus({preventScroll:true});var p=v.play();if(p&&p.catch)p.catch(function(){});if(document.readyState!=='complete')addEventListener('load',function(){var q=box.getBoundingClientRect();if(q.top<0||q.bottom>innerHeight)box.scrollIntoView({behavior:'auto',block:'center'})},{once:true})},true)</script>
+<script src="hora.js" defer></script>
 </head>
-<body class="page" data-section="tools" data-light="tools">
-<!-- p21-p14 -->
+<body class="page sys hr" data-section="projects" data-light="tools">
 <a class="skip" href="#main">Skip to main content</a>
 <header class="bar" data-root="../">
   <a class="brand" href="../index.html">Aviral Tripathi</a>
@@ -48,67 +42,298 @@
   </div>
 </header>
 <main id="main">
-<div class="stage prod-hero" data-p7="1">
-  <div class="page-head">
-    <h1>Hora</h1>
-    <p class="q">No willpower against distractions? You do not need it.</p>
-    <p class="lead">One shortcut starts my timer and locks the sites I chose in Cold Turkey, a site blocker, and Hora checks that the lock came on.</p>
-    <p class="own">A tool I built for my own use. Not for sale.</p>
-    <p class="plain">Skipping the timer doesn't lift the lock before the session's time is up. Hora keeps the statistics of every session.</p>
-    <p class="watch"><a class="link watch-film" href="#h-film"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><circle class="ring" cx="12" cy="12" r="10" pathLength="1"/><path class="tri" d="M10 8.5v7l5.5-3.5z"/></svg><span>Watch the film<span class="wf-len">, 59 s</span></span></a></p>
+
+<!-- 1. First screen: name, his question, the one sentence, the status line, the keys, the film -->
+<section class="hr-top hr-w" aria-labelledby="hr-name">
+  <div class="hr-intro">
+    <h1 id="hr-name" class="t-title">Hora</h1>
+    <p class="hr-q t-subhead">No willpower against distractions? You do not need it.</p>
+    <p class="hr-one t-lead">One shortcut starts my timer and blocks the sites I chose. Cold Turkey, a separate app, does the blocking, and Hora checks that it came on.</p>
+    <p class="hr-status">I use it myself. It is not open to others yet.</p>
+    <div class="hr-keys">
+      <button class="hr-keybtn" type="button" id="hr-keys" aria-label="Control, Option, T" aria-describedby="hr-khint">
+        <span class="hr-key" data-k="0">Control</span><span class="hr-key" data-k="1">Option</span><span class="hr-key hr-key-t" data-k="2">T</span>
+      </button>
+      <p class="hr-khint" id="hr-khint" aria-live="polite">Press the keys, or just scroll, to start a sample session.</p>
+    </div>
   </div>
-  <section class="moment seq panel glass" data-kind="seq" aria-label="A sketch of Hora with made-up data">
-      <div class="m-top"><div class="m-tabs" role="tablist" aria-label="Two things Hora does"><button type="button" role="tab" id="mt-block" data-scene="block" aria-controls="ms-block" aria-selected="true" tabindex="0">The block</button><button type="button" role="tab" id="mt-week" data-scene="week" aria-controls="ms-week" aria-selected="false" tabindex="-1">The week</button></div></div>
-      <div class="m-stage"><div class="m-scene on" data-scene="block" id="ms-block" role="tabpanel" aria-labelledby="mt-block"><div class="hr hr4">
-      <div class="hr-top swap">
-        <p class="hr-top-a st sw-out" data-at="0" data-out="5800"><span class="keys"><kbd>Control</kbd><kbd>Option</kbd><kbd>T</kbd></span>
-          <span class="swap"><span class="hr-cd st sw-out" data-at="400" data-out="3600"><span class="cdot"></span><span class="cd" data-from="1500" data-end="3600">25:00</span></span><span class="tag st" data-at="3600">Skipped</span></span></p>
-        <p class="hr-top-c st" data-at="5800">Sped up · 25 minutes after the shortcut</p>
-      </div>
-      <div class="hr-web st" data-at="400"><p class="url">instagram.com</p>
-        <div class="hr-page swap">
-          <div class="pg-blocked st sw-out" data-at="900" data-out="5800"><p>Blocked by Cold Turkey</p></div>
-          <div class="pg-open st" data-at="5800"><span class="ph-row"></span><span class="ph-row s"></span><span class="ph-tile"></span><p>The site opens again.</p></div>
-        </div></div>
-      <p class="hr-cap swap">
-        <span class="st sw-out" data-at="1900" data-out="3600">Hora checks the block came on.</span>
-        <span class="st sw-out" data-at="3600" data-out="5800">Timer skipped. Site still blocked.</span>
-        <span class="st sw-out" data-at="7000" data-out="8400">Start the timer. Start the blocker.</span>
-        <span class="st" data-at="8400">One shortcut starts both.</span>
-      </p>
-      <ol class="rm-steps"><li>Control, Option, T: blocked by Cold Turkey.</li><li>Hora checks the block came on.</li><li>Timer skipped: site still blocked.</li><li>25 minutes after the shortcut: the site opens again.</li></ol></div></div><div class="m-scene" data-scene="week" id="ms-week" role="tabpanel" aria-labelledby="mt-week" aria-hidden="true" inert><div class="hr">
-      <p class="hr-k st" data-at="0">Sample week</p><p class="hr-sum st" data-at="0">9 sessions · 3 h 45 min logged</p>
-      <ol class="hr-bars st" data-at="400" aria-label="Minutes of focus each day, sample"><li><span class="bar3" style="--h:67%"></span><span class="d">Mon</span><span class="v">50</span></li><li><span class="bar3" style="--h:33%"></span><span class="d">Tue</span><span class="v">25</span></li><li><span class="bar3" style="--h:100%"></span><span class="d">Wed</span><span class="v">75</span></li><li><span class="bar3" style="--h:0%"></span><span class="d">Thu</span><span class="v">0</span></li><li><span class="bar3" style="--h:67%"></span><span class="d">Fri</span><span class="v">50</span></li><li><span class="bar3" style="--h:33%"></span><span class="d">Sat</span><span class="v">25</span></li><li><span class="bar3" style="--h:0%"></span><span class="d">Sun</span><span class="v">0</span></li></ol>
-      <p class="hr-k st" data-at="1200">One sample day</p><div class="hr-day st" data-at="1200"><p class="hr-line" aria-hidden="true"><span class="sg f" style="--w:24.51%"></span><span class="sg w" style="--w:11.76%"></span><span class="sg b" style="--w:4.90%"></span><span class="sg f" style="--w:24.51%"></span><span class="sg g" style="--w:34.31%"></span></p><ul class="hr-leg"><li><span class="sw f"></span>Focus, 50 min</li><li><span class="sw w"></span>Still working after the timer, 12 min</li><li><span class="sw b"></span>Break, 5 min</li><li><span class="sw g"></span>Away from the Mac: <span class="swap"><span class="st sw-out" data-at="1200" data-out="2600">35 min, no note yet</span><span class="st" data-at="2600">35 min, noted as lunch</span></span></li></ul></div></div></div></div>
-      <button type="button" class="m-replay">Play again</button>
-      <span class="m-dot" aria-hidden="true"></span>
-    </section>
-  <div class="prod-by">
-    <p class="m-note">Sample data, sketched from the app</p>
-    <p class="by-num"><b>131</b> automated tests; 130 of 131 pass when run just after midnight</p>
-    <p class="by-gh">The code is private. <a class="link" href="https://github.com/avi-786">My GitHub<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></p>
-  </div>
-</div>
-<section class="prod-sec" aria-labelledby="h-why"><h2 id="h-why">Why I built it</h2><div class="prod-story"><p>A focus timer counts the minutes; it does nothing when Instagram is one tab away. Session and RescueTime pair a timer with a blocker. I wanted one shortcut for my own timer and Cold Turkey.</p></div></section>
-<section class="prod-sec" aria-labelledby="h-do"><h2 id="h-do">What it does</h2><div><dl class="prod-rows"><div><dt>Press one shortcut</dt><dd>A session starts with a Cold Turkey lock on the chosen sites. Hora then reads the blocker&#x27;s data, for up to 8 seconds, until the lock shows as on.</dd></div><div><dt>Skip or reset the timer mid-session</dt><dd>The lock is set to stay until the session&#x27;s time is up, even if Hora&#x27;s service stops. My proof of that, and of the Mac being switched off, is limited so far. In Hora&#x27;s other mode the lock follows the timer instead, so a pause lifts it within a couple of minutes.</dd></div><div><dt>Let the time run out</dt><dd>The site opens again when the session&#x27;s time is up.</dd></div><div><dt>Open Statistics</dt><dd>Every session counted: the last 14 days in minutes, sessions per week, tags and a month calendar.</dd></div><div><dt>Open the day view</dt><dd>The timer and the Mac&#x27;s activity on one timeline. Gaps of 5 minutes or more are marked for a note.</dd></div></dl></div></section>
-<section class="prod-sec" aria-labelledby="h-proof"><h2 id="h-proof">What has been measured</h2><ul class="prod-proof"><li><b>131</b><p><span class="w">automated tests</span><span class="m">All passing, in 9 seconds, on 17 Nov 2026. Run again on 14 Dec 2026 just after midnight, 130 of 131 passed: one test puts a session that crosses midnight on the wrong day.</span></p><span class="s">Hora documentation</span></li><li><b>Up to 8 s</b><p><span class="w">to check the lock came on</span><span class="m">Hora reads a read-only copy of the blocker's data until the lock shows as on, and reports an error if it stays off.</span></p><span class="s">Hora code and README</span></li><li><b>Every 5 s</b><p><span class="w">a check of which app is in front</span><span class="m">720 checks an hour. After 2 minutes with no key or mouse, the Mac counts as not in use.</span></p><span class="s">Hora README</span></li><li><b>0</b><p><span class="w">outside packages</span><span class="m">Python's standard library only.</span></p><span class="s">Hora documentation</span></li></ul></section>
-<section class="prod-sec" aria-labelledby="h-film"><h2 id="h-film">The film</h2><div class="prod-film">
-  <div class="film-box"><video aria-label="The Hora film, 59 seconds" width="1920" height="1080" controls playsinline preload="none" poster="../shared/films/hora-poster.webp">
-<source src="../shared/films/hora-540.mp4" type="video/mp4" media="(max-width: 700px)"><source src="../shared/films/hora.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="../shared/films/hora-captions.vtt"></video><button class="film-play" type="button" hidden><span class="fp-pill"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><circle class="ring" cx="12" cy="12" r="10" pathLength="1"/><path class="tri" d="M10 8.5v7l5.5-3.5z"/></svg><span class="fp-t">Play<span class="fp-x"> the film</span></span><span class="fp-m">59 s, 3.2 MB</span></span></button></div>
-  <p class="fine">Recreated with sample data.</p></div></section>
-<section class="prod-status" aria-label="Status">
-  <div><p class="sl">All rights reserved.</p><p class="fine">The Hora log stays on my Mac.</p><p class="fine">Hora starts the timer; Cold Turkey does the blocking, and Hora never uses its password or edits its data. Requires Cold Turkey on Mac. It works with Cold Turkey today and is built so other blockers could be added. Its timer features follow Presto, an earlier focus timer app; credit to its authors.</p></div>
+  <figure class="hr-film">
+    <div class="hr-filmbox">
+      <video id="hr-video" width="1920" height="1080" playsinline preload="none" poster="../shared/films/hora-poster.webp" aria-label="The Hora film, 59 seconds, with music and no voice">
+        <source src="../shared/films/hora-540.mp4" type="video/mp4" media="(max-width: 700px)">
+        <source src="../shared/films/hora.mp4" type="video/mp4">
+        <track kind="captions" srclang="en" label="English" src="../shared/films/hora-captions.vtt">
+      </video>
+      <button class="hr-play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4l8.4-5.2z"/></svg><span>Play the film, 59 seconds</span></button>
+    </div>
+    <figcaption>
+      <span>With music, no voice. The film and every screen on this page use sample data.</span>
+      <span class="hr-credit">Film music: Sascha Ende, ende.app (CC BY 4.0)</span>
+    </figcaption>
+  </figure>
 </section>
-<nav class="prod-next" aria-label="Next tool">
-  <p class="nq">Saved hundreds of reels and cannot find the one you need?</p>
-  <p class="na"><a class="link next-a" href="verbatim.html">Next: Verbatim</a></p>
-  <p class="nm"><a class="link" href="tools.html">All tools</a><a class="link" href="../index.html">Home</a></p>
+
+<!-- 2 and 3. The session: a clock rail beside the old five steps, the check, and the moment -->
+<div class="hr-session hr-w" id="hr-session">
+
+  <aside class="hr-rail" id="hr-rail" aria-hidden="true">
+    <div class="hr-clock">
+      <p class="hr-clabel"><span class="hr-cmode" id="hr-cmode">Focus</span><span class="hr-sped" id="hr-sped">Sped up</span></p>
+      <p class="hr-ctime"><span id="hr-ctime">25:00</span><span class="hr-cleft" id="hr-cleft">left</span></p>
+      <div class="hr-bars">
+        <div class="hr-barrow hr-b-timer"><span class="hr-blabel">Hora timer</span><span class="hr-bval" id="hr-tval">running</span><span class="hr-track"><span class="hr-fill" id="hr-tfill"></span></span></div>
+        <div class="hr-barrow hr-b-lock"><span class="hr-blabel">Site lock</span><span class="hr-bval" id="hr-lval">on</span><span class="hr-track"><span class="hr-fill" id="hr-lfill"></span></span></div>
+      </div>
+    </div>
+  </aside>
+
+  <section class="hr-steps" aria-labelledby="h-steps">
+    <h2 id="h-steps" class="t-heading">Starting a focus session used to take me five steps</h2>
+    <p class="hr-sub">With only a timer running, I could still open Instagram.</p>
+    <div class="hr-before">
+      <ol class="hr-five">
+        <li>Decide how long to work.</li>
+        <li>Start a timer.</li>
+        <li>Open the blocker and start a block.</li>
+        <li>Check that the block is on.</li>
+        <li>Afterwards, write down how the session went.</li>
+      </ol>
+      <svg class="hr-brace" viewBox="0 0 40 240" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 H14 V112 L30 124 L14 136 V196 H2" /></svg>
+      <div class="hr-now">
+        <p class="hr-keycaps" aria-label="Control, Option, T"><span class="hr-key">Control</span><span class="hr-key">Option</span><span class="hr-key hr-key-t">T</span></p>
+        <p class="hr-nowline">One shortcut does the first four. Hora keeps the record itself.</p>
+        <p class="hr-quiet">Add Shift to type a different length.</p>
+      </div>
+    </div>
+
+    <div class="hr-checkw">
+    <h3 class="t-subhead hr-checkh">Hora checks that the block came on</h3>
+    <ol class="hr-check">
+      <li>Hora asks the blocker to lock my chosen sites for the length of the session.</li>
+      <li>It keeps looking, for up to 8 seconds, until the blocker shows the block as on.</li>
+      <li>If the block is not on, Hora shows me an error.</li>
+    </ol>
+    <p class="hr-sub">The blocker does the blocking. Hora never uses its password or edits its data.</p>
+    </div>
+  </section>
+
+  <section class="hr-moment" id="hr-moment" aria-labelledby="h-moment">
+    <div class="hr-pin">
+      <h2 id="h-moment" class="t-heading">What if I give up early?</h2>
+      <div class="hr-stage" id="hr-stage" tabindex="-1">
+        <div class="hr-app" aria-label="Sketch of Hora's window">
+          <p class="hr-apptop">Hora</p>
+          <p class="hr-appmode" id="hr-amode">Focus</p>
+          <p class="hr-apptime"><span id="hr-atime">24:50</span></p>
+          <div class="hr-appbtns">
+            <span class="hr-ghost" aria-hidden="true">Pause</span>
+            <button class="hr-skipbtn" type="button" id="hr-skip">Skip</button>
+            <span class="hr-ghost" aria-hidden="true">Reset</span>
+          </div>
+        </div>
+        <div class="hr-browser" id="hr-browser" aria-label="Sketch of a browser window">
+          <div class="hr-bbar"><span class="hr-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="hr-url"><svg class="hr-reload" id="hr-reload" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.8h-2.8"/></svg>instagram.com</span></div>
+          <div class="hr-bpage">
+            <div class="hr-blocked" id="hr-blocked">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>
+              <p class="hr-bmsg">Blocked by Cold Turkey</p>
+              <p class="hr-bleft"><span id="hr-bleft">24:50</span> left</p>
+            </div>
+            <div class="hr-feed" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="hr-mbars" aria-hidden="true">
+          <div class="hr-barrow hr-b-timer"><span class="hr-blabel">Hora timer</span><span class="hr-bval" id="hr-mtval">running</span><span class="hr-track"><span class="hr-fill" id="hr-mtfill"></span></span></div>
+          <div class="hr-barrow hr-b-lock"><span class="hr-blabel">Site lock</span><span class="hr-bval" id="hr-mlval">24:50 left</span><span class="hr-track"><span class="hr-fill" id="hr-mlfill"></span></span></div>
+        </div>
+      </div>
+      <p class="hr-cap t-lead" id="hr-cap" aria-live="polite"></p>
+      <p class="hr-again"><button class="hr-textbtn" type="button" id="hr-replay" hidden>Play it again</button></p>
+      <p class="hr-note">A drawing with sample times. My real tests used 1-minute locks and one 3-minute lock.</p>
+    </div>
+  </section>
+</div>
+
+<section class="hr-hard hr-w" aria-label="Hard mode">
+  <p>There is also a Hard mode. There the lock follows the timer: by default it is renewed every 2 minutes, and it ends soon after I pause.</p>
+</section>
+
+<!-- 4. The day, afterwards -->
+<section class="hr-day hr-w" aria-labelledby="h-day">
+  <div class="hr-lede">
+    <h2 id="h-day" class="t-heading">Afterwards, I can see where the day went</h2>
+    <p class="hr-sub">The Day view lays my sessions over what the Mac was doing: the app in front, idle time, and when it was asleep.</p>
+  </div>
+  <figure class="hr-dayfig">
+    <div class="hr-band" aria-hidden="true">
+      <span class="hr-seg s-focus" style="flex-grow:50"></span><span class="hr-seg s-over" style="flex-grow:12"></span><span class="hr-seg s-break" style="flex-grow:5"></span><span class="hr-seg s-away" id="hr-away" style="flex-grow:35"></span>
+    </div>
+    <ul class="hr-legend">
+      <li><i class="s-focus"></i>Focus<b>50 min</b></li>
+      <li><i class="s-over"></i>Still working after the timer<b>12 min</b></li>
+      <li><i class="s-break"></i>Break<b>5 min</b></li>
+      <li class="hr-awayrow"><i class="s-away"></i>Away<b>35 min</b><span class="hr-noteslot"><button class="hr-pill" type="button" id="hr-addnote">Add a note</button><span class="hr-noted" id="hr-noted" hidden>Noted: lunch</span></span></li>
+    </ul>
+    <figcaption>One sample afternoon</figcaption>
+  </figure>
+  <p class="hr-sub hr-honest">It can see which app was open, not what I was doing in it. So I add a note where it matters.</p>
+
+  <figure class="hr-week">
+    <p class="hr-weektotal t-lead">9 sessions, 3 h 45 min</p>
+    <div class="hr-wbars" role="img" aria-label="A sample week: 50 minutes on Monday, 25 on Tuesday, 75 on Wednesday, none on Thursday, 50 on Friday, 25 on Saturday, none on Sunday">
+      <span style="--m:50"><b>50</b><i></i><em>Mon</em></span><span style="--m:25"><b>25</b><i></i><em>Tue</em></span><span style="--m:75"><b>75</b><i></i><em>Wed</em></span><span style="--m:0"><b>0</b><i></i><em>Thu</em></span><span style="--m:50"><b>50</b><i></i><em>Fri</em></span><span style="--m:25"><b>25</b><i></i><em>Sat</em></span><span style="--m:0"><b>0</b><i></i><em>Sun</em></span>
+    </div>
+    <figcaption>One sample week, minutes of focus per day</figcaption>
+    <p class="hr-hist">Hora shows statistics by day, week and tag, and a month calendar. I can edit or delete any session, export them all as a spreadsheet file, and bring in history from Presto, an earlier focus timer.</p>
+  </figure>
+  <p class="hr-sub hr-private">Window titles are kept only if I switch that on. Hora's own records stay on my Mac.</p>
+</section>
+
+<!-- 5. What else it does -->
+<section class="hr-else hr-w" aria-labelledby="h-else">
+  <h2 id="h-else" class="t-heading">What else it does</h2>
+  <dl class="hr-rows">
+    <div>
+      <dt>Breaks</dt>
+      <dd>
+        <p>A short break is 5 minutes. After every fourth focus session, the break is 20. I can change all three lengths.</p>
+        <svg class="hr-cycle" viewBox="0 0 640 40" role="img" aria-label="Four focus sessions of 25 minutes, with 5-minute breaks between them and a 20-minute break after the fourth">
+          <g class="cf"><rect x="0" y="12" width="115" height="16"/><rect x="138" y="12" width="115" height="16"/><rect x="276" y="12" width="115" height="16"/><rect x="414" y="12" width="115" height="16"/></g>
+          <g class="cb"><rect x="117" y="18" width="19" height="4"/><rect x="255" y="18" width="19" height="4"/><rect x="393" y="18" width="19" height="4"/><rect x="531" y="18" width="92" height="4"/></g>
+        </svg>
+        <p class="hr-cyclekey"><span>Focus 25</span><span>Break 5</span><span>Long break 20, after the fourth</span></p>
+      </dd>
+    </div>
+    <div>
+      <dt>Rules</dt>
+      <dd><p>Breaks and focus can start on their own. The timer can keep counting past zero, pause when I am idle, and stop at a maximum length.</p></dd>
+    </div>
+    <div>
+      <dt>Tasks</dt>
+      <dd><p>I name what I am working on, tick it off, and tag time to see where it goes.</p></dd>
+    </div>
+  </dl>
+</section>
+
+<!-- 6. How it is built -->
+<section class="hr-built hr-w" aria-labelledby="h-built">
+  <div class="hr-lede">
+    <h2 id="h-built" class="t-heading">How it is built</h2>
+    <p class="hr-sub">Everything runs on my Mac, and there is no AI model in it.</p>
+  </div>
+  <div class="hr-stack">
+    <h3>What it is made of</h3>
+    <dl>
+      <div><dt>Mac app</dt><dd>Swift</dd></div>
+      <div><dt>Service</dt><dd>Python's standard library, SQLite</dd></div>
+      <div><dt>Browser view</dt><dd>Plain HTML, CSS and JavaScript</dd></div>
+      <div><dt>The lock</dt><dd>A separate blocker app, not part of Hora</dd></div>
+    </dl>
+  </div>
+  <figure class="hr-draw" id="hr-draw">
+    <div class="hr-mac">
+      <p class="hr-maclabel">My Mac</p>
+      <p class="hr-macedge">Hora's records stay inside</p>
+      <span class="hr-path" aria-hidden="true"><span class="hr-dot" id="hr-dot"></span></span>
+      <ol class="hr-stations">
+        <li><span class="hr-pt" aria-hidden="true"></span><b>I press the keys</b><span>Swift app: shortcut, menu bar, window</span></li>
+        <li><span class="hr-pt" aria-hidden="true"></span><b>One timer for the window, the browser view and the command line</b><span>Python service; it saves the end time, so a restart catches up</span></li>
+        <li class="hr-theirs"><span class="hr-pt" aria-hidden="true"></span><b>Cold Turkey locks, Hora checks</b><span>A separate app. Hora reads only whether the block is on</span></li>
+        <li><span class="hr-pt" aria-hidden="true"></span><b>The Mac's activity is noted</b><span>Front app and idle time, every 5 seconds</span></li>
+        <li><span class="hr-pt" aria-hidden="true"></span><b>The day comes back to me</b><span>Day view, statistics, spreadsheet export</span></li>
+      </ol>
+    </div>
+    <p class="hr-drawbtn"><button class="hr-pill" type="button" id="hr-send">Press the shortcut</button><span class="hr-quiet">Follows one press through the five parts</span></p>
+  </figure>
+  <p class="hr-mine t-lead">What I built: the shortcut, the timer, the check and the day record.</p>
+
+  <div class="hr-choicesw">
+  <h3 class="t-subhead hr-choicesh">Three choices, and what each costs</h3>
+  <ol class="hr-choices">
+    <li>
+      <p class="t-lead">One timer in the background, with its end time saved.</p>
+      <p class="hr-cost">The cost: a small service has to keep running even when the window is closed.</p>
+    </li>
+    <li>
+      <p class="t-lead">Cold Turkey enforces the lock. Hora asks and checks.</p>
+      <p class="hr-cost">The cost: it needs Cold Turkey installed with a block set up, and the check confirms the block is on, not that a browser refused a page.</p>
+    </li>
+    <li>
+      <p class="t-lead">Timer, Mac activity and my notes on one timeline.</p>
+      <p class="hr-cost">The cost: it sees apps and idle time, not the work itself.</p>
+    </li>
+  </ol>
+  </div>
+
+</section>
+
+<!-- 7. Checks, status, others -->
+<section class="hr-proof hr-w" aria-labelledby="h-proof">
+  <h2 id="h-proof" class="t-heading">What I have checked, and what I have not</h2>
+  <div class="hr-tablewrap">
+    <table class="hr-table">
+      <thead><tr><th scope="col">What</th><th scope="col">Result</th><th scope="col">When</th><th scope="col">What it does not show</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Automated tests, full set</th><td data-h="Result"><span class="hr-res">131 of 131</span> passed</td><td data-h="When">14 Dec 2026, run in UTC</td><td data-h="What it does not show">The command-line and web-server checks ran on local test set-ups. No real blocker or outside network was used.</td></tr>
+        <tr><th scope="row">The same tests in my own time zone</th><td data-h="Result"><span class="hr-res">130 of 131</span> passed</td><td data-h="When">14 Dec 2026, just after midnight</td><td data-h="What it does not show">The failure: a note typed from the command line across midnight lands on the wrong date.</td></tr>
+        <tr><th scope="row">Real Cold Turkey locks</th><td data-h="Result">1-minute locks, and one 3-minute lock that ended</td><td data-h="When">November 2026</td><td data-h="What it does not show">A full 25-minute session across browsers.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="hr-unmeasured t-lead">I have not measured minutes saved or focus gained.</p>
+
+  <h2 class="t-heading hr-statush" id="h-status">What works, and what is next</h2>
+  <div class="hr-status2">
+    <div class="hr-col">
+      <h3 class="t-lead">Works</h3>
+      <ul>
+        <li>One shortcut, with my own keys and session lengths.</li>
+        <li>The check that the block came on.</li>
+        <li>Normal and Hard lock modes.</li>
+        <li>The Day view, statistics and spreadsheet export.</li>
+        <li>One timer across the window, the browser view and the command line.</li>
+      </ul>
+    </div>
+    <div class="hr-col">
+      <h3 class="t-lead">Next</h3>
+      <ul>
+        <li>A full-length session filmed through Skip and release, on a test site.</li>
+        <li>What happens to the lock when Hora's service stops and restarts.</li>
+        <li>One test fails just after midnight. Known, not fixed.</li>
+        <li>A stopwatch test against doing it by hand.</li>
+        <li>Other site blockers.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="hr-sub hr-maconly2">It runs on a Mac only, and there is no release date.</p>
+
+  <div class="hr-endrow">
+  <details class="hr-more hr-othersw" open>
+  <summary><h3 class="t-subhead hr-othersh">Others do parts of this</h3><span class="hr-more-k" aria-hidden="true"></span></summary>
+  <dl class="hr-others">
+    <div><dt><a class="link" href="https://stayinsession.com/" target="_blank" rel="noopener">Session<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></dt><dd>Pairs a timer with blocking and progress tracking on the Mac.</dd></div>
+    <div><dt><a class="link" href="https://help.rescuetime.com/article/297-how-to-start-a-focus-session" target="_blank" rel="noopener">RescueTime<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></dt><dd>Its Focus Sessions block sites on a countdown and sum up the session.</dd></div>
+  </dl>
+  </details>
+  <div class="hr-coda">
+  <p class="hr-wanted">I wanted one key that starts my timer, locks my distractions and keeps a log of my whole day.</p>
+  <p class="hr-credit2">Hora's timer was inspired by Presto, an earlier focus timer app.</p>
+  <p class="hr-rights">All rights reserved.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 8. Next project -->
+<nav class="hr-next hr-w" aria-label="Next project">
+  <p class="t-subhead">Saved hundreds of reels and cannot find the one you need?</p>
+  <p><a class="link hr-next-a" href="verbatim.html">Next: Verbatim</a></p>
+  <p><a class="link" href="tools.html">All projects</a></p>
 </nav>
+
 </main>
 <footer class="site-foot">
   <nav aria-label="Site"><ul><li><a href="../site/investing.html">Investing</a></li><li><a href="../site/tools.html">Projects</a></li><li><a href="../cv.html">CV</a></li></ul>
   <ul><li><span class="sf-email"><span class="em-wrap"><button class="copy-email" type="button"><span>Email</span></button><span class="copy-note" role="status"></span></span></span></li><li><a href="https://www.linkedin.com/in/avirall/">LinkedIn<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></li><li><a href="https://github.com/avi-786">GitHub<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></li></ul></nav>
-  <p class="sf-credit">Film music: Sascha Ende, ende.app (CC BY 4.0)</p>
   <div class="sf-tail"><p>Aviral Tripathi, 2026</p><p class="copy-note sf-note" role="status"></p></div>
 </footer>
 </body>

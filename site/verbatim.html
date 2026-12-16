@@ -49,6 +49,7 @@
     <h1 id="vb-name" class="t-title">Verbatim</h1>
     <p class="vb-q t-subhead">Saved hundreds of reels and cannot find the one you need?</p>
     <p class="vb-one t-lead">I ask my saved videos a question, and it takes me to the exact <span class="nw">second.<a class="chip" href="#c1" aria-label="Source 1">1</a></span></p>
+    <p class="vb-cond">The jump to the second depends on the video site: it works where the site's links accept a time.</p>
     <p class="vb-status">I use it myself. It is not open to others yet.</p>
   </div>
   <figure class="vb-film">
@@ -115,24 +116,24 @@
 <!-- 3. Two more ways -->
 <section class="vb-ways w" aria-labelledby="h-ways">
   <h2 id="h-ways" class="t-heading">Two more ways I use it</h2>
-  <p class="vb-sub t-lead">It also works on lectures and podcasts.</p>
 
   <div class="way">
     <div class="way-text">
       <h3 class="t-subhead">Learn a topic from videos I pick</h3>
+      <p class="way-why">For a topic like the GMAT there can be a thousand videos, and about ten are worth watching. I pick those ten myself and ask them all at once, instead of watching each one end to end.</p>
       <ul class="pts">
-        <li>I put the few videos worth watching in a notebook and ask them all at once, including where they disagree and what none of them <span class="nw">covers.<a class="chip" href="#c5" aria-label="Source 5">5</a></span></li>
+        <li>They go into a notebook, and I can also ask where they disagree and what none of them <span class="nw">covers.<a class="chip" href="#c5" aria-label="Source 5">5</a></span></li>
         <li>Learn spots the same reel posted twice and pulls out the ideas and what to know first. Each day it offers one thing to learn, with a condition for when it counts as <span class="nw">done.<a class="chip" href="#c6" aria-label="Source 6">6</a></span></li>
       </ul>
     </div>
     <div class="paper today" id="today" aria-label="Sample Learn card">
       <p class="pp-k">Today</p>
-      <p class="pp-t">Closing an interview</p>
+      <p class="pp-t">GMAT prep</p>
       <div class="dupe" aria-hidden="true"><span class="r r1"></span><span class="r r2"></span><span class="r r3"></span><span class="r r4"></span></div>
       <p class="pp-s">From 4 saved reels. Two are the same video, so it counts 3.</p>
       <dl class="pp-dl">
-        <div><dt>Know first</dt><dd>What the role needs in its first 90 days</dd></div>
-        <div><dt>Done when</dt><dd>I can say the three closing lines without notes</dd></div>
+        <div><dt>Know first</dt><dd>How the test is scored</dd></div>
+        <div><dt>Done when</dt><dd>I can explain the scoring without notes</dd></div>
       </dl>
     </div>
   </div>
@@ -140,6 +141,7 @@
   <div class="way">
     <div class="way-text">
       <h3 class="t-subhead">Keep up with the shows I follow</h3>
+      <p class="way-why">Banks, brokerages and the business podcasters all have their own shows, and I cannot go through a hundred sources every day. I wanted the useful signals in a two- or three-page memo each morning.</p>
       <p class="big"><span class="t-heading">331.5 hours</span> of new episodes in 30 days from the shows on my list. That is about 11 hours a <span class="nw">day.<a class="chip" href="#c7" aria-label="Source 7">7</a></span></p>
       <ul class="pts">
         <li>It fetches each new episode's words with their times and who is speaking, and leaves out the ads where it <span class="nw">can.<a class="chip" href="#c8" aria-label="Source 8">8</a></span></li>
@@ -172,7 +174,7 @@
         <li><span class="n">2</span><p class="s1">It gets the words</p><p class="s2">If a video has captions, it reads them. If not, it listens and writes down what is said (MLX Whisper). If a reel is only text over music, it reads the text on <span class="nw">screen.<a class="chip" href="#c11" aria-label="Source 11">11</a></span></p><p class="s3">A one-hour lecture, written out on my Mac, was ready to ask in 5 <span class="nw">minutes.<a class="chip" href="#c12" aria-label="Source 12">12</a></span></p></li>
         <li><span class="n">3</span><p class="s1">It files them with their times</p><p class="s2">Summaries, key facts and labels. Timed passages in PostgreSQL, searchable by keyword and by meaning (pgvector).</p></li>
         <li><span class="n">4</span><p class="s1">I ask</p><p class="s2">Keyword and meaning search, then reranking. Or a deeper search that starts from the summaries.</p></li>
-        <li><span class="n">5</span><p class="s1">It answers, with the second</p><p class="s2">Each point cites its passage, and the link opens the source at that time.</p></li>
+        <li><span class="n">5</span><p class="s1">It answers, with the second</p><p class="s2">Each point cites its passage, and the link opens the source at that time, where the site allows it.</p></li>
       </ol>
     </div>
   </figure>
@@ -180,9 +182,9 @@
 
   <h3 class="t-subhead h-choices">Three choices, and what each costs</h3>
   <div class="choices">
-    <div class="choice"><p class="c-t">Read words that already exist before listening.</p><p><span class="c-k">Why</span> Captions take almost no computing, so the quick route and the heavy one fill the same index.</p><p><span class="c-k">Cost</span> Results still depend on the site, the language and the sound.</p></div>
-    <div class="choice"><p class="c-t">Keep the time and the source on every passage.</p><p><span class="c-k">Why</span> Any answer can be checked in its place in the video.</p><p><span class="c-k">Cost</span> On some sites the link cannot jump to the second, so I read the timed text in Verbatim instead.</p></div>
-    <div class="choice"><p class="c-t">Give podcasts their own worker and save my instructions.</p><p><span class="c-k">Why</span> A schedule can write the same kind of memo each time new episodes arrive.</p><p><span class="c-k">Cost</span> One more background service on my Mac.</p></div>
+    <div class="choice"><p class="c-t">Read words that already exist before listening.</p><p><span class="c-k">Why</span> Captions cost almost no computing, so the quick and heavy routes fill one index.</p><p><span class="c-k">Cost</span> Results still depend on the site, the language and the sound.</p></div>
+    <div class="choice"><p class="c-t">Keep the time and source on every passage.</p><p><span class="c-k">Why</span> Any answer can be checked in its place in the video.</p><p><span class="c-k">Cost</span> Some sites' links cannot open at a second; there I read the timed text in Verbatim.</p></div>
+    <div class="choice"><p class="c-t">Give podcasts their own worker and save my instructions.</p><p><span class="c-k">Why</span> A schedule writes the same kind of memo as new episodes arrive.</p><p><span class="c-k">Cost</span> One more background service on my Mac.</p></div>
   </div>
 
   <div class="stack-wrap">
@@ -194,7 +196,7 @@
       <div><dt>Background jobs</dt><dd>Redis, Celery</dd></div>
       <div><dt>Library</dt><dd>PostgreSQL with pgvector</dd></div>
       <div><dt>Fetching media</dt><dd>yt-dlp, FFmpeg</dd></div>
-      <div><dt>Speech to text</dt><dd>MLX Whisper, Parakeet, Qwen3-ASR</dd></div>
+      <div><dt>Speech to text</dt><dd>MLX Whisper, Parakeet, <span class="nw">Qwen3-ASR</span></dd></div>
       <div><dt>Summaries and answers</dt><dd>OpenAI models</dd></div>
     </dl>
   </div>
@@ -208,7 +210,7 @@
     <div class="bign"><p class="t-title">29 of 30</p><p>I wrote 20 questions that asked for 30 separate things. It got 29 right, and nothing was marked as made <span class="nw">up.<a class="chip" href="#c13" aria-label="Source 13">13</a></span></p><p class="quiet">Each engine ran once, so a gap of one means little.</p></div>
     <div class="bign"><p class="t-title">7 of 7</p><p>Seven of those things were not in my library. Each time, it said <span class="nw">so.<a class="chip" href="#c4" aria-label="Source 4">4</a></span></p></div>
   </div>
-  <p class="honest t-lead">One add-on engine, LightRAG, scored 30 of 30 and answered in half the time. I can switch to <span class="nw">it.<a class="chip" href="#c14" aria-label="Source 14">14</a></span></p>
+  <p class="honest t-lead">One add-on engine, LightRAG, scored 30 of 30 and answered in half the time. It searched its own index, built from a 97-document export of my library, so the two did not search the same material. I can switch to <span class="nw">it.<a class="chip" href="#c14" aria-label="Source 14">14</a></span></p>
 
   <div class="tables">
     <figure class="tbl">
@@ -272,7 +274,7 @@
       <h3 class="t-lead">Next</h3>
       <ul>
         <li>A stopwatch test against doing it by hand.</li>
-        <li>Scored tests of Hindi, Hinglish and who said <span class="nw">what.<a class="chip" href="#c16" aria-label="Source 16">16</a></span></li>
+        <li>Scored tests of Hindi beyond read-aloud speech, of Hinglish, and of who said <span class="nw">what.<a class="chip" href="#c16" aria-label="Source 16">16</a></span></li>
         <li>A score for RAGFlow, a ninth <span class="nw">engine.<a class="chip" href="#c13" aria-label="Source 13">13</a></span></li>
         <li>Episodes with no feed and no published transcript.</li>
         <li>GraphRAG that handles a deleted video without a full rebuild.</li>

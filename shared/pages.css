@@ -986,7 +986,8 @@ html.sv-lock main { z-index: 300; }
 /* ---- the bar: name at the left, one glass pill at the right (four places, a hairline, the grid mark and "Menu").
    Clear at the top of a page; a solid navy band with a hairline after 24 px of scroll (html.bar-solid, src/menu.js). It never hides. ---- */
 header.bar { position: fixed; inset: 0 0 auto 0; z-index: 30; height: var(--bar-h); padding: 0 var(--pad-x); display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  pointer-events: none; background: transparent; border-bottom: 1px solid transparent; transition: background-color 200ms ease, border-color 200ms ease; }
+  pointer-events: none; background: transparent; border-bottom: 1px solid transparent; transition: background-color 200ms ease, border-color 200ms ease;
+  color: var(--text-1); }   /* job 34: full cream on every page, so a page that sets its body text to 90% does not reach the bar */
 header.bar > * { pointer-events: auto; }
 html.bar-solid header.bar { background: var(--navy-950); border-bottom-color: var(--hairline); }
 header.bar .brand { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0; font-size: 17px; font-weight: 500; line-height: 1.2; letter-spacing: -.01em; white-space: nowrap;
@@ -1205,3 +1206,167 @@ html.menu-open body { overflow: hidden; }
 header.bar::before, body .bar::before, body.page .bar::before, body[data-paper] .bar::before, body.read[data-paper] .bar::before, body.read.scrolled[data-paper] .bar::before { display: none !important; }
 html.landing header.bar .brand, html.landing:not(.scrolled) header.bar .brand { opacity: 1; visibility: visible; }
 .read header.bar .brand, body.read header.bar .brand { padding: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; text-shadow: none; }
+
+/* job 34: the footer Email button keeps weight 500 and full cream even where a page resets its own buttons (".ag button { font: inherit }") */
+.site-foot .copy-email { font-weight: 500; color: var(--text-1); }
+/* ==== job 36-flow, Part 2 (ORCH, 14 Dec 2026): rooms, the arrival line, the closing room, and the section fixes.
+   Appended last to site.css and shared/pages.css. The plan and its reasons: jobs/36-flow/out/plan.md, out/sections.md. ==== */
+
+/* ---- the arrival line: every heading a link lands on sits this far under the bar, on every page ---- */
+:root { --arrive: 56px; }
+@media (max-width: 1023px) { :root { --arrive: 32px; } }
+@media (max-width: 759px) { :root { --arrive: 28px; } }
+html { scroll-behavior: auto; scroll-padding-top: calc(var(--bar-h) + var(--arrive)); }   /* src/arrive.js glides or cuts; the browser's own long smooth scroll is off */
+.flow [tabindex="-1"]:focus { outline: none; }   /* focus moves to the place on arrival; the place itself shows no ring */
+.veil { position: fixed; inset: 0; z-index: 25; background: var(--navy-950, #0B1428); opacity: 0; pointer-events: none; }   /* under the bar (z 30) */
+
+/* ---- Home: each place is a room at least one screen tall; its heading at the arrival line; nothing from the neighbour on arrival ---- */
+.room { min-height: 100vh; min-height: 100svh; padding-top: calc(var(--bar-h) + var(--arrive)); display: flex; flex-direction: column; }
+.room > * { flex: none; }
+.room > h2, .room .e-words > h2 { margin-top: 0; }
+.room > .anchor-old { position: absolute; top: calc(var(--bar-h) + var(--arrive)); }
+header.bar[data-home] .nav a.here { color: var(--text-1); background: rgba(244,237,224,.13); }
+
+/* Investing (fault 3): the rows run to the same right edge as the bar, the projects and the footer; the note closes the room */
+.inv14 .ix13-list, .inv14 .note { max-width: none; }
+.inv14 .note { margin-top: auto; padding-top: 28px; }
+.inv14 { padding-bottom: 72px; }
+/* Projects (fault 8): the marker of the row whose sketch shows sits on the column, as a short coral rule on the row's top line;
+   the sketch lies flat on the ground with a hairline, each sketch as tall as its own content (no empty floor) */
+@media (min-width: 1100px) {
+  .tool::before { left: 0; top: -1px; bottom: auto; width: 48px; height: 2px; }
+  .film { box-shadow: none; align-items: start; }
+  .film > .tsk { align-self: start; }
+}
+.tsk { border-radius: 12px; background: rgba(11,20,40,.38); border-color: var(--hairline, rgba(244,237,224,.16)); }
+.tools-part { padding-bottom: 72px; }
+.tools-part .tools { margin-bottom: auto; }
+
+/* the hero's road ends at Today on tall screens (fault 2): the empty glass past it is cut, and the next room starts where it ends */
+@media (max-width: 1099px) {
+  .journey { margin-bottom: -150px; clip-path: inset(0 0 150px 0); }
+  .world .road2d svg, .world .r2-top, .world .r2-ghost { -webkit-mask-image: linear-gradient(transparent, #000 60px, #000 calc(100% - 245px), transparent calc(100% - 150px)); mask-image: linear-gradient(transparent, #000 60px, #000 calc(100% - 245px), transparent calc(100% - 150px)); }
+}
+
+/* ---- the closing room: Contact, the road's next stop (plan.md b). With the footer it makes exactly the last screen. ---- */
+:root { --foot-h: 93px; }
+@media (max-width: 759px) { :root { --foot-h: 177px; } }
+.hello.end { position: relative; isolation: isolate; min-height: calc(100vh - var(--foot-h)); min-height: calc(100svh - var(--foot-h)); padding-bottom: 0; overflow: hidden; }
+.hello.end::before { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background: radial-gradient(38% 44% at 74% 70%, rgba(255,107,91,.14), transparent 72%); }   /* no darkening band: it left a seam above the footer on phones */
+.end .e-words h2 { font-size: 40px; line-height: 1.15; font-weight: 400; letter-spacing: -.025em; }
+.end .e-words .line { margin-top: 24px; max-width: 12.5em; font-size: 56px; line-height: 1.1; font-weight: 300; letter-spacing: -.03em; color: var(--text-1); }@media (max-width: 1099px) { .end .e-words .line { font-size: 40px; } }@media (max-width: 759px) { .end .e-words .line { font-size: 34px; } }
+.end .ways { margin-top: 44px; }
+.end .copy-note { min-height: 28px; margin-top: 8px; }
+.eroad { display: block; overflow: visible; pointer-events: none; }
+.eroad .edge, .eroad .ink, .eroad .ahead, .eroad .disc, .eroad .open, .eroad .pin { vector-effect: non-scaling-stroke; }
+.eroad .band { fill: none; stroke: rgba(244,237,224,.09); stroke-width: 46; stroke-linecap: round; }
+.eroad .edge { fill: none; stroke: rgba(244,237,224,.30); stroke-width: 1.2; }
+.eroad .ink { fill: none; stroke: var(--coral, #FF6B5B); stroke-width: 3; stroke-linecap: round; }
+.eroad .ahead { fill: none; stroke: rgba(244,237,224,.3); stroke-width: 1.5; stroke-dasharray: 2 10; stroke-linecap: round; }
+.eroad .disc { fill: rgba(244,237,224,.10); stroke: rgba(244,237,224,.55); stroke-width: 1.2; }
+.eroad .dot { fill: var(--cream-100, #F4EDE0); }
+.eroad .pin { stroke: rgba(244,237,224,.45); stroke-width: 1; }
+.eroad .open { fill: rgba(11,20,40,.55); stroke: var(--coral, #FF6B5B); stroke-width: 2; }
+.eroad text { fill: var(--text-2); font-size: 15px; font-family: inherit; }
+.eroad .pen { transform-box: view-box; }
+.eroad.wide { position: absolute; left: 0; right: 0; bottom: 8px; width: 100%; height: 46%; z-index: -1; }
+.eroad.flat { display: none; }
+@media (min-width: 1800px) { .eroad.wide { height: 52%; } }   /* 2560: the drawing keeps its weight against the wide ground */
+@media (max-width: 1023px) {
+  .eroad.wide { display: none; }
+  /* words first at the arrival line, then the four ways, and the road below them in the open space (ORCH decision 1) */
+  .eroad.flat { display: block; margin-top: auto; padding-bottom: 20px; width: min(100%, 520px); height: auto; }
+  .eroad.flat text { font-size: 15px; }
+}
+@media (max-width: 759px) {
+  .end .e-words h2 { font-size: 28px; }
+  .end .e-words .line { margin-top: 14px; font-size: 28px; }
+  .end .ways { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .end .ways .coral { grid-column: 1 / -1; }
+  .end .ways .btn { justify-content: center; padding-left: 10px; padding-right: 10px; }
+}
+/* the entrance, under 700 ms, once per visit: his line settles, then the pen draws Today to the open stop. Email never waits. */
+.end .e-words > * { transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out); }
+.end .e-words .line { transition-delay: 40ms; }
+.flow-end .end:not(.arrived) .e-words > * { opacity: 0; transform: translateY(12px); }
+.eroad .ink.draw { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 480ms var(--ease-out) 40ms; }
+.flow-end .end:not(.arrived) .eroad .ink.draw { stroke-dashoffset: 1; }
+.eroad .open { transition: opacity 160ms ease 360ms; }
+.eroad .pen { transition: opacity 160ms ease 40ms, transform 480ms var(--ease-out) 40ms; }
+.flow-end .end:not(.arrived) .eroad .open, .flow-end .end:not(.arrived) .eroad .pen { opacity: 0; }
+.flow-end .end:not(.arrived) .eroad.wide .pen { transform: translate(-150px, -40px); }
+.flow-end .end:not(.arrived) .eroad.flat .pen { transform: translate(-60px, -12px); }
+.end.still .e-words > *, .end.still .eroad * { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .end .e-words > *, .eroad .ink, .eroad .open, .eroad .pen { transition: opacity 150ms ease !important; transform: none !important; }
+}
+
+/* ---- menu (faults 6 and 10, lines.md): sheets fanned so each visible title is whole; no sheets on phones; Esc only with a keyboard ---- */
+@media (min-width: 1024px) {
+  .menu .msheet:not(.front) .h, .menu .msheet:not(.front) .t { opacity: 0; }   /* the sheet behind shows only its edge, never a cut word */
+}
+@media (max-width: 1023px) { .menu .sheets { display: none; } }
+.menu .mfoot .esc { display: none; }
+html.kbd .menu .mfoot .esc { display: inline; }
+
+/* ---- Projects page (fault 5): on phones each picture runs the full width of the screen and shows the whole frame ---- */
+@media (max-width: 760px) {
+  .tp-row .tp-shot { margin-left: calc(var(--pad-x) * -1); margin-right: calc(var(--pad-x) * -1); border-radius: 0; border-left: 0; border-right: 0; }
+  .tp-row .tp-shot img { aspect-ratio: 16 / 9; object-fit: cover; }
+}
+
+/* ---- the intro: three short paragraphs with a breath between them (ORCH's 18:25 text; its one place is tools/p36_flow.py INTRO) ---- */
+.hero .who .about p { text-wrap: pretty; }
+.hero .who .about p + p { margin-top: .55em; }
+
+/* ---- tablets: the wide road, across the full width under the four ways ---- */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .eroad.flat { display: none; }
+  .eroad.wide { display: block; position: static; margin: auto calc(var(--pad-x) * -1) 0; width: calc(100% + var(--pad-x) * 2); height: auto; padding-bottom: 12px; }
+}
+
+/* ---- tall wide screens (2560x1300 and the like): Investing keeps its rhythm instead of leaving a gap above its note ---- */
+@media (min-width: 1024px) and (min-height: 1100px) {
+  .inv14 .ix13-group { margin-top: 72px; }
+  .inv14 .ix13-row { padding-top: 22px; padding-bottom: 22px; }
+  .inv14 > .sub { margin-top: 14px; }
+}
+
+/* ---- page tops (fault 7): every page's title in one style, at the arrival line. CV keeps its own title words. ---- */
+.ix13 { padding-top: calc(var(--bar-h) + var(--arrive)); }
+.tp-head { padding-top: calc(var(--bar-h) + var(--arrive)); }
+.ix13-head h1, .tp-head h1, .cvtop h1 { font-size: var(--fs-display); line-height: 1.05; font-weight: 300; letter-spacing: -.035em; }
+.cvtop { padding-top: calc(var(--bar-h) + var(--arrive)); align-items: flex-start; }
+.cvtop h1 { margin: 0 0 10px -3px; }
+.cvtop .face { margin-top: 4px; }
+/* the investing sheets (memos, thesis, valuation, options): the sheet's top edge is the place, on the arrival line */
+body.read main { padding-top: calc(var(--bar-h) + var(--arrive)); }
+/* CV on phones (fault 9, layout only): the title on the arrival line with the photo beside it; the words below use the full width */
+@media (max-width: 759px) {
+  .cvtop { position: relative; display: block; padding-top: calc(var(--bar-h) + var(--arrive)); }
+  .cvtop .face { position: absolute; right: var(--pad-x); top: calc(var(--bar-h) + var(--arrive)); width: 64px; height: 64px; margin: 0; }
+  .cvtop > div:nth-child(2) { padding-right: 0; }
+  .cvtop h1, .cvtop .lead { padding-right: 76px; }
+  .cvtop .dl-phone { margin-top: 18px; }
+  .cvtop .acts { margin-top: 10px; }
+}
+/* the sheet's own header is a little tighter, so the title is not pushed down by the sheet's new place; one crumb line on wide screens */
+body.read .paper { padding-top: 40px; }
+body.read .paper .crumb { margin-bottom: 18px; }
+@media (min-width: 760px) {   /* back and next on one line, the group under them: the same height on all five sheets */
+  body.read .paper .crumb { display: grid; grid-template-columns: auto 1fr auto; row-gap: 6px; }
+  body.read .paper .crumb .back { grid-area: 1 / 1; }
+  body.read .paper .crumb .next { grid-area: 1 / 3; margin-left: 0; }
+  body.read .paper .crumb .grp { grid-area: 2 / 1 / 3 / -1; }
+}
+@media (max-width: 759px) { body.read .paper { padding-top: 28px; } }
+
+/* ---- menu: the Contact cell carries the closing room's road end (fault 6) ---- */
+.menu .cell.con { position: relative; }
+.menu .m-end { position: absolute; right: var(--pad-x); bottom: 24px; width: min(300px, 46%); height: auto; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%); mask-image: linear-gradient(90deg, transparent, #000 34%); }
+@media (max-width: 1023px) { .menu .m-end { display: none; } }
+
+/* ---- narrow CV and sheets: a sticky "Contents" row sits under the bar (44 px on the CV, 50 px on the sheets); the arrival line is under it ---- */
+@media (max-width: 1099px) { html:has(.cv-now) { scroll-padding-top: calc(var(--bar-h) + 44px + var(--arrive)); } }
+@media (max-width: 860px) { html:has(.paper .toc) { scroll-padding-top: calc(var(--bar-h) + 50px + var(--arrive)); } }

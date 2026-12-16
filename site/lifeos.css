@@ -18,7 +18,7 @@
 .nw { white-space: nowrap; }
 
 /* ---- shared button feel ---- */
-.lo button { font: inherit; }
+.lo main button { font: inherit; }   /* job 34: main only, so the shared footer's Email button keeps the site look */
 .film-play, .nb-save, .q, .sh-btn, .tag { -webkit-tap-highlight-color: transparent; }
 .nb-save:active, .q:active, .sh-btn:active { transform: scale(var(--press)); }
 
@@ -354,5 +354,17 @@
   .film-play { background: #0E182E; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
+/* job 34: on a phone the day sheet shows the to-dos too, so "on one screen" is true at every width (review CAN WAIT) */
+@media (max-width: 859px) {
+  .sh-body { grid-template-areas: "todo" "plan" "rout"; }
+  .sh-todo { display: block; }
+  .sh-todo .sh-list li { padding: 6px 0; }
+}
+
+/* job 34: "Smaller checks" stays open at every width, so its heading is a heading, not a control */
+.more summary { pointer-events: none; cursor: default; }
+.more-k { display: none; }
+
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 200ms; animation-timing-function: cubic-bezier(.23, 1, .32, 1); }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
