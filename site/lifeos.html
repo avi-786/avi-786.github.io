@@ -16,14 +16,14 @@
 <meta property="og:title" content="Life-OS, a project by Aviral Tripathi">
 <meta property="og:description" content="My second brain. Everything I want to keep goes into one place, and it answers from my own notes. A tool I built and use myself.">
 <meta property="og:url" content="https://aviraltripathi.in/site/lifeos.html">
-<meta property="og:image" content="https://aviraltripathi.in/shared/og/og-lifeos.jpg">
+<meta property="og:image" content="https://aviraltripathi.in/shared/og/og-lifeos.jpg?v=2">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="The Life-OS page: a notebook and planner I built for myself">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Life-OS, a project by Aviral Tripathi">
 <meta name="twitter:description" content="My second brain. Everything I want to keep goes into one place, and it answers from my own notes. A tool I built and use myself.">
-<meta name="twitter:image" content="https://aviraltripathi.in/shared/og/og-lifeos.jpg">
+<meta name="twitter:image" content="https://aviraltripathi.in/shared/og/og-lifeos.jpg?v=2">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preload" href="../fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../shared/system.css">
@@ -49,7 +49,7 @@
     <h1 id="lo-name" class="t-title">Life-OS</h1>
     <p class="lo-q t-subhead">Using ten different apps for notes, plans and reminders?</p>
     <p class="lo-one t-lead">My second brain. Everything I want to keep goes into one place, and it answers from my own notes.</p>
-    <p class="lo-status">I use it myself. It is not open to others yet.</p>
+    <p class="lo-status">I use it myself. It is not open to others yet. <a class="link ea-a" href="../index.html?request=lifeos#write">Ask for early access</a></p>
   </div>
   <figure class="lo-film">
     <div class="film">
@@ -80,17 +80,16 @@
       <li>To plan the day, open the calendar, the to-do list and my routines one by one.</li>
     </ol>
     <p class="lo-now t-lead">Now it all goes into one place. I save it in one line, and later I ask for it.</p>
-    <p class="quiet">That is how I used to work. I have not timed it.</p>
   </section>
 
   <div class="lo-stage" role="group" aria-label="Notebook">
     <div class="nb" id="nb">
       <form class="nb-cap" id="nb-cap" novalidate>
-        <label class="vh" for="nb-in">Type anything you want to keep</label>
-        <input id="nb-in" type="text" placeholder="Type anything you want to keep" autocomplete="off" maxlength="140" enterkeyhint="done">
+        <label class="vh" for="nb-in">Try a sample note</label>
+        <input id="nb-in" type="text" placeholder="Try a sample note" autocomplete="off" maxlength="140" enterkeyhint="done">
         <button class="nb-save" type="submit">Save</button>
       </form>
-      <p class="nb-said" id="nb-said" role="status">Saved at once, before any AI model sees it. Here it stays in your browser.</p>
+      <p class="nb-said" id="nb-said" role="status">Saved at once. Here it stays in your browser.</p>
       <div class="nb-head"><span class="nb-lk" id="nb-lk">Notebook, newest first</span><span class="nb-month" id="nb-month" aria-hidden="true"></span></div>
       <div class="nb-win">
         <ol class="nb-list" id="nb-list">
@@ -120,7 +119,6 @@
         <p class="a2">[1] Saved on 14 Mar 2023: “Mentor: write the conclusion first.”</p>
         <p class="a3">Numbers in an answer are checked against the notes it shows. That is not a full check of every fact.</p>
         <p class="a1">Your notes don’t cover this.</p>
-        <p class="a2">None of my notes was close enough, so it does not guess.</p>
       </div>
     </noscript>
   </section>
@@ -165,97 +163,18 @@
   </div>
 </section>
 
-<!-- 5. How it is built -->
-<section class="lo-built w" id="built" aria-labelledby="h-built">
-  <h2 id="h-built" class="t-heading">How it is built</h2>
-  <p class="lo-sub t-lead">Follow one note from the moment I save it to the moment it answers a question.</p>
-  <figure class="map" id="map" aria-label="How one note travels through Life-OS">
-    <div class="mac">
-      <p class="mac-k">My Mac</p>
-      <div class="track" aria-hidden="true"><span class="dot" id="dot"></span></div>
-      <ol class="stations">
-        <li><span class="n">1</span><p class="s1">I save or import it</p><p class="s2">From the Mac app, a browser, the phone view or the command line. PDFs, chat exports and calendar files come in too.</p></li>
-        <li><span class="n">2</span><p class="s1">It is stored at once</p><p class="s2">One SQLite store for notes, events, routines and logs. No model call.</p><a class="tag link" href="#proof">Ahead in 4 of 5 runs, level in 1</a></li>
-        <li class="cloud"><span class="n">3</span><p class="s1">Tags and links are added later</p><p class="s2">A language model tags it and pulls out facts and links. Embeddings make it searchable by meaning.</p></li>
-        <li><span class="n">4</span><p class="s1">A question finds it</p><p class="s2">Keyword and meaning search, a bar for how close a note must be, then re-ranking where it is installed.</p></li>
-        <li class="cloud"><span class="n">5</span><p class="s1">It answers, or says it cannot</p><p class="s2">From the evidence, with a link to each source note and a check on numbers. Web or general answers carry their own label.</p></li>
-      </ol>
-    </div>
-    <div class="ext">
-      <p class="x1">OpenAI</p>
-      <p class="x2">At steps 3 and 5, the note or the question goes to OpenAI with the passages used as evidence. Tags and answers come back. As of December 2026 the models are GPT-5.4 and text-embedding-3-large, and both can be changed.</p>
-    </div>
-  </figure>
-  <p class="lo-data">My notes and their search indexes stay on my Mac.</p>
-
-  <h3 class="t-subhead h-choices">Three choices, and what each costs</h3>
-  <div class="choices" role="table" aria-label="Three choices, why, and what each costs">
-    <div class="ch-hd" role="row"><span role="columnheader">Choice</span><span role="columnheader">Why</span><span role="columnheader">What it costs</span></div>
-    <div class="choice" role="row"><p class="c-t" role="cell">One store for everything</p><p role="cell"><span class="c-k">Why</span>Splitting notes across stores had caused a real counting bug, and one store was ahead in 4 of 5 test runs.</p><p role="cell"><span class="c-k">Cost</span>Some older parts still save the old way. I have not moved them yet.</p></div>
-    <div class="choice" role="row"><p class="c-t" role="cell">Save first, add tags later</p><p role="cell"><span class="c-k">Why</span>Saving never waits for a reply from a model.</p><p role="cell"><span class="c-k">Cost</span>A new note sits in the inbox without tags or links until that later step runs.</p></div>
-    <div class="choice" role="row"><p class="c-t" role="cell">A note must be close enough to count</p><p role="cell"><span class="c-k">Why</span>If no note is close enough, it says so instead of guessing.</p><p role="cell"><span class="c-k">Cost</span>The bar can shut out right notes. On 119 test cases a bar of 0.30 left out 11 of them, so I lowered it to 0.26.</p></div>
-  </div>
-
-  <div class="stack-wrap">
-    <h3 class="t-subhead">Built with</h3>
-    <dl class="stack">
-      <div><dt>Mac app</dt><dd>SwiftUI, WebKit</dd></div>
-      <div><dt>Service</dt><dd>Python, FastAPI</dd></div>
-      <div><dt>Screens</dt><dd>HTML with HTMX</dd></div>
-      <div><dt>Store</dt><dd>SQLite, with FTS5</dd></div>
-      <div><dt>Search</dt><dd>BM25, embeddings, ColBERT</dd></div>
-      <div><dt>Vector search</dt><dd>NumPy, on my Mac</dd></div>
-      <div><dt>Documents</dt><dd>Docling, PyMuPDF</dd></div>
-      <div><dt>Models</dt><dd>OpenAI GPT-5.4, as of December 2026</dd></div>
-    </dl>
-  </div>
-</section>
-
-<!-- 6. Proof -->
+<!-- 5. Proof -->
 <section class="lo-proof w" id="proof" aria-labelledby="h-proof">
   <h2 id="h-proof" class="t-heading">What I measured</h2>
   <div class="bigs">
     <div class="bign">
-      <p class="big t-title">Ahead in 4 of 5 runs, level in 1</p>
-      <p>The same 12 questions, asked of one store and of the old split stores, five times. A small test on my own questions, August 2026.</p>
-      <figure class="runs" aria-label="Right answers out of 12 in each run">
-        <figcaption><span class="k1">One store</span><span class="k2">Split stores</span><span class="sc">Right, of 12</span></figcaption>
-        <dl>
-          <div><dt>Run 1</dt><dd><span class="b b1" style="--v:11"></span><span class="bv">11</span><span class="b b2" style="--v:9"></span><span class="bv">9</span></dd></div>
-          <div><dt>Run 2</dt><dd><span class="b b1" style="--v:11"></span><span class="bv">11</span><span class="b b2" style="--v:9"></span><span class="bv">9</span></dd></div>
-          <div><dt>Run 3</dt><dd><span class="b b1" style="--v:8"></span><span class="bv">8</span><span class="b b2" style="--v:8"></span><span class="bv">8</span></dd></div>
-          <div><dt>Run 4</dt><dd><span class="b b1" style="--v:10"></span><span class="bv">10</span><span class="b b2" style="--v:9"></span><span class="bv">9</span></dd></div>
-          <div><dt>Run 5</dt><dd><span class="b b1" style="--v:12"></span><span class="bv">12</span><span class="b b2" style="--v:8"></span><span class="bv">8</span></dd></div>
-        </dl>
-      </figure>
-    </div>
-    <div class="bign">
-      <p class="big t-title">54.5 ms</p>
-      <p>to search 130,000 test entries, about 66 times the size of my library today. That is the search step only, not a full answer.</p>
-      <div class="scale" aria-hidden="true">
-        <p>130,000 test entries</p><span class="sb sb-all"></span>
-        <p>My library today, 1,966 passages</p><span class="sb sb-me"></span>
-      </div>
+      <p class="big t-title">32 of 38</p>
+      <p>hard questions answered right, in one run in August 2026.</p>
     </div>
   </div>
-
-  <details class="more" id="checks" open>
-  <summary><h3 class="t-subhead">Smaller checks</h3><span class="more-k" aria-hidden="true"></span></summary>
-  <div class="tbl-scroll">
-    <table class="checks">
-      <thead><tr><th scope="col">What</th><th scope="col">Result</th><th scope="col">Scope</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">200 searches of 130,000 test entries</th><td>Half took under 116 ms, and 19 of 20 under 152 ms. The first, from a cold start, took 5.0 seconds.</td><td>Synthetic entries, August 2026</td></tr>
-        <tr><th scope="row">Hard questions</th><td>32 of 38 right</td><td>One run, August 2026, with GPT-5.4</td></tr>
-        <tr><th scope="row">My library today</th><td>105 sources, 1,966 searchable passages</td><td>Counted 14 Dec 2026</td></tr>
-      </tbody>
-    </table>
-  </div>
-  </details>
-  <p class="lo-not">I have not measured how much time it saves. That test is under Next, below.</p>
 </section>
 
-<!-- 7. Status, others -->
+<!-- 6. Status, others -->
 <section class="lo-status-board w" aria-labelledby="h-status">
   <h2 id="h-status" class="t-heading">What works, and what is next</h2>
   <div class="board">
@@ -264,6 +183,7 @@
       <ul>
         <li>Saving, and asking with a link to the source note</li>
         <li>Questions in several parts, with the gaps shown</li>
+        <li>Answers from the web or general knowledge, marked as such</li>
         <li>The Desk, the 15-minute plan and calendar feeds</li>
         <li>Routines and habits marked done, missed or not reported</li>
         <li>Importing chat exports, calendars, documents and tables</li>
@@ -273,17 +193,13 @@
     <div class="col">
       <h3 class="t-lead">Testing now</h3>
       <ul>
-        <li>Passing a task to another tool. Life-OS writes the instruction and shows it to me first. Letting it run without me is not checked yet.</li>
-        <li>The phone view. It works while my phone can reach my Mac.</li>
+        <li>The phone view. It needs my Mac to be on.</li>
       </ul>
     </div>
     <div class="col">
       <h3 class="t-lead">Next</h3>
       <ul>
-        <li>A stopwatch test against doing it by hand.</li>
-        <li>A signed, packaged Mac app</li>
-        <li>Adding events straight to Google Calendar</li>
-        <li>Stronger blind tests of the answers</li>
+        <li>Opening it to others. There is no date yet.</li>
       </ul>
     </div>
   </div>
@@ -294,11 +210,12 @@
     <div><dt>NotePlan</dt><dd>Notes, tasks, calendar and time blocks together. An AI assistant can read and edit them.</dd></div>
     <div><dt>Notion AI</dt><dd>Answers with sources from a workspace and connected apps.</dd></div>
   </dl>
-  <p class="wanted">What I wanted was all of it in one place: everything I keep in one store, my day on one screen with routine logs that keep their history, and an answer that says when my notes do not cover a question.</p>
+  <p class="wanted">What I wanted was all of it in one place: everything I keep, my day on one screen with routine logs that keep their history, and an answer that says when my notes do not cover a question.</p>
+  <p class="privacy">My notes stay on my Mac. A cloud AI model sees only the text it needs.</p>
   <p class="rights">All rights reserved. The code is private.</p>
 </section>
 
-<!-- 8. Next project -->
+<!-- 7. Next project -->
 <nav class="lo-next w" aria-label="Next project">
   <p class="t-subhead">No willpower against distractions? You do not need it.</p>
   <p><a class="link next-a" href="hora.html">Next: Hora</a></p>

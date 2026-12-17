@@ -1,4 +1,4 @@
-/* Verbatim page (job 27). No library. Film, the pile and the moment, chips, the drawing's dot, the Learn card, the chart. */
+/* Verbatim page (job 27). No library. Film, the pile and the moment, chips, the Learn card. */
 (() => {
   const RM = matchMedia('(prefers-reduced-motion: reduce)');
   const reduced = () => RM.matches;
@@ -227,27 +227,7 @@
   };
   again.addEventListener('click', e => { reset(); if (kb(e)) ask.focus(); });
 
-  /* ---- the drawing: one dot follows the video once ---- */
-  const map = $('#map'), dot = $('#dot');
-  once(map, () => {
-    const lis = [...map.querySelectorAll('.stations li')];
-    const ol = map.querySelector('.stations'), mac = map.querySelector('.mac');
-    if (reduced() || !dot.animate) { lis.forEach(li => li.classList.add('lit')); return; }
-    const mr = mac.getBoundingClientRect();
-    const pts = lis.map(li => { const r = li.querySelector('.n').getBoundingClientRect(); return [r.left + r.width / 2 - mr.left, r.top + r.height / 2 - mr.top]; });
-    const per = 1800 / (pts.length - 1);
-    dot.style.opacity = 1;
-    lis[0].classList.add('lit');
-    const a = dot.animate(pts.map(([px, py]) => ({ transform: 'translate(' + px + 'px,' + py + 'px)' })), { duration: 1800, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'forwards' });
-    lis.slice(1).forEach((li, k) => setTimeout(() => li.classList.add('lit'), per * (k + 1) - 60));
-    a.finished.then(() => setTimeout(() => dot.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }), 400)).catch(() => {});
-  }, 0.5);
-
   /* ---- the Learn card: the two copies of one video become one ---- */
   const today = $('#today');
   once(today, () => setTimeout(() => today.classList.add('merged'), reduced() ? 0 : 350), 0.7);
-
-  /* ---- the passage chart: bars grow once ---- */
-  const chart = $('#chart');
-  if (chart && !reduced()) { chart.classList.add('pre'); once(chart, () => requestAnimationFrame(() => chart.classList.remove('pre')), 0.35); }
 })();

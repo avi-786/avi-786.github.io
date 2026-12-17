@@ -94,11 +94,7 @@
 .hr-nowline { margin-top: 16px; color: var(--text-1); max-width: 22em; }
 .hr-now .hr-quiet { margin-top: 8px; }
 .hr-checkh { margin-top: 56px; }
-.hr-check { margin-top: 20px; padding-left: 0; list-style: none; counter-reset: c; max-width: 36em; position: relative; }
-.hr-check li { counter-increment: c; position: relative; padding: 0 0 20px 48px; }
-.hr-check li::before { content: counter(c); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border: 1px solid var(--hairline-strong); border-radius: 999px; display: grid; place-items: center; font-size: 15px; line-height: 1; color: var(--text-2); background: var(--navy-950); }
-.hr-check li:not(:last-child)::after { content: ""; position: absolute; left: 14px; top: 30px; bottom: 2px; width: 1px; background: var(--hairline); }
-.hr-check + .hr-sub { margin-top: 4px; }
+.hr-checkp { margin-top: 16px; max-width: 36em; }
 
 /* the moment */
 .hr-pin { position: sticky; top: calc(var(--bar-h) + 32px); }
@@ -142,7 +138,6 @@
 .hr-again { min-height: var(--tap); }
 .hr-note { margin-top: 4px; font-size: 15px; line-height: 1.5; color: var(--text-3); }
 .hr-hard p { margin-left: calc((100% + 24px) * 4 / 12); max-width: 36em; }
-.hr-main-hard { margin-top: 48px; }
 
 /* =============== 4. The day =============== */
 .hr-day { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
@@ -179,7 +174,6 @@
 .hr-week figcaption { margin-top: 40px; }
 .hr-private { margin-top: 24px; }
 .hr-hist { margin-top: 20px; max-width: 36em; }
-.hr-maconly { margin-top: 10px; color: var(--text-2); }
 
 /* =============== 5. What else it does =============== */
 .hr-rows { margin-top: 40px; }
@@ -192,58 +186,14 @@
 .hr-cycle .cb rect { fill: rgba(244,237,224,.4); }
 .hr-cyclekey { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 2px 20px; font-size: 15px; line-height: 1.5; color: var(--text-3); }
 
-/* =============== 6. How it is built =============== */
-.hr-draw { margin-top: 48px; }
-.hr-mac { position: relative; border: 1px solid var(--hairline-strong); border-radius: 22px; padding: 64px 32px 56px; }
-.hr-maclabel { position: absolute; left: 32px; top: 20px; font-size: 15px; font-weight: 500; color: var(--text-1); }
-.hr-macedge { position: absolute; right: 32px; bottom: 18px; font-size: 15px; color: var(--text-3); }
-.hr-stations { position: relative; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
-.hr-stations li { position: relative; padding-top: 36px; display: flex; flex-direction: column; gap: 6px; }
-.hr-stations b { font-weight: 500; color: var(--text-2); transition: color 200ms ease; }
-.hr-stations li.lit b { color: var(--text-1); }
-.hr-stations li > span:not(.hr-pt) { font-size: 15px; line-height: 1.5; color: var(--text-3); }
-.hr-pt { position: absolute; left: 0; top: 4px; width: 14px; height: 14px; border-radius: 999px; background: var(--cream-100); box-shadow: 0 0 0 4px var(--navy-950); }
-.hr-theirs { outline: 1px dashed var(--hairline-strong); outline-offset: 12px; border-radius: 8px; }
-.hr-theirs .hr-pt { background: var(--navy-950); border: 1.5px solid var(--cream-100); box-sizing: border-box; }
-.hr-path { position: absolute; left: 32px; right: 32px; top: 75px; height: 1px; background: var(--hairline-strong); }
-.hr-dot { position: absolute; left: 0; top: -5px; width: 11px; height: 11px; border-radius: 999px; background: var(--cream-100); opacity: 0; }
-.hr-drawbtn { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-.hr-choicesw { margin-top: 72px; }
-.hr-choices { margin-top: 24px; padding: 0; list-style: none; counter-reset: ch; }
-.hr-choices li { counter-increment: ch; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding: 24px 0; border-top: 1px solid var(--hairline); }
-.hr-choices li:last-child { border-bottom: 1px solid var(--hairline); }
-.hr-choices li > .t-lead { grid-column: 1 / 5; grid-row: 1 / 4; color: var(--text-1); display: grid; grid-template-columns: 32px 1fr; }
-.hr-choices li > .t-lead::before { content: counter(ch); color: var(--text-3); font-variant-numeric: tabular-nums; }
-.hr-choices li > p:not(.t-lead) { grid-column: 5 / 13; max-width: 36em; }
-.hr-cost { color: var(--text-2); }
-.hr-built { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
-.hr-built > * { grid-column: 1 / 13; }
-.hr-built > .hr-lede { grid-column: 1 / 7; }
-.hr-stack { grid-column: 8 / 13 !important; grid-row: 1; }
-.hr-stack h3 { font-size: 21px; line-height: 1.45; font-weight: 400; color: var(--text-1); padding-bottom: 10px; }
-.hr-stack dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
-.hr-stack dl > div { padding: 10px 0; border-top: 1px solid var(--hairline); }
-.hr-stack dt { font-size: 15px; line-height: 1.5; color: var(--text-3); }
-.hr-stack dd { color: var(--text-1); }
-
-/* =============== 7. Checks, status, others =============== */
-.hr-tablewrap { margin-top: 40px; }
-.hr-table { width: 100%; border-collapse: collapse; text-align: left; }
-.hr-table th, .hr-table td { padding: 18px 24px 18px 0; vertical-align: top; border-top: 1px solid var(--hairline); font-weight: 400; }
-.hr-table thead th { padding-top: 0; padding-bottom: 12px; border-top: 0; font-size: 15px; line-height: 1.5; color: var(--text-3); }
-.hr-table tbody tr:last-child > * { border-bottom: 1px solid var(--hairline); }
-.hr-table tbody th { color: var(--text-1); width: 26%; }
-.hr-table td:nth-child(2) { width: 22%; }
-.hr-table td:nth-child(3) { width: 20%; color: var(--text-3); }
-.hr-res { font-weight: 500; color: var(--text-1); font-variant-numeric: tabular-nums; }
-.hr-unmeasured { margin-top: 32px; color: var(--text-1); }
-.hr-statush { margin-top: 88px; }
+/* =============== 6. Status, others =============== */
+.hr-statush { margin-top: 0; }
 .hr-status2 { margin-top: 32px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
 .hr-col:first-child { grid-column: 1 / 6; }
 .hr-col:last-child { grid-column: 7 / 13; }
 .hr-col h3 { padding-bottom: 12px; border-bottom: 1px solid var(--hairline-strong); }
 .hr-col ul { padding: 0; list-style: none; }
-.hr-works { padding: 12px 0; color: var(--text-1); }
+
 .hr-col li { padding: 12px 0; border-bottom: 1px solid var(--hairline); }
 .hr-status2 + .hr-sub { margin-top: 24px; }
 .hr-othersw { margin-top: 72px; }
@@ -254,10 +204,10 @@
 .hr-others dd { grid-column: 5 / 13; }
 .hr-others .link { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; font-size: 21px; color: var(--text-1); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(244,237,224,.4); text-underline-offset: 6px; }
 .hr-wanted { margin-top: 32px; max-width: 36em; color: var(--text-1); }
-.hr-credit2 { margin-top: 16px; max-width: 36em; }
+
 .hr-rights { margin-top: 16px; font-size: 15px; color: var(--text-3); }
 
-/* =============== 8. Next =============== */
+/* =============== 7. Next =============== */
 .hr-next { padding-bottom: 72px; }
 .hr-next .t-subhead { color: var(--text-1); max-width: 24em; }
 .hr-next p + p { margin-top: 4px; }
@@ -275,7 +225,7 @@
 
 /* =============== Narrower desktops =============== */
 @media (max-width: 1279px) {
-  .hr-stations { gap: 16px; }
+
   .hr-stage { grid-template-columns: 220px minmax(0, 1fr); }
 }
 
@@ -344,43 +294,10 @@
   .hr-week { margin-top: 40px; }
 
   .hr-rows { margin-top: 24px; }
-  .hr-rows > div, .hr-choices li, .hr-stack, .hr-status2, .hr-others > div { display: block; }
-  .hr-rows dd, .hr-choices li > p:not(.t-lead) { margin-top: 6px; }
+  .hr-rows > div, .hr-status2, .hr-others > div { display: block; }
+  .hr-rows dd { margin-top: 6px; }
   .hr-rows > div { padding: 16px 0; }
-  .hr-check li { padding-bottom: 14px; }
-  .hr-stations { gap: 14px; }
 
-  .hr-draw { margin-top: 32px; }
-  .hr-mac { padding: 52px 20px 48px 20px; }
-  .hr-maclabel { left: 20px; top: 16px; }
-  .hr-macedge { left: 20px; right: auto; bottom: 14px; }
-  .hr-stations { grid-template-columns: 1fr; gap: 20px; }
-  .hr-stations li { padding: 0 0 0 32px; }
-  .hr-pt { top: 5px; }
-  .hr-theirs { outline-offset: 8px; }
-  .hr-path { left: 26px; right: auto; top: 64px; bottom: 60px; width: 1px; height: auto; }
-  .hr-dot { left: -5px; top: 0; }
-  .hr-choicesw { margin-top: 56px; }
-  .hr-choices li { padding: 16px 0; }
-  .hr-built { display: block; }
-  .hr-stack { margin-top: 24px; }
-  .hr-stack dl { grid-template-columns: 1fr; }
-  .hr-stack dl > div { display: grid; grid-template-columns: 7.5em 1fr; column-gap: 12px; padding: 8px 0; }
-  .hr-stack dt { padding-top: 1px; }
-
-  .hr-table, .hr-table tbody, .hr-table tr, .hr-table th, .hr-table td { display: block; width: auto !important; }
-  .hr-table thead { display: none; }
-  .hr-table tbody tr { padding: 16px 0; border-top: 1px solid var(--hairline); }
-  .hr-table tbody tr:last-child { border-bottom: 1px solid var(--hairline); }
-  .hr-table th, .hr-table td, .hr-table tbody tr:last-child > * { padding: 0; border: 0; }
-  .hr-table tbody th { font-weight: 500; }
-  .hr-table td { margin-top: 4px; }
-  .hr-table td:nth-child(2), .hr-table td:nth-child(3) { display: inline; }
-  .hr-table td:nth-child(3)::before { content: ", "; }
-  .hr-table td:nth-child(2) { display: inline; }
-  .hr-table th { margin-bottom: 4px; }
-  .hr-table td:nth-child(3) { color: var(--text-3); }
-  .hr-table td:nth-child(4)::before { content: "What it does not show"; display: block; margin-top: 4px; font-size: 15px; line-height: 1.5; color: var(--text-3); }
   .hr-statush { margin-top: 72px; }
   .hr-col + .hr-col { margin-top: 28px; }
   .hr-col li { padding: 9px 0; }
@@ -391,7 +308,7 @@
 
 @media (max-width: 359px) {
   .hr-key { padding: 0 10px; min-width: 44px; height: 44px; }
-  .hr-stack dl > div { grid-template-columns: 1fr; }
+
 }
 
 /* the pin only where the whole stage fits */
@@ -404,7 +321,7 @@
   .hr-keybtn .hr-key.dn { transform: none; }
   .hr-apptime.hr-blur { filter: none; }
   .hr-reload.spin { animation: none; }
-  .hr-dot { display: none; }
+
   .hr-keybtn:active, .hr-skipbtn:active, .hr-pill:active, .hr-textbtn:active, .hr-play:active { transform: none; }
 }
 @media (prefers-reduced-transparency: reduce) {
@@ -422,12 +339,12 @@
   .hr-more:not([open]) { border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
   .hr-more + .hr-more { margin-top: 0; border-top: 0; }
   .hr-more[open] summary { margin-bottom: 8px; }
-  .hr-stack summary h3 { padding-bottom: 0; }
+
 }
 
 /* job 35: a shorter lower half. Desktop: the three feature rows sit in two columns, the closing lines beside "Others".
    Phone: the legend in two columns, the "does not show" label run in with its sentence. */
-.hr-maconly { padding-top: 0; }
+
 @media (min-width: 1100px) {
   .hr-rows { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
   .hr-rows > div { display: block; grid-column: 7 / 13; padding: 18px 0 20px; }
@@ -441,17 +358,13 @@
   .hr-endrow .hr-others dd { grid-column: 3 / 8; }
   .hr-coda .hr-wanted { margin-top: 0; }
   .hr-statush { margin-top: 80px; }
-  .hr-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; border-bottom: 1px solid var(--hairline); }
-  .hr-choices li { display: block; padding: 20px 0 24px; border-bottom: 0 !important; }
-  .hr-choices li > .t-lead { margin-bottom: 10px; }
-  .hr-choices li > p:not(.t-lead) { padding-left: 32px; }
+
 }
 @media (max-width: 859px) {
   .hr-legend li { min-height: 44px; }
   .hr-checkw { margin-top: 40px; }
   .hr-checkw .hr-checkh { margin-top: 0; }
-  .hr-table td:nth-child(4)::before { content: "Does not show: "; display: inline; margin: 0; font-size: inherit; line-height: inherit; }
-  .hr-tablewrap { margin-top: 24px; }
+
   .hr-statush { margin-top: 64px; }
   .hr-col li { padding: 8px 0; }
 }
@@ -468,6 +381,30 @@
 }
 
 /* job 35 step 2: what is his, under the drawing; the Mac-only line under the status columns */
-.hr-mine { grid-column: 1 / 13; margin-top: 28px; max-width: 36em; color: var(--text-1); }
-.hr-maconly2 { margin-top: 24px; }
-@media (max-width: 859px) { .hr-mine { margin-top: 24px; } }
+
+
+
+/* job 44-ip part 2b: "Ask for early access" in the status line. One piece on its own line when it wraps; a 44 px tap height on touch. */
+.ea-a { white-space: nowrap; }
+@media (pointer: coarse) { .ea-a { display: inline-block; padding: 12px 0; margin: -12px 0; } }
+
+/* job 39-sweep: text kept for screen readers only */
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* job 39-sweep, Part 2 (review item A5): the keycaps and "Try the shortcut" are one button. Once the sample session starts (a press, or a scroll),
+   the rail's clock takes the words' place beside the caps, so the press shows its result where the eye already is. */
+.hr-keybtn { align-items: center; flex-wrap: wrap; row-gap: 12px; color: var(--text-1); text-align: left; }
+.hr-try { display: grid; margin-left: 8px; }
+.hr-try > * { grid-area: 1 / 1; align-self: center; transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out); }
+.hr-try-l { font-size: 17px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(244,237,224,.4); text-underline-offset: 6px; }
+.hr-mini { font-size: 15px; color: var(--text-2); white-space: nowrap; font-variant-numeric: tabular-nums; opacity: 0; transform: translateY(4px); }
+.hr-mini #hr-mini-t { font-size: 21px; font-weight: 500; color: var(--text-1); }
+.hr-keybtn.go .hr-try-l { opacity: 0; transform: translateY(-4px); }
+.hr-keybtn.go .hr-mini { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) { .hr-keybtn:hover .hr-try-l { text-decoration-color: currentColor; } }
+@media (prefers-reduced-motion: reduce) { .hr-try > * { transition: none; transform: none !important; } }
+/* a phone: the words take two short lines and the clock stacks, so both fit beside the caps */
+@media (max-width: 520px) {
+  .hr-try-l { max-width: 5.2em; line-height: 1.3; }
+  .hr-mini { display: flex; flex-direction: column; line-height: 1.2; }
+}

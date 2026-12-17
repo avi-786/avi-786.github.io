@@ -1,5 +1,5 @@
-/* Life-OS page (job 29). No library. Four things move: the loose notes settle (tied to scroll, once settled they stay),
-   the notebook rolls back when a question is pressed, the day sheet swaps on press, and one cream dot crosses the drawing once.
+/* Life-OS page (job 29). No library. Three things move: the loose notes settle (tied to scroll, once settled they stay),
+   the notebook rolls back when a question is pressed, and the day sheet swaps on press.
    Nothing on this page sends what the reader types anywhere: there is no network call in this file. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -141,8 +141,8 @@
     await rollTo(0, 650, id);
     if (id !== run) return;
     list.classList.remove('dim');
-    lk.textContent = 'Nothing close enough';
-    ans.innerHTML = `<p class="a1 fade">Your notes don’t cover this.</p><p class="a2 fade">None of my notes was close enough, so it does not guess.</p>`;
+    lk.textContent = 'Not in my notes';
+    ans.innerHTML = `<p class="a1 fade">Your notes don’t cover this.</p>`;
   });
 
   // The first question answers itself once: at once, still, under reduced motion; otherwise when the section is half in view.
@@ -170,17 +170,9 @@
     const row = mineT.closest('.e');
     mineT.textContent = t; mineT.classList.remove('empty');
     row.classList.remove('new'); void row.offsetWidth; row.classList.add('new');
-    said.textContent = 'Saved. No AI model has seen it yet.'; said.classList.add('ok');
+    said.textContent = 'Saved.'; said.classList.add('ok');
     input.value = '';
   });
-
-  /* ---- smaller checks: open at every width (job 34: only "Others do parts of this" and long source lists may fold) ---- */
-  const more = $('#checks');
-  if (more) {
-    more.open = true;
-    const sum = $('summary', more); sum.tabIndex = -1;
-    sum.addEventListener('click', e => e.preventDefault());
-  }
 
   /* ---- the day sheet: one press shows an earlier day ---- */
   const btn = $('#sh-btn'), body = $('.sh-body'), dayName = $('#sh-day');
@@ -199,22 +191,4 @@
     });
   }
 
-  /* ---- the drawing: one cream dot travels the path once ---- */
-  const dot = $('#dot'), track = $('.track'), mac = $('.mac');
-  if (dot && track && mac && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => {
-      es.forEach(en => {
-        if (!en.isIntersecting || reduced() || !track.offsetWidth) return;
-        io.disconnect();
-        const w = track.offsetWidth;
-        dot.animate([
-          { transform: 'translateX(0)', opacity: 0 },
-          { transform: `translateX(${w * 0.04}px)`, opacity: 1, offset: 0.06 },
-          { transform: `translateX(${w * 0.97}px)`, opacity: 1, offset: 0.94 },
-          { transform: `translateX(${w}px)`, opacity: 0 }
-        ], { duration: 2200, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'forwards' });
-      });
-    }, { threshold: 0.6 });
-    io.observe(mac);
-  }
 })();

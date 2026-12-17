@@ -1,5 +1,5 @@
 /* AgentOS page (job 30). No library. What moves, and only once each:
-   the picked file leaves the list, the checker fills the missing quarter, one cream dot crosses the drawing,
+   the picked file leaves the list, the checker fills the missing quarter,
    and the moment, which runs only when the reader presses the switch. The current lane row fills its dot. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -70,7 +70,7 @@
       stop(); mode = 'off';
       sec.classList.add('is-run', 'is-off');
       lab.textContent = 'My Mac, off';
-      spst.textContent = 'Waiting for the Mac';
+      spst.textContent = 'Waiting';   // part 3: Fable item 5 status words; the longer form ran into the lane label at 1440
       sw.textContent = 'Switch the Mac back on';
       say('The Mac is off. The task is waiting.');
       count(21.5, 2400);
@@ -83,15 +83,15 @@
       clk.textContent = '21.5 min off';
       lab.textContent = 'My Mac';
       spst.textContent = 'Back online';
+      sw.textContent = 'Let it finish';
       say('The Mac is back on.');
-      later(() => { clk.textContent = '+ about 10 min'; spst.textContent = 'Picked up'; }, 550);
-      later(done, 1350);
+      later(() => { spst.textContent = 'Picked up again'; say('The Mac is back on. It picked the task up again by itself.'); }, 550);
     }
     function done() {
       stop(); mode = 'done';
       sec.classList.add('is-msg', 'is-back', 'is-done');
       sec.classList.remove('is-off');
-      clk.textContent = '21.5 min off, then about 10 min';
+      clk.textContent = '21.5 min off';
       spst.textContent = 'Done';
       lab.textContent = 'My Mac';
       sw.textContent = 'Play it again';
@@ -101,7 +101,7 @@
         const top = (bar ? bar.offsetHeight : 56) + 12;
         if (r.bottom > innerHeight - 12) scrollBy({ top: Math.min(r.bottom - innerHeight + 24, r.top - top), behavior: reduced() ? 'auto' : 'smooth' });
       }
-      say('It picked the task up again about 10 minutes later and finished it. In my test the Mac was off for 21.5 minutes and it sent one message.');
+      say('Done. In my test the Mac was off for 21.5 minutes and it sent one message, then it picked the task up again by itself.');
     }
     function reset() {
       stop(); mode = 'rest';
@@ -130,30 +130,4 @@
     });
   }
 
-  /* ---- the drawing: one dot follows the message from station 1 to 5, once ---- */
-  const map = $('#ag-map'), tdot = $('#ag-tdot'), track = $('.ag-track2');
-  if (map && tdot && track && 'IntersectionObserver' in window && tdot.animate) {
-    const io = new IntersectionObserver(es => {
-      if (!es[0].isIntersecting) return;
-      io.disconnect();
-      if (reduced() || getComputedStyle(track).display === 'none') return;
-      const t = track.getBoundingClientRect();
-      const xs = $$('.ag-ring', map).map(r => { const b = r.getBoundingClientRect(); return b.left + b.width / 2 - t.left; });
-      if (xs.length < 2) return;
-      const hold = 160, total = 1700 + hold * xs.length;
-      const span = xs[xs.length - 1] - xs[0];
-      const frames = [{ transform: `translateX(${xs[0]}px)`, opacity: 0, offset: 0 }];
-      let at = 0;
-      xs.forEach((x, i) => {
-        if (i) at += (x - xs[i - 1]) / span * 1700;
-        const a = at / total, b = (at + hold) / total;
-        frames.push({ transform: `translateX(${x}px)`, opacity: 1, offset: Math.max(a, 0.0001) });
-        frames.push({ transform: `translateX(${x}px)`, opacity: 1, offset: b });
-        at += hold;
-      });
-      frames[frames.length - 1].offset = 1;
-      tdot.animate(frames, { duration: total, easing: 'linear', fill: 'forwards', delay: 200 });
-    }, { threshold: 0.5 });
-    io.observe(map);
-  }
 })();

@@ -1,5 +1,5 @@
 /* Hora page (job 28). No library. One sample focus session that runs with the scroll.
-   Skip stops Hora's timer; the Cold Turkey lock keeps running until the session would have ended. */
+   Skip stops the timer; the site lock keeps running until the session would have ended. */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
@@ -33,7 +33,22 @@
   })();
 
   /* ---- the keys: Control, Option, T ---- */
+  // job 44 (v1.2 review, must-fix 4): a press shows its result beside the caps. A sample clock runs there, sped up and labelled so,
+  // from 25:00 to 20:00 in 2.5 seconds, then holds. The scroll-driven session takes the mini clock over once it passes 20:00.
   var keyBtn = $('hr-keys'), hint = $('hr-khint'), started = false;
+  var miniM = $('hr-mini-m'), miniT = $('hr-mini-t'), PREVIEW_END = 1200, miniHold = null, previewing = false;
+  function preview() {
+    if (previewing) return;
+    previewing = true; miniHold = PREVIEW_END;
+    var t0 = performance.now(), D = 2500;
+    setText(miniM, 'Sped up');
+    (function tick(now) {
+      var k = Math.min(1, (now - t0) / D);
+      setText(miniT, fmt(FULL - (FULL - PREVIEW_END) * k));
+      if (k < 1) requestAnimationFrame(tick);
+      else { setText(miniM, 'Focus'); previewing = false; }
+    })(t0);
+  }
   function pressKeys() {
     var caps = keyBtn.querySelectorAll('.hr-key');
     caps.forEach(function (k, i) {
@@ -42,14 +57,16 @@
         setTimeout(function () { k.classList.remove('dn'); }, 120);
       }, RM.matches ? 0 : i * 70);
     });
-    if (!started) { started = true; setText(hint, 'Started. The clock runs as you scroll.'); }
+    if (!started) { started = true; keyBtn.classList.add('go'); }
+    setText(hint, 'Started. A sample clock runs beside the keys, sped up.');
+    preview();
   }
   // job 34/35: scrolling also starts the sample session (the first-screen line says so); the keys light and the line changes as for a press
   function startByScroll() {
     if (started || !keyBtn) return;
     started = true;
     keyBtn.querySelectorAll('.hr-key').forEach(function (k) { k.classList.add('on'); });
-    setText(hint, 'Started. The clock runs as you scroll.');
+    setText(hint, 'Started.'); keyBtn.classList.add('go');
   }
   if (keyBtn) keyBtn.addEventListener('click', pressKeys);
   addEventListener('keydown', function (e) {
@@ -119,6 +136,7 @@
     // the clock in the rail
     setText(el.cmode, up ? 'Time up' : (skipped ? 'Lock' : 'Focus'));
     setText(el.ctime, fmt(t));
+    if (!previewing && (miniHold === null || t <= miniHold)) { miniHold = null; setText(miniT, fmt(t)); setText(miniM, el.cmode.textContent); }
     el.cleft.style.visibility = up ? 'hidden' : 'visible';
     el.sped.classList.toggle('on', running);
     bars(t, up);
@@ -132,7 +150,7 @@
     if (up !== lastUp) {
       lastUp = up;
       if (up) setText(el.cap, 'Time up. The site opens again.');
-      else setText(el.cap, reloaded ? 'Still blocked. Cold Turkey holds the lock until the session would have ended.' : '');
+      else setText(el.cap, reloaded ? 'Still blocked. The lock holds until the session would have ended.' : '');
       setSkipEnabled(!up && !skipped);
     }
   }
@@ -158,7 +176,7 @@
       setTimeout(function () {
         page.classList.remove('hr-flash');
         reloaded = true;
-        if (!lastUp) setText(el.cap, 'Still blocked. Cold Turkey holds the lock until the session would have ended.');
+        if (!lastUp) setText(el.cap, 'Still blocked. The lock holds until the session would have ended.');
         el.replay.hidden = false;
       }, 160);
       setTimeout(function () { el.reload.classList.remove('spin'); }, 560);
@@ -200,24 +218,4 @@
     noted.focus({ preventScroll: true });
   });
 
-  /* ---- how it is built: one press travels through the five parts ---- */
-  var send = $('hr-send'), dot = $('hr-dot');
-  if (send && dot) send.addEventListener('click', function () {
-    var lis = [].slice.call(document.querySelectorAll('.hr-stations li'));
-    lis.forEach(function (li) { li.classList.remove('lit'); });
-    var gap = RM.matches ? 300 : 380;
-    lis.forEach(function (li, i) { setTimeout(function () { li.classList.add('lit'); }, i * gap); });
-    if (RM.matches) return;
-    var path = dot.parentNode.getBoundingClientRect();
-    var vertical = path.height > path.width;
-    var kf = lis.map(function (li, i) {
-      var r = li.querySelector('.hr-pt').getBoundingClientRect();
-      var d = vertical ? (r.top + r.height / 2 - path.top - 5.5) : (r.left + r.width / 2 - path.left - 5.5);
-      return { transform: vertical ? 'translateY(' + d + 'px)' : 'translateX(' + d + 'px)', opacity: 1, offset: i / (lis.length - 1) };
-    });
-    kf[0].opacity = 0.0001;
-    kf.splice(1, 0, { transform: kf[0].transform, opacity: 1, offset: 0.02 });
-    dot.getAnimations().forEach(function (a) { a.cancel(); });
-    dot.animate(kf, { duration: gap * (lis.length - 1), easing: 'linear', fill: 'forwards' });
-  });
 })();
