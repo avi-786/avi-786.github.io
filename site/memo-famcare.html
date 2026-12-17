@@ -29,6 +29,7 @@
 <!-- /12-craft head -->
 <link rel="stylesheet" href="../shared/look.min.css">
 <link rel="stylesheet" href="../shared/pages.css">
+<script>addEventListener('pagereveal',function(e){var t=e.viewTransition;if(!t)return;try{var g=JSON.parse(sessionStorage.getItem('ivh')||'null');sessionStorage.removeItem('ivh');if(g&&g.to===location.pathname&&Date.now()-g.t<5000){t.types.add('handover');if(g.sheet){t.types.add('sheet');document.documentElement.classList.add('ivh')}}}catch(x){}})</script>
 <script src="../shared/site.js" defer></script>
 </head>
 <body class="read" data-paper="memo" data-section="investing" data-light="read">
@@ -56,19 +57,19 @@
       <li><a href="#mind">What would change my mind</a></li>
       <li><a href="#sources">Sources</a></li>
     </ol>
-  </nav></aside>
-<article class="paper">
+  <a class="rd-call" href="#mind"><span class="k">My call:</span> <span class="w">hold</span></a></nav></aside>
+<article class="paper"><i class="rd-ground" aria-hidden="true"></i>
 
   <div class="head">
     <nav class="crumb" aria-label="This page in Investing"><a class="back" href="investing.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>Back to Investing</a><span class="grp">Private markets, company memo</span><a class="next" href="thesis.html">Next: the thesis on AI in Indian lending<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></nav>
     <p class="when">Nov 2026</p>
     <h1>FamCare: investment memo</h1>
-    <p class="mycall">My call: <span class="pen-word">hold<svg class="pen-ink" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8.5C30 5.5 62 4.8 118 6.2" pathLength="1"/></svg></span></p>
+    <p class="mycall">My call: <span class="pen-word" data-iv-call>hold<svg class="pen-ink" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8.5C30 5.5 62 4.8 118 6.2" pathLength="1"/></svg></span></p>
     <p class="meta">FamCare Technologies Private Limited, Bengaluru. Childcare at home, booked at short notice or ahead of time. Written by Aviral Tripathi, 28 November 2026.</p>
     <p class="plain"><b>In plain words:</b> FamCare sends a trained caregiver to a family's home to look after a child. This memo asks whether it can do that reliably and still earn more than it spends.</p>
     <p class="note">My work as a student, from public sources. Not investment advice.</p>
   </div>
-  <details class="toc"><summary><span>In this memo</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
+  <div class="read-line"><a class="rl-call" href="#mind" aria-label="Hold: my call. Go to What would change my mind">Hold</a><details class="toc"><summary><span>In this memo</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
     <nav aria-label="In this memo"><ol>
       <li><a href="#recommendation">The call</a></li>
       <li><a href="#record">Public record</a></li>
@@ -81,7 +82,7 @@
       <li><a href="#mind">What would change my mind</a></li>
       <li><a href="#sources">Sources</a></li>
     </ol></nav>
-  </details>
+  </details><i class="rl-prog" aria-hidden="true"></i></div>
   <h2 id="recommendation">The call</h2>
   <div class="dated">
     <p class="when"><b>28 Nov 2026</b>the call</p>

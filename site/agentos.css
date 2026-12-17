@@ -440,5 +440,7 @@
 }
 
 @view-transition { navigation: auto; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 200ms; animation-timing-function: cubic-bezier(.23, 1, .32, 1); }
+::view-transition-group(root) { background: radial-gradient(60% 55% at 74% 18%, #a399946b, #a3999400 70%), radial-gradient(40% 40% at 80% 55%, #ff6b5b33, #ff6b5b00 70%), radial-gradient(50% 45% at 10% 85%, #a3999429, #a3999400 70%), linear-gradient(180deg, #16244A 0%, #14213D 45%, #0B1428 100%); }
+::view-transition-old(root) { animation-duration: 90ms; animation-timing-function: cubic-bezier(.23, 1, .32, 1); }
+::view-transition-new(root) { animation-duration: 150ms; animation-delay: 110ms; animation-timing-function: cubic-bezier(.23, 1, .32, 1); }
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }

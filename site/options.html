@@ -29,6 +29,7 @@
 <!-- /12-craft head -->
 <link rel="stylesheet" href="../shared/look.min.css">
 <link rel="stylesheet" href="../shared/pages.css">
+<script>addEventListener('pagereveal',function(e){var t=e.viewTransition;if(!t)return;try{var g=JSON.parse(sessionStorage.getItem('ivh')||'null');sessionStorage.removeItem('ivh');if(g&&g.to===location.pathname&&Date.now()-g.t<5000){t.types.add('handover');if(g.sheet){t.types.add('sheet');document.documentElement.classList.add('ivh')}}}catch(x){}})</script>
 <script src="../shared/site.js" defer></script>
 </head>
 <body class="read" data-paper="memo" data-section="investing" data-light="read">
@@ -45,8 +46,8 @@
 <aside class="side"><nav class="index glass" aria-label="On this page">
     <p>On this page</p>
     <ol><li><a href="#question">The question</a></li><li><a href="#checked">What I checked</a></li><li><a href="#answer">The answer</a></li><li><a href="#skew">Volatility skew</a></li></ol>
-  </nav></aside>
-<article class="paper">
+  <a class="rd-call" href="#answer"><span class="k">The answer:</span> <span class="w">none</span></a></nav></aside>
+<article class="paper"><i class="rd-ground" aria-hidden="true"></i>
 
   <div class="head">
     <nav class="crumb" aria-label="This page in Investing"><a class="back" href="investing.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>Back to Investing</a><span class="grp">Public markets, options study</span><a class="next" href="persistent.html">Next: the Persistent Systems valuation<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></nav>
@@ -55,9 +56,9 @@
     <p class="meta">Options study, March 2026. A short page: the full entry is <a href="../cv.html#options">on my CV</a>.</p>
     <p class="plain"><b>In plain words:</b> an option is a contract to buy or sell something at a set price later. If option prices ever disagree with each other in the wrong way, a trader can lock in a profit with no risk. I checked whether that really happened.</p>
   </div>
-  <details class="toc"><summary><span>On this page</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
+  <div class="read-line"><a class="rl-call" href="#answer" aria-label="None: my call. Go to The answer">None</a><details class="toc"><summary><span>On this page</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
     <nav aria-label="On this page"><ol><li><a href="#question">The question</a></li><li><a href="#checked">What I checked</a></li><li><a href="#answer">The answer</a></li><li><a href="#skew">Volatility skew</a></li></ol></nav>
-  </details>
+  </details><i class="rl-prog" aria-hidden="true"></i></div>
   <h2 id="question">The question</h2>
   <p>Was there a risk-free profit in options on the Nifty 50, India's main share index, and on Reliance shares, after trading costs?</p>
 

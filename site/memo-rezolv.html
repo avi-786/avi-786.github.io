@@ -29,6 +29,7 @@
 <!-- /12-craft head -->
 <link rel="stylesheet" href="../shared/look.min.css">
 <link rel="stylesheet" href="../shared/pages.css">
+<script>addEventListener('pagereveal',function(e){var t=e.viewTransition;if(!t)return;try{var g=JSON.parse(sessionStorage.getItem('ivh')||'null');sessionStorage.removeItem('ivh');if(g&&g.to===location.pathname&&Date.now()-g.t<5000){t.types.add('handover');if(g.sheet){t.types.add('sheet');document.documentElement.classList.add('ivh')}}}catch(x){}})</script>
 <link rel="stylesheet" href="../shared/story.css">
 <script src="../shared/site.js" defer></script>
 </head>
@@ -58,14 +59,14 @@
       <li><a href="#appendix">Appendix</a></li>
       <li><a href="#sources">Sources</a></li>
     </ol>
-  </nav></aside>
-<article class="paper">
+  <a class="rd-call" href="#mind"><span class="k">My call:</span> <span class="w">not yet</span></a></nav></aside>
+<article class="paper"><i class="rd-ground" aria-hidden="true"></i>
 
   <div class="head">
     <nav class="crumb" aria-label="This page in Investing"><a class="back" href="investing.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>Back to Investing</a><span class="grp">Private markets, company memo</span><a class="next" href="memo-famcare.html">Next: the FamCare memo<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></nav>
     <p class="when">Oct 2026</p>
     <h1>Rezolv: Series A investment memo</h1>
-    <p class="mycall">My call: <span class="pen-word">not yet<svg class="pen-ink" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8.5C30 5.5 62 4.8 118 6.2" pathLength="1"/></svg></span></p>
+    <p class="mycall">My call: <span class="pen-word" data-iv-call>not yet<svg class="pen-ink" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8.5C30 5.5 62 4.8 118 6.2" pathLength="1"/></svg></span></p>
     <p class="await">I would invest once it shows Rs 10 crore of yearly revenue and two lenders confirm its results against a fair comparison.</p>
     <p class="stamp">Checked 13 December 2026</p>
     <p class="meta">Rezolv AI Technology Solutions, Mumbai. <button class="term" type="button" data-t="series-a" aria-expanded="false">Series A</button> of $12.5M, August 2026. Written by Aviral Tripathi, October 2026.</p>
@@ -73,7 +74,7 @@
     <p class="plain"><b>In plain words:</b> Rezolv sells software that helps banks and other lenders <button class="term" type="button" data-t="collections" aria-expanded="false">collect overdue loans</button>. This memo asks whether a fund should invest in it now.</p>
     <p class="note">My work as a student, from public sources. Not investment advice.</p>
   </div>
-  <details class="toc"><summary><span>In this memo</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
+  <div class="read-line"><a class="rl-call" href="#mind" aria-label="Not yet: my call. Go to What would change my mind">Not yet</a><details class="toc"><summary><span>In this memo</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
     <nav aria-label="In this memo"><ol>
       <li><a href="#recommendation">Recommendation</a></li>
       <li><a href="#what">What it does and why now</a></li>
@@ -86,7 +87,7 @@
       <li><a href="#appendix">Appendix</a></li>
       <li><a href="#sources">Sources</a></li>
     </ol></nav>
-  </details>
+  </details><i class="rl-prog" aria-hidden="true"></i></div>
   <h2 id="recommendation">Recommendation</h2>
   <div class="dated">
     <p class="when"><b>Oct 2026</b>the call</p>

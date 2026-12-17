@@ -29,6 +29,7 @@
 <!-- /12-craft head -->
 <link rel="stylesheet" href="../shared/look.min.css">
 <link rel="stylesheet" href="../shared/pages.css">
+<script>addEventListener('pagereveal',function(e){var t=e.viewTransition;if(!t)return;try{var g=JSON.parse(sessionStorage.getItem('ivh')||'null');sessionStorage.removeItem('ivh');if(g&&g.to===location.pathname&&Date.now()-g.t<5000){t.types.add('handover');if(g.sheet){t.types.add('sheet');document.documentElement.classList.add('ivh')}}}catch(x){}})</script>
 <script src="../shared/site.js" defer></script>
 <script src="../shared/sheets.js" defer></script>
 </head>
@@ -47,7 +48,7 @@
     <p>On this page</p>
     <ol><li><a href="#project">What the project was</a></li><li><a href="#model">What the model contains</a></li><li><a href="#did">What I did</a></li><li><a href="#sheets">The working sheets</a></li><li><a href="#sources">Sources</a></li></ol>
   </nav></aside>
-<article class="paper">
+<article class="paper"><i class="rd-ground" aria-hidden="true"></i>
 
   <div class="head">
     <nav class="crumb" aria-label="This page in Investing"><a class="back" href="investing.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>Back to Investing</a><span class="grp">Public markets, valuation</span><a class="next" href="options.html">Next: the options study<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></nav>
@@ -56,9 +57,9 @@
     <p class="meta">Student valuation project, November 2025, team of four.</p>
     <p class="plain"><b>In plain words:</b> Persistent Systems is a listed Indian IT services company. We built a model of what one of its shares was worth, with several standard methods side by side, on the data of that time.</p>
   </div>
-  <details class="toc"><summary><span>On this page</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
+  <div class="read-line"><details class="toc"><summary><span>On this page</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
     <nav aria-label="On this page"><ol><li><a href="#project">What the project was</a></li><li><a href="#model">What the model contains</a></li><li><a href="#did">What I did</a></li><li><a href="#sheets">The working sheets</a></li><li><a href="#sources">Sources</a></li></ol></nav>
-  </details>
+  </details><i class="rl-prog" aria-hidden="true"></i></div>
   <h2 id="project">What the project was</h2>
   <p>A valuation of Persistent Systems that four of us built as students in November 2025, in one workbook: the company's own statements, a forecast, and the prices of listed companies and past takeovers. Market values in it use share prices of 1 July 2025.</p>
   <p>It is proof of valuation work, not a view on the share today.</p>

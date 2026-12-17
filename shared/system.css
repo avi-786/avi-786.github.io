@@ -183,6 +183,13 @@ header.bar .btn { display: none; }
   header.bar .bar-r { padding: 2px; }
   header.bar .menu-btn { min-height: 44px; padding: 0 16px 0 13px; font-size: 17px; }
 }
+/* job 38-contact part 3 (review5): with JavaScript off the Menu button does nothing, so under 1024 px the bar shows a plain Contact link
+   in its place (the other places are in the footer of every page) */
+@media (max-width: 1023px) and (scripting: none) {
+  header.bar .nav { display: flex; }
+  header.bar .nav a:not([href$="#contact"]) { display: none; }
+  header.bar .menu-btn { display: none; }
+}
 @media (max-width: 339px) { header.bar { padding: 0 8px 0 14px; } header.bar .brand { font-size: 17px; } header.bar .menu-btn { padding: 0 13px 0 11px; gap: 8px; } }
 /* the grid open: the bar is its top strip; the four places hide and "Menu" reads "Close" in the same spot */
 html.menu-open header.bar { z-index: 50; background: transparent; border-bottom-color: var(--hairline); }

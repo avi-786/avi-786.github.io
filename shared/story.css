@@ -300,7 +300,11 @@ html.gl-ready:not(.gl-road) .story39 .scene canvas { opacity: 0; }
    styles (look.min.css .tag, .steps, .call) are reset here. ---- */
 html:has(.story39) { overflow-x: clip; }
 .read main > .story39 { grid-column: 1 / -1; }
-.story39 { position: relative; width: 100vw; margin: 72px calc(50% - 50vw) -96px; background: #0B1428; color: var(--text-1); border-top: 1px solid var(--hairline); }
+.story39 { position: relative; width: 100vw; margin: 72px calc(50% - 50vw) 0; background: #0B1428; color: var(--text-1); border-top: 1px solid var(--hairline); }
+/* job 38-contact part 3 (review5): More (nav.after) follows the story, so the story ends where it ends: no negative bottom margin pulling the
+   links under it, and the home hero's road cut in flow.css (.journey: margin-bottom -150px, clip-path under 1100 px) does not apply here,
+   where it clipped the score note and its thesis link and laid the story over the first More link. */
+.story39 .journey { margin-bottom: 0; clip-path: none; }
 .story39 .s39-head { display: flex; flex-direction: column; height: 100lvh; padding: calc(var(--bar-h) + 40px) var(--pad-x) 0; pointer-events: none; }
 .story39 .s39-head a { pointer-events: auto; }
 .story39 .s39-head h2 { max-width: 18em; font-size: 40px; font-weight: 400; line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }

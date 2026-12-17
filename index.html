@@ -173,19 +173,45 @@
   </div>
 </section>
 
-<section class="part hello room end" aria-labelledby="contact">
+<section class="part hello room end cx" aria-labelledby="contact">
   <span id="hello" class="anchor-old" aria-hidden="true"></span>
-  <div class="e-words"><h2 id="contact">Contact</h2>
-  <p class="sub line">If you have something interesting, bring it to me.</p></div>
-  <p class="ways"><button class="btn coral copy-email" type="button" data-note="hello-note"><span>Email</span></button><a class="btn line" href="https://www.linkedin.com/in/avirall/">LinkedIn</a><a class="btn line" href="https://github.com/avi-786">GitHub</a><a class="btn line" href="cv.html">CV</a></p>
-  <p class="copy-note" id="hello-note" role="status"></p>
-  <svg class="eroad wide" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><path class="band" d="M-300 352 C 100 344, 420 330, 640 300 S 960 214, 1100 176"/><path class="edge" d="M-300 329 C 100 321, 416 307, 632 277 S 946 192, 1086 154"/><path class="edge" d="M-300 375 C 100 367, 424 353, 648 323 S 974 236, 1114 198"/><path class="ahead" d="M1132 166 C 1180 152, 1226 140, 1262 130"/><path class="ink past" d="M-300 352 C 0 346, 200 340, 330 334"/><ellipse class="disc" cx="330" cy="334" rx="34" ry="12"/><ellipse class="dot" cx="330" cy="334" rx="8" ry="3"/><line class="pin" x1="330" y1="322" x2="330" y2="262"/><text x="342" y="270">Today</text><path class="ink draw" pathLength="1" d="M330 334 C 470 326, 560 314, 640 300 S 960 214, 1100 176"/><ellipse class="open" cx="1100" cy="176" rx="38" ry="14"/><g class="pen"><g transform="translate(1100 176) rotate(34)"><rect x="-11" y="-210" width="22" height="196" rx="11" fill="#FF6B5B"/><rect x="-11" y="-170" width="22" height="7" fill="#F4EDE0" opacity=".85"/><path d="M-8 -16 L 8 -16 L 3 -2 L -3 -2 Z" fill="#E9E0CF"/><path d="M-2 -3 L 2 -3 L 0 2 Z" fill="#14213D"/></g></g></svg>
-  <svg class="eroad flat" viewBox="0 0 345 120" preserveAspectRatio="xMinYMax meet" aria-hidden="true" focusable="false"><path class="band" d="M-40 104 C 40 102, 120 98, 180 90 S 260 76, 292 70"/><path class="edge" d="M-40 92 C 40 90, 118 86, 177 78 S 255 64, 288 58"/><path class="edge" d="M-40 116 C 40 114, 122 110, 183 102 S 265 88, 296 82"/><path class="ink past" d="M-40 104 C -10 103, 20 103, 44 102"/><ellipse class="disc" cx="44" cy="102" rx="18" ry="6.5"/><ellipse class="dot" cx="44" cy="102" rx="4.5" ry="1.8"/><line class="pin" x1="44" y1="95" x2="44" y2="60"/><text x="52" y="66">Today</text><path class="ink draw" pathLength="1" d="M44 102 C 100 100, 140 96, 180 90 S 260 76, 292 70"/><ellipse class="open" cx="292" cy="70" rx="20" ry="7.5"/><g class="pen"><g transform="translate(292 70) rotate(30)"><rect x="-8" y="-118" width="16" height="106" rx="8" fill="#FF6B5B"/><rect x="-8" y="-96" width="16" height="5" fill="#F4EDE0" opacity=".85"/><path d="M-6 -13 L 6 -13 L 2 -2 L -2 -2 Z" fill="#E9E0CF"/><path d="M-1.5 -3 L 1.5 -3 L 0 1.5 Z" fill="#14213D"/></g></g></svg>
+  <span id="write" class="anchor-old" aria-hidden="true" data-focus="#cx-msg"></span>
+  <div class="cx-grid">
+    <div class="cx-main">
+      <div class="e-words"><h2 id="contact" class="vh">Contact</h2>
+      <p class="sub line">If you have something interesting, bring it to me.</p></div>
+      <div class="cx-box" tabindex="-1">
+        <form class="cx-form" action="https://formspree.io/f/mvkrqvqn" method="POST">
+          <input type="hidden" name="_subject" value="A message from aviraltripathi.in">
+          <div class="cx-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+          <label class="vh" for="cx-msg">Your message</label>
+          <textarea id="cx-msg" name="message" rows="5" maxlength="5000" required placeholder="Ask a question, send feedback, or share a thought" aria-describedby="cx-note"></textarea>
+          <div class="cx-row">
+            <label class="vh" for="cx-mail">Your email, if you want a reply</label>
+            <input id="cx-mail" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="Your email, if you want a reply" aria-describedby="cx-note">
+            <button class="btn coral cx-send" type="submit"><span>Send</span></button>
+          </div>
+          <p class="cx-note" id="cx-note" role="status" aria-live="polite"></p>
+        </form>
+        <div class="cx-sent" tabindex="-1" hidden>
+          <p class="t">Sent. Thank you.</p>
+          <p class="s"></p>
+          <button class="cx-again" type="button">Write another</button>
+        </div>
+      </div>
+      <p class="cx-ways"><span class="em-wrap"><button class="copy-email" type="button"><span>Email</span></button><span class="copy-note" role="status"></span></span><a href="https://www.linkedin.com/in/avirall/">LinkedIn<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a><a href="https://github.com/avi-786">GitHub<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></p>
+    </div>
+    <aside class="cx-pill" aria-labelledby="cx-pill-k" hidden>
+      <p class="k" id="cx-pill-k"><span class="cap" aria-hidden="true"><i></i><i></i></span>Pill for the day</p>
+      <figure><blockquote><p class="q"></p></blockquote><figcaption class="by"></figcaption></figure>
+    </aside>
+  </div>
+  <svg class="eroad wide" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><path class="band" d="M-300 352 C 100 344, 420 330, 640 300 S 960 214, 1100 176"/><path class="edge" d="M-300 329 C 100 321, 416 307, 632 277 S 946 192, 1086 154"/><path class="edge" d="M-300 375 C 100 367, 424 353, 648 323 S 974 236, 1114 198"/><path class="ahead" d="M1132 166 C 1180 152, 1226 140, 1262 130"/><path class="ink past" d="M-300 352 C 0 346, 200 340, 330 334"/><ellipse class="disc" cx="330" cy="334" rx="34" ry="12"/><ellipse class="dot" cx="330" cy="334" rx="8" ry="3"/><line class="pin" x1="330" y1="322" x2="330" y2="262"/><text x="342" y="270">Today</text><path class="ink draw" pathLength="1" d="M330 334 C 470 326, 560 314, 640 300 S 960 214, 1100 176"/><ellipse class="open" cx="1100" cy="176" rx="38" ry="14"/><ellipse class="sent-ring" cx="1100" cy="176" rx="38" ry="14"/><ellipse class="sent-dot" cx="1100" cy="176" rx="22" ry="8.1"/><g class="pen"><g transform="translate(1100 176) rotate(34)"><rect x="-11" y="-210" width="22" height="196" rx="11" fill="#FF6B5B"/><rect x="-11" y="-170" width="22" height="7" fill="#F4EDE0" opacity=".85"/><path d="M-8 -16 L 8 -16 L 3 -2 L -3 -2 Z" fill="#E9E0CF"/><path d="M-2 -3 L 2 -3 L 0 2 Z" fill="#14213D"/></g></g></svg>
+  <svg class="eroad flat" viewBox="0 0 345 120" preserveAspectRatio="xMinYMax meet" aria-hidden="true" focusable="false"><path class="band" d="M-40 104 C 40 102, 120 98, 180 90 S 260 76, 292 70"/><path class="edge" d="M-40 92 C 40 90, 118 86, 177 78 S 255 64, 288 58"/><path class="edge" d="M-40 116 C 40 114, 122 110, 183 102 S 265 88, 296 82"/><path class="ink past" d="M-40 104 C -10 103, 20 103, 44 102"/><ellipse class="disc" cx="44" cy="102" rx="18" ry="6.5"/><ellipse class="dot" cx="44" cy="102" rx="4.5" ry="1.8"/><line class="pin" x1="44" y1="95" x2="44" y2="60"/><text x="52" y="66">Today</text><path class="ink draw" pathLength="1" d="M44 102 C 100 100, 140 96, 180 90 S 260 76, 292 70"/><ellipse class="open" cx="292" cy="70" rx="20" ry="7.5"/><ellipse class="sent-ring" cx="292" cy="70" rx="20" ry="7.5"/><ellipse class="sent-dot" cx="292" cy="70" rx="11.6" ry="4.3"/><g class="pen"><g transform="translate(292 70) rotate(30)"><rect x="-8" y="-118" width="16" height="106" rx="8" fill="#FF6B5B"/><rect x="-8" y="-96" width="16" height="5" fill="#F4EDE0" opacity=".85"/><path d="M-6 -13 L 6 -13 L 2 -2 L -2 -2 Z" fill="#E9E0CF"/><path d="M-1.5 -3 L 1.5 -3 L 0 1.5 Z" fill="#14213D"/></g></g></svg>
 </section>
 </main>
-<footer class="site-foot">
-  <nav aria-label="Site"><ul><li><a href="site/investing.html">Investing</a></li><li><a href="site/tools.html">Projects</a></li><li><a href="cv.html">CV</a></li></ul>
-  <ul><li><span class="sf-email"><span class="em-wrap"><button class="copy-email" type="button"><span>Email</span></button><span class="copy-note" role="status"></span></span></span></li><li><a href="https://www.linkedin.com/in/avirall/">LinkedIn<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></li><li><a href="https://github.com/avi-786">GitHub<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></li></ul></nav>
+<footer class="site-foot sf-home">
+  <nav aria-label="Site"><ul><li><a href="site/investing.html">Investing</a></li><li><a href="site/tools.html">Projects</a></li><li><a href="cv.html">CV</a></li></ul></nav>
   <div class="sf-tail"><p>Aviral Tripathi, 2026</p><p class="copy-note sf-note" role="status"></p></div>
 </footer>
 </body>
