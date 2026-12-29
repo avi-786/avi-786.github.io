@@ -2585,29 +2585,41 @@ html.ph .tools-part > .note { margin-top: 20px; } html.ph .tools-part > .ph-cred
 .ph-app { max-width: 420px; }
 .ph-app .pj-film { position: relative; flex: none; width: auto; aspect-ratio: 16 / 9; margin: 12px -18px 0; border-radius: 0; overflow: hidden; background: #0E182E; cursor: pointer; touch-action: pan-x pan-y; -webkit-tap-highlight-color: transparent; }
 .ph-app .pj-film video { display: block; width: 100%; height: 100%; object-fit: cover; background: #0E182E; }
+@media (max-width: 384px) { .ph-app footer > * { font-size: 16px; } .ph-app .what { font-size: 14px; } .ph-app .q { font-size: 18px; line-height: 23px; min-height: 46px; } }
+html.ph .hello.room { margin-top: 0; }
+
+
+/* the player: */
 .fp-big { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; background: #F4EDE0; color: #14213D; display: grid; place-items: center; box-shadow: 0 6px 20px rgba(3,7,18,.45); transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out); pointer-events: none; }
-.fp-big svg { width: 32px; height: 32px; fill: currentColor; } .pj-film.on .fp-big { opacity: 0; transform: scale(.9); } .pj-film:active .fp-big { transform: scale(.94); }
-.pj-film.auto .fp-big { opacity: 0; }   /* it starts by itself: no button in front of it */
+.fp-big svg { width: 32px; height: 32px; fill: currentColor; } .fp-film.on .fp-big { opacity: 0; transform: scale(.9); } .fp-film:active .fp-big { transform: scale(.94); }
+.fp-film.auto .fp-big { opacity: 0; }   /* it starts by itself: no button in front of it */
 .fp-snd { position: absolute; right: 4px; bottom: 4px; display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; height: 44px; margin: 0; padding: 0; border: 0; background: none; color: #F4EDE0; font: inherit; font-size: 14px; font-weight: 500; line-height: 20px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; z-index: 1; }
 .fp-snd::before { content: ""; position: absolute; inset: 5px 2px; border-radius: 999px; background: rgba(9,14,26,.82); border: 1px solid rgba(244,237,224,.3); z-index: -1; } .fp-snd:has(span) { padding: 0 14px 0 12px; }
 .fp-snd svg { width: 20px; height: 20px; fill: currentColor; } .fp-snd:active { transform: scale(.95); } .fp-snd:focus-visible { outline: 2px solid #F4EDE0; border-radius: 999px; }
-.pj-film.wait .fp-big { opacity: 1; transform: none; } .pj-film.wait .fp-big svg { opacity: 0; }
-.pj-film.wait .fp-big::after { content: ""; position: absolute; inset: 14px; border-radius: 50%; border: 3px solid rgba(20,33,61,.22); border-top-color: #14213D; animation: fp-turn 800ms linear infinite; } @keyframes fp-turn { to { transform: rotate(1turn); } }
-.fp { display: flex; align-items: center; height: 44px; margin: 0 -18px; padding: 0 6px; background: #090E1A; border-bottom: 1px solid rgba(244,237,224,.12); color: #F4EDE0; font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+.fp-film.wait .fp-big { opacity: 1; transform: none; } .fp-film.wait .fp-big svg { opacity: 0; }
+.fp-film.wait .fp-big::after { content: ""; position: absolute; inset: 14px; border-radius: 50%; border: 3px solid rgba(20,33,61,.22); border-top-color: #14213D; animation: fp-turn 800ms linear infinite; } @keyframes fp-turn { to { transform: rotate(1turn); } }
+.fp { display: flex; align-items: center; height: 44px; margin: 0; padding: 0 6px; background: #090E1A; border-bottom: 1px solid rgba(244,237,224,.12); color: #F4EDE0; font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
 .fp button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; background: none; color: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .fp button svg { width: 24px; height: 24px; fill: currentColor; transition: transform 120ms var(--ease-out); } .fp button:active svg { transform: scale(.86); }
 .fp .fp-now, .fp .fp-len { flex: none; width: 32px; margin: 0; font-size: 14px; line-height: 20px; } .fp .fp-len { text-align: right; color: var(--text-2); }
 .fp-s { --p: 0; position: relative; flex: 1; min-width: 0; height: 44px; margin: 0 2px; touch-action: none; cursor: pointer; }
 .fp-s::before, .fp-s i { content: ""; position: absolute; left: 8px; right: 8px; top: 20px; height: 4px; border-radius: 2px; background: rgba(244,237,224,.28); }
-.fp-s i { background: var(--coral-500, #FF6B5B); transform: scaleX(var(--p)); transform-origin: 0 50%; }
+.fp-s i { background: var(--fp-fill, #F4EDE0); transform: scaleX(var(--p)); transform-origin: 0 50%; }
 .fp-s b { position: absolute; left: calc(8px + (100% - 16px) * var(--p)); top: 22px; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #F4EDE0; transition: transform 120ms var(--ease-out); } .fp.held .fp-s b { transform: scale(1.35); }
 .fp :is(button, .fp-s):focus-visible { outline: 2px solid #F4EDE0; outline-offset: -4px; border-radius: 8px; }
 .fp.wait .fp-p svg { animation: fp-wait 900ms ease-in-out infinite alternate; } @keyframes fp-wait { to { opacity: .3; } }
 .fp.bad .fp-s { opacity: .4; }
-@media (max-width: 384px) { .ph-app footer > * { font-size: 16px; } .ph-app .what { font-size: 14px; } .ph-app .q { font-size: 18px; line-height: 23px; min-height: 46px; } }
-html.ph .hello.room { margin-top: 0; }
-
-
+.fp-film { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ph-app .fp { margin: 0 -18px; --fp-fill: var(--coral-500, #FF6B5B); }
+@media (hover: hover) and (pointer: fine) { .fp button:hover svg { transform: scale(1.12); } .fp-snd:hover::before { background: #090E1A; border-color: rgba(244,237,224,.6); } .fp-s:hover b { transform: scale(1.2); } .fp button, .fp-snd { cursor: pointer; } }
+/* the four app pages and the Projects stage: one object, the picture and its bar */
+:is(.film, .pj-js .pj-film).fp-film { border-radius: 8px 8px 0 0; }
+.film.fp-film .fp-snd { top: 4px; bottom: auto; font-size: 14px; font-weight: 500; } .film.fp-film .fp-snd span { font: inherit; }   /* at the top: the film's own "sample data" line is at the foot */
+.fp-film:not(.ph-app *) + .fp { border: 1px solid rgba(244,237,224,.12); border-top: 0; border-radius: 0 0 8px 8px; height: 48px; }
+@media (min-width: 760px) { .fp .fp-now, .fp .fp-len { font-size: 15px; width: 36px; } .fp-big { width: 76px; height: 76px; margin: -38px 0 0 -38px; } .fp-big svg { width: 40px; height: 40px; } .fp-film.wait .fp-big::after { inset: 18px; } .fp-snd, .film.fp-film .fp-snd { right: 12px; top: 12px; bottom: auto; font-size: 15px; }
+  /* the picture and its bar are always on one screen together, under the bar of the page */
+  .film.fp-film, .film.fp-film + .fp { box-sizing: border-box; width: min(100%, max(420px, calc((100vh - 168px) * 16 / 9))); } }
+/* the player ends */
 /* the Projects page: the same cards with the film in each (src/p68-projects.js; html.ph-pj is set in the page's head) */
 html.ph-pj:not(.ph-on) :is(.pj-h, .pj-p) { visibility: hidden; }
 html.ph-pj .pj { max-width: none; padding-top: calc(var(--bar-h) + 8px); overflow: clip; }
