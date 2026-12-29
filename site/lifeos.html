@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>/* m64-head */(function () { var d = document.documentElement, f = '', q, still = matchMedia('(prefers-reduced-motion: reduce)').matches; try { f = localStorage.getItem('m64') || ''; } catch (x) { /* storage off */ } q = /[?&]m64=(io|st|off)\b/.exec(location.search); if (q) f = q[1]; if (!still && f !== 'off') d.classList.add(f !== 'io' && window.CSS && CSS.supports && CSS.supports('animation-timeline: view()') ? 'm64-st' : 'm64-io'); try { if (document.referrer && new URL(document.referrer).origin === location.origin) d.classList.add('nav-in'); } catch (x) { /* no referrer */ } try { var nv = performance.getEntriesByType('navigation')[0]; if (nv && nv.type === 'back_forward') d.classList.add('m64-return'); } catch (x) { /* old engine */ } addEventListener('pageshow', function (e) { if (e.persisted) d.classList.add('m64-return'); }); var sol = function () { if (scrollY > 24) { d.classList.add('scrolled', 'bar-solid'); if (document.body) document.body.classList.add('scrolled'); } }; addEventListener('pagereveal', sol); addEventListener('scroll', sol, { once: true, passive: true }); try { var sk = 'm64-sc:' + location.pathname; if (d.classList.contains('m64-return') && sessionStorage.getItem(sk) === '1') d.classList.add('scrolled', 'bar-solid'); addEventListener('pagehide', function () { try { sessionStorage.setItem(sk, scrollY > 24 ? '1' : '0'); } catch (x) { /* storage off */ } }); } catch (x) { /* storage off */ } var c = function (p) { return String(p).replace(/index\.html$/, ''); }; addEventListener('pagereveal', function (e) { var t = e.viewTransition, n = null; if (!t) return; try { n = JSON.parse(sessionStorage.getItem('m64-vt')); sessionStorage.removeItem('m64-vt'); } catch (x) { /* storage off */ } if (n && (Date.now() - n.t > 6000 || c(n.to) !== c(location.pathname))) n = null; if (still) { t.skipTransition(); return; } if (!n) return;   /* the old page named nothing (no motion script there): the CSS-only page change runs */ var act = window.navigation && navigation.activation, back = n ? n.kind === 'back' : !!(act && act.navigationType === 'traverse'); var phone = innerWidth < 760, b = document.body, cls = ['m64-vt', back ? 'm64-back' : 'm64-fwd']; if (phone && !back && b && b.hasAttribute('data-paper')) cls.push('m64-paper'); if (phone && back && n && n.paper) cls.push('m64-unpaper'); cls.forEach(function (k) { d.classList.add(k); }); var named = [], nm = function (el, v) { if (el) { el.style.viewTransitionName = v; named.push(el); } }; nm(document.querySelector('header.bar'), 'm64-bar'); nm(document.querySelector('main'), 'm64-in'); nm(document.querySelector('footer.site-foot'), 'm64-in-f'); if (n && n.word && !back) { var h = document.querySelector('main h1'), w = function (s) { return String(s).replace(/\s+/g, ' ').trim().toLowerCase(); }; if (h && w(h.textContent) === n.word) { var r = h.getBoundingClientRect(); if (r.width > 8 && r.bottom > 0 && r.top < innerHeight) nm(h, 'm64-hand'); } } var done = function () { cls.forEach(function (k) { d.classList.remove(k); }); named.forEach(function (el) { el.style.viewTransitionName = ''; }); }; t.ready.then(function () { var t0 = performance.now(), hold = function () { var el = performance.now() - t0, lit = document.querySelector('#light.on'); if (el >= 410 && (lit || el >= 1200)) { try { document.getAnimations().forEach(function (a) { var p = a.effect && a.effect.pseudoElement; if (p && /\(root\)/.test(p)) a.cancel(); }); d.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'linear', fill: 'forwards', pseudoElement: '::view-transition-old(root)' }); } catch (x) { /* the 1.4 s cap ends it */ } } else requestAnimationFrame(hold); }; requestAnimationFrame(hold); }, function () {}); t.finished.then(done, done); }); })();</script>
 <title>Life-OS, a project by Aviral Tripathi</title>
 <meta name="description" content="Life-OS: my second brain. Everything I want to keep goes into one place, and it answers from my own notes. A tool I built and use myself.">
 <meta name="theme-color" content="#0B1428">
@@ -16,15 +17,15 @@
 <meta property="og:title" content="Life-OS, a project by Aviral Tripathi">
 <meta property="og:description" content="My second brain. Everything I want to keep goes into one place, and it answers from my own notes. A tool I built and use myself.">
 <meta property="og:url" content="https://aviraltripathi.in/site/lifeos.html">
-<meta property="og:image" content="https://aviraltripathi.in/shared/og/og-lifeos.jpg?v=2">
+<meta property="og:image" content="https://aviraltripathi.in/shared/og/og-lifeos.jpg?v=3">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="The Life-OS page: a notebook and planner I built for myself">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Life-OS, a project by Aviral Tripathi">
 <meta name="twitter:description" content="My second brain. Everything I want to keep goes into one place, and it answers from my own notes. A tool I built and use myself.">
-<meta name="twitter:image" content="https://aviraltripathi.in/shared/og/og-lifeos.jpg?v=2">
-<script>document.documentElement.classList.add("js")</script>
+<meta name="twitter:image" content="https://aviraltripathi.in/shared/og/og-lifeos.jpg?v=3">
+<script>document.documentElement.classList.add("js");addEventListener("load",function(){var d=document.documentElement;if(!d.classList.contains("lo-ready"))d.classList.add("lo-fail")})</script>
 <link rel="preload" href="../fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../shared/system.css">
 <link rel="stylesheet" href="lifeos.css">
@@ -42,177 +43,249 @@
   </div>
 </header>
 <main id="main">
-
-<!-- 1. First screen: name, his question, the one sentence, the status line, the film -->
-<section class="lo-top w" aria-labelledby="lo-name">
-  <div class="lo-intro">
-    <h1 id="lo-name" class="t-title">Life-OS</h1>
-    <p class="lo-q t-subhead">Using ten different apps for notes, plans and reminders?</p>
-    <p class="lo-one t-lead">My second brain. Everything I want to keep goes into one place, and it answers from my own notes.</p>
-    <p class="lo-status">I use it myself. It is not open to others yet. <a class="link ea-a" href="../index.html?request=lifeos#write">Ask for early access</a></p>
+<!-- 1. First screen: the question across the top, the long sheet of paper at the left, the questions at the right -->
+<section class="hero" aria-labelledby="lo-name">
+  <div class="head">
+    <h1 id="lo-name" class="name">Life-OS</h1>
+    <p class="q t-heading">Using ten different apps for notes, plans and reminders?</p>
+    <p class="one t-lead">My second brain. Everything I want to keep goes into one place, and it answers from my own notes.</p>
   </div>
-  <figure class="lo-film">
-    <div class="film">
-      <video id="lo-video" width="1920" height="1080" playsinline preload="none" poster="../shared/films/lifeos-poster.webp" aria-label="The Life-OS film, 59 seconds, with music and no voice">
-        <source src="../shared/films/lifeos-540.mp4" type="video/mp4" media="(max-width: 700px)">
-        <source src="../shared/films/lifeos.mp4" type="video/mp4">
-        <track kind="captions" srclang="en" label="English" src="../shared/films/lifeos-captions.vtt">
-      </video>
-      <button class="film-play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4l8.4-5.2z"/></svg><span>Play the film, 59 seconds</span></button>
-    </div>
-    <figcaption>
-      <span>With music, no voice. The film and every screen on this page use sample data.</span>
-      <span class="lo-credit">Film music: Sascha Ende, ende.app (CC BY 4.0)</span>
-    </figcaption>
-  </figure>
-</section>
 
-<!-- 2 and 3. One notebook: loose notes settle into it, then a question rolls it back years -->
-<div class="lo-spine w">
-  <section class="lo-before" id="before" aria-labelledby="h-before">
-    <h2 id="h-before" class="t-heading">Everything used to live in a different app</h2>
-    <p class="lo-sub">Before, keeping one thing took five steps.</p>
-    <ol class="lo-steps">
-      <li>Decide where it belongs.</li>
-      <li>Put it in a note, a journal, a document or a list.</li>
-      <li>Months later, remember which app I used and how I worded it.</li>
-      <li>Open the likely places and check the original.</li>
-      <li>To plan the day, open the calendar, the to-do list and my routines one by one.</li>
-    </ol>
-    <p class="lo-now t-lead">Now it all goes into one place. I save it in one line, and later I ask for it.</p>
-  </section>
+  <div class="stage" id="stage" role="group" aria-label="A sketch of Life-OS with sample data">
+    <p class="st-label"><span>Sample notebook, 2023 to 2026.<span class="st-x"> Sample&nbsp;data.</span></span></p>
 
-  <div class="lo-stage" role="group" aria-label="Notebook">
-    <div class="nb" id="nb">
-      <form class="nb-cap" id="nb-cap" novalidate>
-        <label class="vh" for="nb-in">Try a sample note</label>
-        <input id="nb-in" type="text" placeholder="Try a sample note" autocomplete="off" maxlength="140" enterkeyhint="done">
-        <button class="nb-save" type="submit">Save</button>
+    <!-- the sheet: one long page, newest line at the top, years in its margin -->
+    <div class="sheet" id="sheet">
+      <form class="wl" id="wl" novalidate>
+        <label class="vh" for="wl-in">A thought, a link, a fact, a question.</label>
+        <span class="wl-d" aria-hidden="true">Today</span>
+        <textarea id="wl-in" rows="2" placeholder="A thought, a link, a fact, a question." autocomplete="off" maxlength="140" enterkeyhint="done" spellcheck="false"></textarea>
+        <button class="save" id="save" type="submit">Save</button>
       </form>
-      <p class="nb-said" id="nb-said" role="status">Saved at once. Here it stays in your browser.</p>
-      <div class="nb-head"><span class="nb-lk" id="nb-lk">Notebook, newest first</span><span class="nb-month" id="nb-month" aria-hidden="true"></span></div>
-      <div class="nb-win">
-        <ol class="nb-list" id="nb-list">
-          <li class="e mine"><span class="d"><span class="dd" id="mine-d">Today</span></span><span class="x"><span class="k">My note</span><span class="t" id="mine-t">Your note goes here</span></span></li>
-          <li class="e slip"><span class="d"><span class="dd">11 Dec 2026</span><span class="da" aria-hidden="true">To-do list</span></span><span class="x"><span class="k">To-do</span><span class="t">Send the memo</span></span></li>
-          <li class="e slip"><span class="d"><span class="dd">9 Dec 2026</span><span class="da" aria-hidden="true">Calendar</span></span><span class="x"><span class="k">Event</span><span class="t">Call at 2 PM</span></span></li>
-          <li class="e slip"><span class="d"><span class="dd">2 Dec 2026</span><span class="da" aria-hidden="true">Chat with myself</span></span><span class="x"><span class="k">Recipe</span><span class="t">Soak the lentils for an hour first.</span></span></li>
-          <li class="e slip"><span class="d"><span class="dd">30 Sep 2026</span><span class="da" aria-hidden="true">Bookmarks</span></span><span class="x"><span class="k">Link</span><span class="t">A long read on monsoon forecasts, to finish later.</span></span></li>
-          <li class="e slip"><span class="d"><span class="dd">6 May 2025</span><span class="da" aria-hidden="true">Journal</span></span><span class="x"><span class="k">Reflection</span><span class="t">I work better when I plan the night before.</span></span></li>
-          <li class="e slip"><span class="d"><span class="dd">21 Nov 2024</span><span class="da" aria-hidden="true">Documents</span></span><span class="x"><span class="k">Document</span><span class="t">Course reading, chapter 3</span></span></li>
-          <li class="e slip hit-t" id="n-2023" tabindex="-1"><span class="d"><span class="dd">14 Mar 2023</span><span class="da" aria-hidden="true">Notes app</span></span><span class="x"><span class="k">Lesson</span><span class="t">Mentor: write the conclusion first.</span></span></li>
+      <p class="wl-note" id="wl-note" aria-live="polite"><span class="wn on" data-k="where">This stays in your browser. <span class="nw">Nothing is sent.</span></span><span class="wn" data-k="saved">Saved. Nothing is sent.</span><span class="wn" data-k="empty">Type something first, then press Save.</span></p>
+      <div class="sh-hd" aria-hidden="true">
+        <p class="ro"><span class="ro-m" id="ro-m">Dec 2026</span><span class="ro-l" id="ro-l"></span></p>
+        <p class="col-app">Used to live in</p>
+      </div>
+      <div class="win" id="win">
+        <ol class="rows" id="rows" aria-label="Sample notebook, newest first">
+          <li class="r n" data-d="2026-12-11"><span class="r-d"><span class="dt">11 Dec 2026</span><span class="k">To-do</span></span><span class="r-x"><span class="t">Send the memo</span><span class="age"></span></span><span class="r-app"><span class="vh">Used to live in: </span>To-do list</span></li>
+          <li class="r n" data-d="2026-12-09"><span class="r-d"><span class="dt">9 Dec 2026</span><span class="k">Event</span></span><span class="r-x"><span class="t">Call at 2 PM</span><span class="age"></span></span><span class="r-app"><span class="vh">Used to live in: </span>Calendar</span></li>
+          <li class="r n" data-d="2026-12-02"><span class="r-d"><span class="dt">2 Dec 2026</span><span class="k">Recipe</span></span><span class="r-x"><span class="t">Soak the lentils for an hour first.</span><span class="age"></span></span><span class="r-app"><span class="vh">Used to live in: </span>Chat with myself</span></li>
+          <li class="r f" aria-hidden="true" data-d="2026-11-19"><span class="r-d"><span class="dt">19 Nov 2026</span></span><span class="fb" style="--w:0.62"></span></li>
+          <li class="r f" aria-hidden="true" data-d="2026-11-03"><span class="r-d"><span class="dt">3 Nov 2026</span></span><span class="fb" style="--w:0.44"></span></li>
+          <li class="r f" aria-hidden="true" data-d="2026-10-21"><span class="r-d"><span class="dt">21 Oct 2026</span></span><span class="fb" style="--w:0.71"></span></li>
+          <li class="r n" data-d="2026-09-30"><span class="r-d"><span class="dt">30 Sep 2026</span><span class="k">Link</span></span><span class="r-x"><span class="t">A long read on monsoon forecasts, to finish later.</span><span class="age"></span></span><span class="r-app"><span class="vh">Used to live in: </span>Bookmarks</span></li>
+          <li class="r f" aria-hidden="true" data-d="2026-09-08"><span class="r-d"><span class="dt">8 Sep 2026</span></span><span class="fb" style="--w:0.53"></span></li>
+          <li class="r f" aria-hidden="true" data-d="2026-07-30"><span class="r-d"><span class="dt">30 Jul 2026</span></span><span class="fb" style="--w:0.38"></span></li>
+          <li class="r f" aria-hidden="true" data-d="2026-06-12"><span class="r-d"><span class="dt">12 Jun 2026</span></span><span class="fb" style="--w:0.66"></span></li>
+          <li class="r f" aria-hidden="true" data-d="2026-04-27"><span class="r-d"><span class="dt">27 Apr 2026</span></span><span class="fb" style="--w:0.49"></span></li>
+          <li class="r f" aria-hidden="true" data-d="2026-03-09"><span class="r-d"><span class="dt">9 Mar 2026</span></span><span class="fb" style="--w:0.74"></span></li>
+          <li class="r f" aria-hidden="true" data-d="2026-01-14"><span class="r-d"><span class="dt">14 Jan 2026</span></span><span class="fb" style="--w:0.41"></span></li>
+          <li class="r f" aria-hidden="true" data-d="2025-12-02"><span class="r-d"><span class="dt">2 Dec 2025</span></span><span class="fb" style="--w:0.58"></span></li>
+          <li class="r f" aria-hidden="true" data-d="2025-10-18"><span class="r-d"><span class="dt">18 Oct 2025</span></span><span class="fb" style="--w:0.69"></span></li>
+          <li class="r f" aria-hidden="true" data-d="2025-08-05"><span class="r-d"><span class="dt">5 Aug 2025</span></span><span class="fb" style="--w:0.35"></span></li>
+          <li class="r f" aria-hidden="true" data-d="2025-05-22"><span class="r-d"><span class="dt">22 May 2025</span></span><span class="fb" style="--w:0.6"></span></li>
+          <li class="r n" data-d="2025-05-06"><span class="r-d"><span class="dt">6 May 2025</span><span class="k">Reflection</span></span><span class="r-x"><span class="t">I work better when I plan the night before.</span><span class="age"></span></span><span class="r-app"><span class="vh">Used to live in: </span>Journal</span></li>
+          <li class="r f" aria-hidden="true" data-d="2025-03-11"><span class="r-d"><span class="dt">11 Mar 2025</span></span><span class="fb" style="--w:0.47"></span></li>
+          <li class="r f" aria-hidden="true" data-d="2025-01-06"><span class="r-d"><span class="dt">6 Jan 2025</span></span><span class="fb" style="--w:0.72"></span></li>
+          <li class="r n" data-d="2024-11-21"><span class="r-d"><span class="dt">21 Nov 2024</span><span class="k">Document</span></span><span class="r-x"><span class="t">Course reading, chapter 3</span><span class="age"></span></span><span class="r-app"><span class="vh">Used to live in: </span>Documents</span></li>
+          <li class="r f" aria-hidden="true" data-d="2024-11-19"><span class="r-d"><span class="dt">19 Nov 2024</span></span><span class="fb" style="--w:0.4"></span></li>
+          <li class="r f" aria-hidden="true" data-d="2024-09-02"><span class="r-d"><span class="dt">2 Sep 2024</span></span><span class="fb" style="--w:0.64"></span></li>
+          <li class="r f" aria-hidden="true" data-d="2024-06-15"><span class="r-d"><span class="dt">15 Jun 2024</span></span><span class="fb" style="--w:0.52"></span></li>
+          <li class="r f" aria-hidden="true" data-d="2024-04-01"><span class="r-d"><span class="dt">1 Apr 2024</span></span><span class="fb" style="--w:0.36"></span></li>
+          <li class="r f" aria-hidden="true" data-d="2024-01-12"><span class="r-d"><span class="dt">12 Jan 2024</span></span><span class="fb" style="--w:0.68"></span></li>
+          <li class="r f" aria-hidden="true" data-d="2023-10-28"><span class="r-d"><span class="dt">28 Oct 2023</span></span><span class="fb" style="--w:0.45"></span></li>
+          <li class="r f" aria-hidden="true" data-d="2023-08-04"><span class="r-d"><span class="dt">4 Aug 2023</span></span><span class="fb" style="--w:0.57"></span></li>
+          <li class="r f" aria-hidden="true" data-d="2023-05-20"><span class="r-d"><span class="dt">20 May 2023</span></span><span class="fb" style="--w:0.61"></span></li>
+          <li class="r n" id="n2023" tabindex="-1" data-d="2023-03-14"><span class="r-d"><span class="dt">14 Mar 2023</span><span class="mk" aria-hidden="true">1</span><span class="k">Lesson</span></span><span class="r-x"><span class="t">Mentor: write the conclusion first.</span><span class="age"></span></span><span class="r-app"><span class="vh">Used to live in: </span>Notes app</span></li>
+          <li class="r end"><span class="end-t">The notebook starts here.</span></li>
         </ol>
       </div>
+      <div class="yrs" id="yrs" role="group" aria-label="Go to a year">
+        <button class="yr" type="button" data-to="top">2026</button>
+        <button class="yr" type="button" data-to="y2025">2025</button>
+        <button class="yr" type="button" data-to="y2024">2024</button>
+        <button class="yr" type="button" data-to="y2023">2023</button>
+      </div>
     </div>
+
+    <!-- the questions, and where their answers appear -->
+    <div class="askc" id="askc">
+      <p class="ask-k">Years later, I ask</p>
+      <div class="chips">
+        <button class="chip on" id="q1" type="button">What was my mentor’s writing advice?</button>
+        <button class="chip" id="q2" type="button">What did my mentor say about pricing?</button>
+        <button class="chip" id="q3" type="button" hidden>What did I save today?</button>
+      </div>
+      <div class="ans" id="ans">
+        <p class="a a1" id="a1"><span><span class="a-t">Write the conclusion</span> <span class="nw"><span class="a-t">first.</span><a class="src" id="src" href="#n2023" aria-label="Source: the note saved on 14 Mar 2023">1</a></span></span></p>
+        <p class="a a2" id="a2"><span>Your notes don’t cover this.</span></p>
+        <div class="a a3" id="a3"><p class="a3-k">Your note, saved today</p><p class="a3-t" id="a3-t"></p></div>
+      </div>
+      <div class="say" id="say">
+        <p class="on" data-k="rest">Everything used to live in a different app.</p>
+        <p data-k="ans">Saved once, over three years ago.</p>
+        <p data-k="save">Now it all goes into one place. I save it in one line, and later I ask for it.</p>
+      </div>
+    </div>
+    <button class="txt again" id="again" type="button" hidden>Start again</button>
+
+    <img class="still" src="lifeos-still.webp" width="1248" height="460" alt="The sample notebook rolled back to 14 March 2023. The note “Mentor: write the conclusion first.” is lit, and beside it the answer reads “Write the conclusion first.”">
+    <!-- with no script: the two questions and their replies as plain text -->
+    <dl class="still-qa">
+      <div><dt>What was my mentor’s writing advice?</dt><dd>Write the conclusion first. From the note saved on 14 Mar 2023: “Mentor: write the conclusion first.”</dd></div>
+      <div><dt>What did my mentor say about pricing?</dt><dd>Your notes don’t cover this.</dd></div>
+    </dl>
+    <p class="vh" id="live" aria-live="polite"></p>
   </div>
 
-  <section class="lo-ask" id="ask" aria-labelledby="h-ask">
-    <h2 id="h-ask" class="t-heading">Years later, I ask</h2>
-    <div class="ask-q">
-      <button class="q q1" id="q1" type="button">What was my mentor’s writing advice?</button>
-      <button class="q q2" id="q2" type="button">What did my mentor say about pricing?</button>
-    </div>
-    <div class="ask-a" id="ask-a" aria-live="polite"></div>
-    <noscript>
-      <div class="ask-a">
-        <p class="a1">Write the conclusion first. [1]</p>
-        <p class="a2">[1] Saved on 14 Mar 2023: “Mentor: write the conclusion first.”</p>
-        <p class="a3">Numbers in an answer are checked against the notes it shows. That is not a full check of every fact.</p>
-        <p class="a1">Your notes don’t cover this.</p>
-      </div>
-    </noscript>
-  </section>
-</div>
+  <p class="status"><span class="nw">I use it myself.</span> <span class="nw">It is not open to others yet.</span> <a class="link ea-a" href="../index.html?request=lifeos#write">Ask for early access</a></p>
+</section>
 
-<!-- 4. The day -->
-<section class="lo-day w" aria-labelledby="h-day">
+<!-- 2. The one result, kept apart from the scripted refusal -->
+<section class="proof w" aria-label="What I measured">
+  <p class="pf-n t-title">32 of 38</p>
+  <p class="pf-t">hard questions answered right, in one run in August 2026.</p>
+  <a class="t-link" href="#tested">What I tested</a>
+</section>
+
+<!-- 3. The film, with three places to start -->
+<section class="lo-film w" aria-labelledby="h-film">
+  <h2 id="h-film" class="t-heading film-h">Memo due. Where’s that advice?</h2>
+  <div class="film">
+    <video id="lo-video" width="1920" height="1080" playsinline preload="none" controls poster="lifeos-poster-note.webp" aria-label="The Life-OS film, 59 seconds, with music and no voice">
+      <source src="../shared/films/lifeos-540.mp4" type="video/mp4" media="(max-width: 700px)">
+      <source src="../shared/films/lifeos.mp4" type="video/mp4">
+      <track kind="captions" srclang="en" label="English" src="../shared/films/lifeos-captions.vtt">
+    </video>
+    <button class="film-play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4l8.4-5.2z"/></svg><span>Play the film, 59 seconds</span></button>
+  </div>
+  <div class="film-under">
+    <div class="beats">
+      <a class="beat" href="../shared/films/lifeos.mp4#t=2.2" data-t="2.2"><span class="bd" aria-hidden="true"></span>A note from&nbsp;2023</a>
+      <a class="beat" href="../shared/films/lifeos.mp4#t=18.3" data-t="18.3"><span class="bd" aria-hidden="true"></span>Not in my&nbsp;notes</a>
+      <a class="beat" href="../shared/films/lifeos.mp4#t=40.4" data-t="40.4"><span class="bd" aria-hidden="true"></span>What I logged that&nbsp;day</a>
+    </div>
+    <p class="film-k">With music, no voice. The film and every screen on this page use sample&nbsp;data.</p>
+    <p class="film-credit">Film music: Sascha Ende, ende.app (CC BY 4.0)</p>
+  </div>
+</section>
+
+<!-- 4. The day: a second, smaller sheet -->
+<section class="day w" aria-labelledby="h-day">
   <div class="day-read">
     <h2 id="h-day" class="t-heading">It also runs my day</h2>
-    <p class="lo-sub t-lead">My to-dos, my plan and my routines sit on one screen.</p>
-    <ul class="rows">
-      <li>I plan in 15-minute blocks. Calendars I subscribe to appear in the same grid, and I can add an event in plain words. The Mac app sends the reminders.</li>
-      <li>Each routine is marked done, missed or not reported. A day I did not log stays blank. It is not counted as a miss.</li>
-      <li>When I change a routine, the change starts that day. Older days keep what they said.</li>
-    </ul>
+    <p class="day-lead t-lead">My to-dos, my plan and my routines sit on one screen.</p>
+    <p class="day-p">I plan in 15-minute blocks. Calendars I subscribe to appear in the same grid, and I can add an event in plain words. The Mac app sends the reminders.</p>
   </div>
-  <div class="sheet" id="sheet">
-    <div class="sh-hd">
-      <p class="sh-day" id="sh-day" aria-live="polite">Today</p>
-      <button class="sh-btn" id="sh-btn" type="button" aria-controls="sheet">Go back to 12 Jul 2026</button>
-    </div>
-    <div class="sh-body">
-      <div class="sh-todo">
-        <p class="sh-k">To-dos</p>
-        <ul class="sh-list" data-day="today"><li>Send memo</li><li>Read chapter 3</li></ul>
-        <ul class="sh-list" data-day="past" hidden><li class="done">Book the train tickets</li><li class="done">Draft the memo outline</li></ul>
+  <div class="day-act">
+    <div class="dsheet" id="dsheet" data-day="today">
+      <div class="ds-hd">
+        <p class="ds-day"><span class="ds-t" data-day="today">Today</span><span class="ds-t" data-day="past">12 Jul 2026</span><span class="ds-s">Sample day</span></p>
+        <button class="ds-btn" id="ds-btn" type="button"><span data-day="today">Go back to 12 Jul 2026</span><span data-day="past">Back to today</span></button>
       </div>
-      <div class="sh-plan">
-        <p class="sh-k">Plan</p>
-        <div class="plan" aria-label="Plan for the day, 9 AM to 5 PM">
-          <span class="hr" style="--at:0">9 AM</span><span class="hr" style="--at:12">12 PM</span><span class="hr" style="--at:20">2 PM</span><span class="hr" style="--at:28">4 PM</span>
-          <div class="blks" data-day="today"><span class="blk" style="--at:0;--len:6">9:00 to 10:30 Write</span><span class="blk feed" style="--at:20;--len:2">2:00 Call, from my calendar feed</span><span class="blk" style="--at:28;--len:4">4:00 to 5:00 Read</span></div>
-          <div class="blks" data-day="past" hidden><span class="blk" style="--at:4;--len:8">10:00 to 12:00 Class</span><span class="blk feed" style="--at:24;--len:2">3:00 Call, from my calendar feed</span></div>
+      <div class="ds-body">
+        <div class="ds-col ds-todo">
+          <p class="ds-k">To-dos</p>
+          <ul class="ds-l" data-day="today">
+            <li><button class="td" type="button" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>Send memo</span></button></li>
+            <li><button class="td" type="button" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>Read chapter 3</span></button></li>
+          </ul>
+          <ul class="ds-l" data-day="past">
+            <li class="td done"><span class="box" aria-hidden="true"></span><span>Book the train tickets</span><span class="vh">, done</span></li>
+            <li class="td done"><span class="box" aria-hidden="true"></span><span>Draft the memo outline</span><span class="vh">, done</span></li>
+          </ul>
+        </div>
+        <div class="ds-col ds-plan">
+          <p class="ds-k">Plan</p>
+          <div class="pl-w">
+          <p class="hrs" aria-hidden="true"><span style="--at:0">9 AM</span><span style="--at:12">12 PM</span><span style="--at:20">2 PM</span><span style="--at:28">4 PM</span></p>
+          <ul class="pl" data-day="today">
+            <li style="--at:0;--len:6">9:00 to 10:30 Write</li>
+            <li class="feed" style="--at:20;--len:2">2:00 Call, from my calendar feed</li>
+            <li style="--at:28;--len:4">4:00 to 5:00 Read</li>
+          </ul>
+          <ul class="pl" data-day="past">
+            <li style="--at:4;--len:8">10:00 to 12:00 Class</li>
+            <li class="feed" style="--at:24;--len:2">3:00 Call, from my calendar feed</li>
+          </ul>
+          </div>
+        </div>
+        <div class="ds-col ds-rout">
+          <p class="ds-k">Routines</p>
+          <ul class="ds-l" data-day="today">
+            <li><button class="rt" type="button" data-s="done"><span class="rn">Read, 9 AM</span><span class="rs"><span class="rm" aria-hidden="true"></span><span class="rw">done</span></span></button></li>
+            <li><button class="rt" type="button" data-s="none"><span class="rn">Walk, after lunch</span><span class="rs"><span class="rm" aria-hidden="true"></span><span class="rw">not reported</span></span></button></li>
+            <li><button class="rt" type="button" data-s="none"><span class="rn">Plan tomorrow, 9 PM</span><span class="rs"><span class="rm" aria-hidden="true"></span><span class="rw">not reported</span></span></button></li>
+          </ul>
+          <ul class="ds-l" data-day="past">
+            <li class="rt" data-s="done"><span class="rn">Read, 9 AM</span><span class="rs"><span class="rm" aria-hidden="true"></span><span class="rw">done</span></span><span class="was"></span></li>
+            <li class="rt" data-s="done"><span class="rn">Walk, after lunch</span><span class="rs"><span class="rm" aria-hidden="true"></span><span class="rw">done</span></span><span class="was">Today: not reported</span></li>
+            <li class="rt" data-s="none"><span class="rn">Plan tomorrow, 9 PM</span><span class="rs"><span class="rm" aria-hidden="true"></span><span class="rw">not reported</span></span><span class="was"></span></li>
+          </ul>
         </div>
       </div>
-      <div class="sh-rout">
-        <p class="sh-k">Routines</p>
-        <ul class="sh-r" data-day="today"><li><span>Read, 9 AM</span><span class="st done">done</span></li><li><span>Walk, after lunch</span><span class="st">not reported</span></li><li><span>Plan tomorrow, 9 PM</span><span class="st">not reported</span></li></ul>
-        <ul class="sh-r" data-day="past" hidden><li><span>Read, 9 AM</span><span class="st done">done</span></li><li><span>Walk, after lunch</span><span class="st done">done</span></li><li><span>Plan tomorrow, 9 PM</span><span class="st">not reported</span></li></ul>
+    </div>
+    <div class="say day-say" id="day-say">
+      <p data-k="routine">Each routine is marked done, missed or not reported. A day I did not log stays blank. It is not counted as a miss.</p>
+      <p data-k="back">When I change a routine, the change starts that day. Older days keep what they said.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. The end -->
+<section class="lo-end w" aria-label="What I wanted">
+  <p class="wanted t-lead">What I wanted was all of it in one place: everything I keep, my day on one screen with routine logs that keep their history, and an answer that says when my notes do not cover a question.</p>
+  <p class="privacy">My notes stay on my Mac. A cloud AI model sees only the text it needs.</p>
+  <p class="end-cta"><a class="cta" href="../index.html?request=lifeos#write">Ask for early access</a></p>
+  <p class="rights">All rights reserved. The code is private.</p>
+</section>
+
+<!-- 6. Two sections that open on a press -->
+<section class="folds w" aria-label="More detail">
+  <details id="tested">
+    <summary><span class="t-lead">What I tested</span><span class="chev" aria-hidden="true"></span></summary>
+    <ul class="notes">
+      <li>32 of 38 hard questions answered right, in one run in August 2026, on my own notes.</li>
+      <li>Numbers in an answer are checked against the notes it shows. That is not a full check of every fact.</li>
+    </ul>
+  </details>
+  <details id="works">
+    <summary><span class="t-lead">What works today</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="board">
+      <div class="col">
+        <h3 class="vh">Works</h3>
+        <ul>
+          <li>Saving, and asking with a link to the source note</li>
+          <li>Questions in several parts, with the gaps shown</li>
+          <li>Answers from the web or general knowledge, marked as such</li>
+          <li>The Desk, the 15-minute plan and calendar feeds</li>
+          <li>Routines and habits marked done, missed or not reported</li>
+          <li>Importing chat exports, calendars, documents and tables</li>
+          <li>The Mac app: a quick-ask shortcut, saving from the menu bar, reminders</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3 class="t-lead">Testing now</h3>
+        <ul>
+          <li>The phone view. It needs my Mac to be on.</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3 class="t-lead">Next</h3>
+        <ul>
+          <li>Opening it to others. There is no date yet.</li>
+        </ul>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- 5. Proof -->
-<section class="lo-proof w" id="proof" aria-labelledby="h-proof">
-  <h2 id="h-proof" class="t-heading">What I measured</h2>
-  <div class="bigs">
-    <div class="bign">
-      <p class="big t-title">32 of 38</p>
-      <p>hard questions answered right, in one run in August 2026.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 6. Status, others -->
-<section class="lo-status-board w" aria-labelledby="h-status">
-  <h2 id="h-status" class="t-heading">What works, and what is next</h2>
-  <div class="board">
-    <div class="col">
-      <h3 class="t-lead">Works</h3>
-      <ul>
-        <li>Saving, and asking with a link to the source note</li>
-        <li>Questions in several parts, with the gaps shown</li>
-        <li>Answers from the web or general knowledge, marked as such</li>
-        <li>The Desk, the 15-minute plan and calendar feeds</li>
-        <li>Routines and habits marked done, missed or not reported</li>
-        <li>Importing chat exports, calendars, documents and tables</li>
-        <li>The Mac app: a quick-ask shortcut, saving from the menu bar, reminders</li>
-      </ul>
-    </div>
-    <div class="col">
-      <h3 class="t-lead">Testing now</h3>
-      <ul>
-        <li>The phone view. It needs my Mac to be on.</li>
-      </ul>
-    </div>
-    <div class="col">
-      <h3 class="t-lead">Next</h3>
-      <ul>
-        <li>Opening it to others. There is no date yet.</li>
-      </ul>
-    </div>
-  </div>
-
-  <h3 class="t-subhead h-others">Others do parts of this</h3>
-  <dl class="others">
-    <div><dt>Reflect</dt><dd>Answers from your notes with links to sources, and keeps tasks and calendar events.</dd></div>
-    <div><dt>NotePlan</dt><dd>Notes, tasks, calendar and time blocks together. An AI assistant can read and edit them.</dd></div>
-    <div><dt>Notion AI</dt><dd>Answers with sources from a workspace and connected apps.</dd></div>
-  </dl>
-  <p class="wanted">What I wanted was all of it in one place: everything I keep, my day on one screen with routine logs that keep their history, and an answer that says when my notes do not cover a question.</p>
-  <p class="privacy">My notes stay on my Mac. A cloud AI model sees only the text it needs.</p>
-  <p class="rights">All rights reserved. The code is private.</p>
+    <h3 class="t-lead h-others">Others do parts of this</h3>
+    <dl class="others">
+      <div><dt>Reflect</dt><dd>Answers from your notes with links to sources, and keeps tasks and calendar events.</dd></div>
+      <div><dt>NotePlan</dt><dd>Notes, tasks, calendar and time blocks together. An AI assistant can read and edit them.</dd></div>
+      <div><dt>Notion AI</dt><dd>Answers with sources from a workspace and connected apps.</dd></div>
+    </dl>
+  </details>
 </section>
 
 <!-- 7. Next project -->

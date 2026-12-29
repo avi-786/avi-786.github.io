@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>/* m64-head */(function () { var d = document.documentElement, f = '', q, still = matchMedia('(prefers-reduced-motion: reduce)').matches; try { f = localStorage.getItem('m64') || ''; } catch (x) { /* storage off */ } q = /[?&]m64=(io|st|off)\b/.exec(location.search); if (q) f = q[1]; if (!still && f !== 'off') d.classList.add(f !== 'io' && window.CSS && CSS.supports && CSS.supports('animation-timeline: view()') ? 'm64-st' : 'm64-io'); try { if (document.referrer && new URL(document.referrer).origin === location.origin) d.classList.add('nav-in'); } catch (x) { /* no referrer */ } try { var nv = performance.getEntriesByType('navigation')[0]; if (nv && nv.type === 'back_forward') d.classList.add('m64-return'); } catch (x) { /* old engine */ } addEventListener('pageshow', function (e) { if (e.persisted) d.classList.add('m64-return'); }); var sol = function () { if (scrollY > 24) { d.classList.add('scrolled', 'bar-solid'); if (document.body) document.body.classList.add('scrolled'); } }; addEventListener('pagereveal', sol); addEventListener('scroll', sol, { once: true, passive: true }); try { var sk = 'm64-sc:' + location.pathname; if (d.classList.contains('m64-return') && sessionStorage.getItem(sk) === '1') d.classList.add('scrolled', 'bar-solid'); addEventListener('pagehide', function () { try { sessionStorage.setItem(sk, scrollY > 24 ? '1' : '0'); } catch (x) { /* storage off */ } }); } catch (x) { /* storage off */ } var c = function (p) { return String(p).replace(/index\.html$/, ''); }; addEventListener('pagereveal', function (e) { var t = e.viewTransition, n = null; if (!t) return; try { n = JSON.parse(sessionStorage.getItem('m64-vt')); sessionStorage.removeItem('m64-vt'); } catch (x) { /* storage off */ } if (n && (Date.now() - n.t > 6000 || c(n.to) !== c(location.pathname))) n = null; if (still) { t.skipTransition(); return; } if (!n) return;   /* the old page named nothing (no motion script there): the CSS-only page change runs */ var act = window.navigation && navigation.activation, back = n ? n.kind === 'back' : !!(act && act.navigationType === 'traverse'); var phone = innerWidth < 760, b = document.body, cls = ['m64-vt', back ? 'm64-back' : 'm64-fwd']; if (phone && !back && b && b.hasAttribute('data-paper')) cls.push('m64-paper'); if (phone && back && n && n.paper) cls.push('m64-unpaper'); cls.forEach(function (k) { d.classList.add(k); }); var named = [], nm = function (el, v) { if (el) { el.style.viewTransitionName = v; named.push(el); } }; nm(document.querySelector('header.bar'), 'm64-bar'); nm(document.querySelector('main'), 'm64-in'); nm(document.querySelector('footer.site-foot'), 'm64-in-f'); if (n && n.word && !back) { var h = document.querySelector('main h1'), w = function (s) { return String(s).replace(/\s+/g, ' ').trim().toLowerCase(); }; if (h && w(h.textContent) === n.word) { var r = h.getBoundingClientRect(); if (r.width > 8 && r.bottom > 0 && r.top < innerHeight) nm(h, 'm64-hand'); } } var done = function () { cls.forEach(function (k) { d.classList.remove(k); }); named.forEach(function (el) { el.style.viewTransitionName = ''; }); }; t.ready.then(function () { var t0 = performance.now(), hold = function () { var el = performance.now() - t0, lit = document.querySelector('#light.on'); if (el >= 410 && (lit || el >= 1200)) { try { document.getAnimations().forEach(function (a) { var p = a.effect && a.effect.pseudoElement; if (p && /\(root\)/.test(p)) a.cancel(); }); d.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'linear', fill: 'forwards', pseudoElement: '::view-transition-old(root)' }); } catch (x) { /* the 1.4 s cap ends it */ } } else requestAnimationFrame(hold); }; requestAnimationFrame(hold); }, function () {}); t.finished.then(done, done); }); })();</script>
 <title>Hora, a project by Aviral Tripathi</title>
 <meta name="description" content="Hora: one shortcut starts my timer and blocks the sites I chose, and Hora checks that the block came on.">
 <meta name="theme-color" content="#0B1428">
@@ -16,15 +17,15 @@
 <meta property="og:title" content="Hora, a project by Aviral Tripathi">
 <meta property="og:description" content="Hora: one shortcut starts my timer and blocks the sites I chose, and Hora checks that the block came on.">
 <meta property="og:url" content="https://aviraltripathi.in/site/hora.html">
-<meta property="og:image" content="https://aviraltripathi.in/shared/og/og-hora.jpg?v=2">
+<meta property="og:image" content="https://aviraltripathi.in/shared/og/og-hora.jpg?v=3">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="The Hora page: a Mac focus timer I built that starts a site lock with one shortcut">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hora, a project by Aviral Tripathi">
 <meta name="twitter:description" content="Hora: one shortcut starts my timer and blocks the sites I chose, and Hora checks that the block came on.">
-<meta name="twitter:image" content="https://aviraltripathi.in/shared/og/og-hora.jpg?v=2">
-<script>document.documentElement.classList.add("js")</script>
+<meta name="twitter:image" content="https://aviraltripathi.in/shared/og/og-hora.jpg?v=3">
+<script>document.documentElement.classList.add("js");addEventListener("load",function(){var d=document.documentElement;if(!d.classList.contains("hr-ready"))d.classList.add("hr-fail")})</script>
 <link rel="preload" href="../fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../shared/system.css">
 <link rel="stylesheet" href="hora.css">
@@ -42,215 +43,257 @@
   </div>
 </header>
 <main id="main">
-
-<!-- 1. First screen: name, his question, the one sentence, the status line, the keys, the film -->
-<section class="hr-top hr-w" aria-labelledby="hr-name">
-  <div class="hr-intro">
-    <h1 id="hr-name" class="t-title">Hora</h1>
-    <p class="hr-q t-subhead">No willpower against distractions? You do not need it.</p>
-    <p class="hr-one t-lead">One shortcut starts my timer and blocks the sites I chose, and Hora checks that the block came on. It needs Cold Turkey, a separate site blocker.</p>
-    <p class="hr-status">I use it myself. It is not open to others yet. <a class="link ea-a" href="../index.html?request=hora#write">Ask for early access</a></p>
-    <div class="hr-keys">
-      <button class="hr-keybtn" type="button" id="hr-keys" aria-label="Try the shortcut: Control, Option, T" aria-describedby="hr-khint">
-        <span class="hr-key" data-k="0">Control</span><span class="hr-key" data-k="1">Option</span><span class="hr-key hr-key-t" data-k="2">T</span>
-        <span class="hr-try" aria-hidden="true"><span class="hr-try-l">Try the shortcut</span><span class="hr-mini"><span id="hr-mini-m">Focus</span> <span id="hr-mini-t">25:00</span></span></span>
-      </button>
-      <p class="hr-khint vh" id="hr-khint" aria-live="polite">Press the keys, or just scroll, to start a sample session.</p>
-    </div>
+<!-- 1. First screen: the dial at the left, the question and the drawn browser at the right -->
+<section class="hero" aria-labelledby="hr-name">
+  <div class="head">
+    <h1 id="hr-name" class="name">Hora</h1>
+    <p class="q t-heading">No willpower against distractions? <span class="nw">You do not need it.</span></p>
+    <p class="one t-lead">One shortcut starts my timer and blocks the sites I chose, and Hora checks that the block came on.</p>
   </div>
-  <figure class="hr-film">
-    <div class="hr-filmbox">
-      <video id="hr-video" width="1920" height="1080" playsinline preload="none" poster="../shared/films/hora-poster.webp" aria-label="The Hora film, 59 seconds, with music and no voice">
-        <source src="../shared/films/hora-540.mp4" type="video/mp4" media="(max-width: 700px)">
-        <source src="../shared/films/hora.mp4" type="video/mp4">
-        <track kind="captions" srclang="en" label="English" src="../shared/films/hora-captions.vtt">
-      </video>
-      <button class="hr-play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4l8.4-5.2z"/></svg><span>Play the film, 59 seconds</span></button>
+
+  <div class="stage" id="stage">
+    <!-- the dial side: label, the instrument, the keys, the block line, and his line under it -->
+    <div class="col-l">
+      <div class="st-top">
+        <p class="st-label" id="st-label">Sample data</p>
+        <button class="txt again" id="again" type="button" hidden>Start again</button>
+      </div>
+
+      <div class="dial" id="dial" data-s="rest">
+        <svg class="face" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+          <circle class="bezel" cx="200" cy="200" r="197"/>
+          <path class="g-fine" d="M209.19 17.23L209.45 12.24M218.37 17.92L218.87 12.95M227.49 19.08L228.24 14.13M236.55 20.69L237.55 15.79M254.36 25.26L255.84 20.49M263.07 28.21L264.79 23.52M271.62 31.60L273.58 27.00M279.99 35.41L282.18 30.91M296.11 44.27L298.73 40.01M303.81 49.29L306.65 45.18M311.25 54.70L314.29 50.73M318.41 60.47L321.65 56.66M331.82 73.06L335.42 69.59M338.03 79.84L341.80 76.56M343.89 86.93L347.82 83.84M349.39 94.30L353.47 91.42M359.24 109.83L363.59 107.37M363.57 117.95L368.04 115.70M367.49 126.27L372.07 124.25M370.98 134.78L375.65 132.99M376.66 152.27L381.49 150.96M378.84 161.20L383.73 160.14M380.56 170.24L385.50 169.42M381.83 179.35L386.80 178.78M382.99 197.70L387.99 197.64M382.87 206.90L387.87 207.09M382.29 216.08L387.27 216.52M381.25 225.22L386.21 225.90M377.81 243.28L382.67 244.46M375.41 252.16L380.20 253.58M372.57 260.91L377.28 262.57M369.29 269.50L373.91 271.40M361.46 286.14L365.87 288.49M356.93 294.14L361.22 296.71M352.00 301.91L356.15 304.69M346.69 309.42L350.69 312.41M334.96 323.59L338.65 326.96M328.58 330.21L332.10 333.77M321.88 336.51L325.21 340.24M314.87 342.46L318.01 346.35M299.99 353.27L302.72 357.46M292.16 358.10L294.68 362.42M284.10 362.53L286.40 366.97M275.83 366.55L277.90 371.10M258.73 373.32L260.34 378.05M249.95 376.05L251.31 380.86M241.04 378.34L242.16 383.21M232.03 380.18L232.90 385.10M213.78 382.48L214.16 387.47M204.60 382.94L204.72 387.94M195.40 382.94L195.28 387.94M186.22 382.48L185.84 387.47M167.97 380.18L167.10 385.10M158.96 378.34L157.84 383.21M150.05 376.05L148.69 380.86M141.27 373.32L139.66 378.05M124.17 366.55L122.10 371.10M115.90 362.53L113.60 366.97M107.84 358.10L105.32 362.42M100.01 353.27L97.28 357.46M85.13 342.46L81.99 346.35M78.12 336.51L74.79 340.24M71.42 330.21L67.90 333.77M65.04 323.59L61.35 326.96M53.31 309.42L49.31 312.41M48.00 301.91L43.85 304.69M43.07 294.14L38.78 296.71M38.54 286.14L34.13 288.49M30.71 269.50L26.09 271.40M27.43 260.91L22.72 262.57M24.59 252.16L19.80 253.58M22.19 243.28L17.33 244.46M18.75 225.22L13.79 225.90M17.71 216.08L12.73 216.52M17.13 206.90L12.13 207.09M17.01 197.70L12.01 197.64M18.17 179.35L13.20 178.78M19.44 170.24L14.50 169.42M21.16 161.20L16.27 160.14M23.34 152.27L18.51 150.96M29.02 134.78L24.35 132.99M32.51 126.27L27.93 124.25M36.43 117.95L31.96 115.70M40.76 109.83L36.41 107.37M50.61 94.30L46.53 91.42M56.11 86.93L52.18 83.84M61.97 79.84L58.20 76.56M68.18 73.06L64.58 69.59M81.59 60.47L78.35 56.66M88.75 54.70L85.71 50.73M96.19 49.29L93.35 45.18M103.89 44.27L101.27 40.01M120.01 35.41L117.82 30.91M128.38 31.60L126.42 27.00M136.93 28.21L135.21 23.52M145.64 25.26L144.16 20.49M163.45 20.69L162.45 15.79M172.51 19.08L171.76 14.13M181.63 17.92L181.13 12.95M190.81 17.23L190.55 12.24"/>
+          <path class="g-min" d="M244.02 28.56L246.75 17.91M285.27 44.89L290.57 35.25M321.16 70.97L328.69 62.95M349.45 105.16L358.73 99.26M376.65 188.89L387.63 188.20M373.86 233.17L384.67 235.23M360.15 275.36L370.11 280.05M336.38 312.82L344.86 319.84M265.16 364.57L269.21 374.80M222.18 375.60L223.56 386.52M177.82 375.60L176.44 386.52M134.84 364.57L130.79 374.80M63.62 312.82L55.14 319.84M39.85 275.36L29.89 280.05M26.14 233.17L15.33 235.23M23.35 188.89L12.37 188.20M50.55 105.16L41.27 99.26M78.84 70.97L71.31 62.95M114.73 44.89L109.43 35.25M155.98 28.56L153.25 17.91"/>
+          <path class="g-maj" d="M200.00 30.00L200.00 12.00M361.68 147.47L378.80 141.90M299.92 337.53L310.50 352.10M100.08 337.53L89.50 352.10M38.32 147.47L21.20 141.90"/>
+          <g class="ringg">
+            <circle class="track" cx="200" cy="200" r="158"/>
+            <circle class="arc" id="arc" cx="200" cy="200" r="158" transform="rotate(-90 200 200)"/>
+            <g class="tip" id="tip"><circle cx="200" cy="42" r="5"/></g>
+            <g class="sec" id="sec"><circle cx="200" cy="62" r="2.6"/></g>
+          </g>
+        </svg>
+        <div class="dial-in">
+          <p class="d-mode" id="d-mode" aria-hidden="true">Focus</p>
+          <p class="d-time" id="d-time" aria-hidden="true"><span class="d-num" id="d-num"><b>2</b><b>5</b><i>:</i><b>0</b><b>0</b></span><span class="d-word">Skipped</span></p>
+          <button class="skip-b" id="skip" type="button" hidden>Skip</button>
+        </div>
+      </div>
+
+      <button class="caps" id="caps" type="button" aria-label="Control, Option, T: start the timer">
+        <span class="cap" data-k="ctrl">Control</span><span class="cap" data-k="alt">Option</span><span class="cap cap-t" data-k="t">T</span>
+      </button>
+      <p class="blk" id="blk"><span class="blk-dot" aria-hidden="true"></span><span id="blk-t">Press to start. Cold Turkey block is off</span></p>
     </div>
-    <figcaption>
-      <span>With music, no voice. The film and every screen on this page use sample data.</span>
-      <span class="hr-credit">Film music: Sascha Ende, ende.app (CC BY 4.0)</span>
-    </figcaption>
-  </figure>
+
+    <!-- the browser side: a drawn browser on the site I would rather not open -->
+    <div class="col-r">
+      <div class="br" id="br">
+        <div class="br-bar">
+          <span class="br-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <button class="reload" id="reload" type="button" aria-label="Reload instagram.com"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M15.6 10.2a5.6 5.6 0 1 1-1.7-4.1"/><path d="M15.9 3.4v3.4h-3.4"/></svg></button>
+          <span class="br-url">instagram.com</span>
+        </div>
+        <div class="br-page" id="br-page">
+          <svg class="feed feed-l" viewBox="0 0 440 206" aria-hidden="true" focusable="false">
+            <rect width="440" height="206" fill="#F4EDE0"/>
+            <g fill="none" stroke="#14213D" stroke-opacity=".22" stroke-width="1.5"><circle cx="40" cy="30" r="15"/><circle cx="84" cy="30" r="15"/><circle cx="128" cy="30" r="15"/><circle cx="172" cy="30" r="15"/><circle cx="216" cy="30" r="15"/><circle cx="260" cy="30" r="15"/></g>
+            <g fill="#14213D" fill-opacity=".09"><circle cx="40" cy="30" r="11"/><circle cx="84" cy="30" r="11"/><circle cx="128" cy="30" r="11"/><circle cx="172" cy="30" r="11"/><circle cx="216" cy="30" r="11"/><circle cx="260" cy="30" r="11"/></g>
+            <circle cx="40" cy="74" r="9" fill="#14213D" fill-opacity=".16"/>
+            <rect x="56" y="68" width="74" height="5" rx="2.5" fill="#14213D" fill-opacity=".2"/><rect x="56" y="78" width="46" height="4" rx="2" fill="#14213D" fill-opacity=".1"/>
+            <clipPath id="fl"><rect x="25" y="92" width="390" height="100" rx="4"/></clipPath>
+            <g clip-path="url(#fl)"><rect x="25" y="92" width="390" height="100" fill="#DDD3C1"/>
+            <path d="M25 160 C 110 130 190 170 280 146 S 380 122 415 136 V192 H25Z" fill="#C9C0AE"/>
+            <path d="M25 178 C 120 162 220 190 320 172 S 395 164 415 168 V192 H25Z" fill="#AEB5C3"/>
+            <circle cx="350" cy="118" r="11" fill="#F4EDE0" fill-opacity=".7"/></g>
+          </svg>
+          <svg class="feed feed-s" viewBox="0 0 170 116" aria-hidden="true" focusable="false">
+            <rect width="170" height="116" fill="#F4EDE0"/>
+            <g fill="none" stroke="#14213D" stroke-opacity=".22" stroke-width="1.2"><circle cx="20" cy="18" r="10"/><circle cx="50" cy="18" r="10"/><circle cx="80" cy="18" r="10"/><circle cx="110" cy="18" r="10"/><circle cx="140" cy="18" r="10"/></g>
+            <g fill="#14213D" fill-opacity=".09"><circle cx="20" cy="18" r="7"/><circle cx="50" cy="18" r="7"/><circle cx="80" cy="18" r="7"/><circle cx="110" cy="18" r="7"/><circle cx="140" cy="18" r="7"/></g>
+            <circle cx="16" cy="44" r="6" fill="#14213D" fill-opacity=".16"/><rect x="27" y="40" width="44" height="4" rx="2" fill="#14213D" fill-opacity=".2"/><rect x="27" y="47" width="28" height="3" rx="1.5" fill="#14213D" fill-opacity=".1"/>
+            <clipPath id="fs"><rect x="10" y="58" width="150" height="50" rx="3"/></clipPath>
+            <g clip-path="url(#fs)"><rect x="10" y="58" width="150" height="50" fill="#DDD3C1"/>
+            <path d="M10 92 C 44 80 76 98 112 87 S 150 78 160 83 V108 H10Z" fill="#C9C0AE"/>
+            <path d="M10 101 C 50 94 90 106 130 98 S 154 95 160 97 V108 H10Z" fill="#AEB5C3"/></g>
+          </svg>
+          <div class="blocked" id="blocked">
+            <svg class="lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.6a3.5 3.5 0 0 1 7 0v2.9"/></svg>
+            <p class="b-msg">Blocked by Cold Turkey</p>
+            <p class="b-left" id="b-left"><span class="b-sped">Sped up</span><span class="b-t"><span id="b-time">24:31</span> left</span></p>
+          </div>
+        </div>
+      </div>
+      <p class="warn" id="warn">It needs Cold Turkey, a separate site blocker. Nothing on your computer is blocked here.</p>
+    </div>
+
+    <!-- his line under the stage: one at a time, in one grid cell -->
+    <div class="say" id="say">
+      <div class="on" data-k="rest"><p>With only a timer running, I could still open Instagram.</p></div>
+      <div data-k="checks"><p>The block is on. Try to get past it.</p><p class="lim">A drawing with sample times. My real tests used <span class="nw">1-minute</span> locks and one <span class="nw">3-minute</span> lock.</p></div>
+      <div data-k="skipped"><p>Still blocked. The lock holds until the session would have ended.</p><p class="lim">A drawing with sample times. My real tests used <span class="nw">1-minute</span> locks and one <span class="nw">3-minute</span> lock.</p><p class="end-l"><button class="txt" id="speed" type="button">See the end, sped up</button></p></div>
+      <div data-k="sped"><p>Still blocked. The lock holds until the session would have ended.</p><p class="lim">A drawing with sample times. My real tests used <span class="nw">1-minute</span> locks and one <span class="nw">3-minute</span> lock.</p></div>
+      <div data-k="ended"><p>Time up. The site opens again.</p><p class="lim">A drawing with sample times. My real tests used <span class="nw">1-minute</span> locks and one <span class="nw">3-minute</span> lock.</p></div>
+    </div>
+
+    <img class="still" src="hora-still.webp" width="1071" height="492" alt="The Hora dial reads Skipped. Beside it the drawn browser still says Blocked by Cold Turkey, 24:31 left.">
+    <!-- with no script: the session as plain text -->
+    <dl class="still-qa">
+      <div><dt>Control, Option, T</dt><dd>Focus, 25:00. Blocked by Cold Turkey. Cold Turkey block is ON until 16:25.</dd></div>
+      <div><dt>Skip</dt><dd>Skipped. Blocked by Cold Turkey, 24:31 left.</dd></div>
+      <div><dt>See the end, sped up</dt><dd>Cold Turkey block is off.</dd></div>
+    </dl>
+    <p class="vh" id="live" aria-live="polite"></p>
+  </div>
+
+  <p class="status"><span class="nw">I use it myself.</span> <span class="nw">It is not open to others yet.</span> <a class="link ea-a" href="../index.html?request=hora#write">Ask for early access</a></p>
 </section>
 
-<!-- 2 and 3. The session: a clock rail beside the old five steps, the check, and the moment -->
-<div class="hr-session hr-w" id="hr-session">
+<!-- the docked clock: shows the one countdown while the stage is out of view; under 1024 px the script moves it into the top bar beside Menu -->
+<button class="dock glass" id="dock" type="button" hidden><span class="dock-l" id="dock-l">Focus</span><span class="dock-t" id="dock-t">25:00</span><span class="dock-s" id="dock-s" hidden></span></button>
 
-  <aside class="hr-rail" id="hr-rail" aria-hidden="true">
-    <div class="hr-clock">
-      <p class="hr-clabel"><span class="hr-cmode" id="hr-cmode">Focus</span><span class="hr-sped" id="hr-sped">Sped up</span></p>
-      <p class="hr-ctime"><span id="hr-ctime">25:00</span><span class="hr-cleft" id="hr-cleft">left</span></p>
-      <div class="hr-bars">
-        <div class="hr-barrow hr-b-timer"><span class="hr-blabel">Hora timer</span><span class="hr-bval" id="hr-tval">running</span><span class="hr-track"><span class="hr-fill" id="hr-tfill"></span></span></div>
-        <div class="hr-barrow hr-b-lock"><span class="hr-blabel">Site lock</span><span class="hr-bval" id="hr-lval">on</span><span class="hr-track"><span class="hr-fill" id="hr-lfill"></span></span></div>
-      </div>
+<!-- 2. Before and after -->
+<section class="ba w" aria-label="Before and after">
+  <div class="ba-l">
+    <h2 class="t-heading" id="h-steps">Starting a focus session used to take me five steps</h2>
+    <ol class="five" id="five">
+      <li><span class="tk" aria-hidden="true"></span>Decide how long to work.</li>
+      <li><span class="tk" aria-hidden="true"></span>Start a timer.</li>
+      <li><span class="tk" aria-hidden="true"></span>Open the blocker and start a block.</li>
+      <li><span class="tk" aria-hidden="true"></span>Check that the block is on.</li>
+      <li><span class="tk" aria-hidden="true"></span>Afterwards, write down how the session went.</li>
+    </ol>
+    <div class="now">
+      <button class="caps caps2" id="caps2" type="button" aria-label="Control, Option, T: start the timer">
+        <span class="cap" data-k="ctrl">Control</span><span class="cap" data-k="alt">Option</span><span class="cap cap-t" data-k="t">T</span>
+      </button>
+      <p class="now-l">One shortcut does the first four. Hora keeps the record itself.</p>
+      <p class="now-s">Add Shift to type a different length.</p>
     </div>
-  </aside>
+  </div>
+  <div class="ba-r">
+    <h2 class="t-heading">Hora checks that the block came on</h2>
+    <p>If the block is not on, Hora shows me an error. Hora never uses the blocker's password or edits its data.</p>
+    <p>There is also a Hard mode, where the lock follows the timer and ends soon after I pause.</p>
+  </div>
+</section>
 
-  <section class="hr-steps" aria-labelledby="h-steps">
-    <h2 id="h-steps" class="t-heading">Starting a focus session used to take me five steps</h2>
-    <p class="hr-sub">With only a timer running, I could still open Instagram.</p>
-    <div class="hr-before">
-      <ol class="hr-five">
-        <li>Decide how long to work.</li>
-        <li>Start a timer.</li>
-        <li>Open the blocker and start a block.</li>
-        <li>Check that the block is on.</li>
-        <li>Afterwards, write down how the session went.</li>
-      </ol>
-      <svg class="hr-brace" viewBox="0 0 40 240" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 H14 V112 L30 124 L14 136 V196 H2" /></svg>
-      <div class="hr-now">
-        <p class="hr-keycaps" aria-label="Control, Option, T"><span class="hr-key">Control</span><span class="hr-key">Option</span><span class="hr-key hr-key-t">T</span></p>
-        <p class="hr-nowline">One shortcut does the first four. Hora keeps the record itself.</p>
-        <p class="hr-quiet">Add Shift to type a different length.</p>
-      </div>
+<!-- 3. The film, with three places to start -->
+<section class="hr-film w" aria-labelledby="h-film">
+  <h2 id="h-film" class="t-heading film-h">My timer was running. I opened Instagram anyway.</h2>
+  <div class="film">
+    <video id="hr-video" width="1920" height="1080" playsinline preload="none" controls poster="hora-poster-skip.webp" aria-label="The Hora film, 59 seconds, with music and no voice">
+      <source src="../shared/films/hora-540.mp4" type="video/mp4" media="(max-width: 700px)">
+      <source src="../shared/films/hora.mp4" type="video/mp4">
+      <track kind="captions" srclang="en" label="English" src="../shared/films/hora-captions.vtt">
+    </video>
+    <button class="film-play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4l8.4-5.2z"/></svg><span>Play the film, 59 seconds</span></button>
+  </div>
+  <div class="film-under">
+    <div class="beats">
+      <a class="beat" href="../shared/films/hora.mp4#t=2.7" data-t="2.7"><span class="bd" aria-hidden="true"></span>One shortcut</a>
+      <a class="beat" href="../shared/films/hora.mp4#t=15.3" data-t="15.3"><span class="bd" aria-hidden="true"></span>Timer skipped</a>
+      <a class="beat" href="../shared/films/hora.mp4#t=39.5" data-t="39.5"><span class="bd" aria-hidden="true"></span>Sample week</a>
     </div>
-
-    <div class="hr-checkw">
-    <h3 class="t-subhead hr-checkh">Hora checks that the block came on</h3>
-    <p class="hr-checkp">If the block is not on, Hora shows me an error. Hora never uses the blocker's password or edits its data.</p>
-    </div>
-  </section>
-
-  <section class="hr-moment" id="hr-moment" aria-labelledby="h-moment">
-    <div class="hr-pin">
-      <h2 id="h-moment" class="t-heading">What if I give up early?</h2>
-      <div class="hr-stage" id="hr-stage" tabindex="-1">
-        <div class="hr-app" aria-label="Sketch of Hora's window">
-          <p class="hr-apptop">Hora</p>
-          <p class="hr-appmode" id="hr-amode">Focus</p>
-          <p class="hr-apptime"><span id="hr-atime">24:50</span></p>
-          <div class="hr-appbtns">
-            <span class="hr-ghost" aria-hidden="true">Pause</span>
-            <button class="hr-skipbtn" type="button" id="hr-skip">Skip</button>
-            <span class="hr-ghost" aria-hidden="true">Reset</span>
-          </div>
-        </div>
-        <div class="hr-browser" id="hr-browser" aria-label="Sketch of a browser window">
-          <div class="hr-bbar"><span class="hr-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="hr-url"><svg class="hr-reload" id="hr-reload" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.8h-2.8"/></svg>instagram.com</span></div>
-          <div class="hr-bpage">
-            <div class="hr-blocked" id="hr-blocked">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>
-              <p class="hr-bmsg">Blocked by Cold Turkey</p>
-              <p class="hr-bleft"><span id="hr-bleft">24:50</span> left</p>
-            </div>
-            <div class="hr-feed" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          </div>
-        </div>
-        <div class="hr-mbars" aria-hidden="true">
-          <div class="hr-barrow hr-b-timer"><span class="hr-blabel">Hora timer</span><span class="hr-bval" id="hr-mtval">running</span><span class="hr-track"><span class="hr-fill" id="hr-mtfill"></span></span></div>
-          <div class="hr-barrow hr-b-lock"><span class="hr-blabel">Site lock</span><span class="hr-bval" id="hr-mlval">24:50 left</span><span class="hr-track"><span class="hr-fill" id="hr-mlfill"></span></span></div>
-        </div>
-      </div>
-      <p class="hr-cap t-lead" id="hr-cap" aria-live="polite"></p>
-      <p class="hr-again"><button class="hr-textbtn" type="button" id="hr-replay" hidden>Play it again</button></p>
-      <p class="hr-note">A drawing with sample times. My real tests used 1-minute locks and one 3-minute lock.</p>
-    </div>
-  </section>
-</div>
-
-<section class="hr-hard hr-w" aria-label="Hard mode">
-  <p>There is also a Hard mode. There the lock follows the timer, and it ends soon after I pause.</p>
+    <p class="film-k">With music, no voice. The film and every screen on this page use sample data.</p>
+    <p class="film-credit">Film music: Sascha Ende, ende.app (CC BY 4.0)</p>
+  </div>
 </section>
 
 <!-- 4. The day, afterwards -->
-<section class="hr-day hr-w" aria-labelledby="h-day">
-  <div class="hr-lede">
-    <h2 id="h-day" class="t-heading">Afterwards, I can see where the day went</h2>
-    <p class="hr-sub">The Day view lays my sessions over what the Mac was doing: the app in front, idle time, and when it was asleep.</p>
-  </div>
-  <figure class="hr-dayfig">
-    <div class="hr-band" aria-hidden="true">
-      <span class="hr-seg s-focus" style="flex-grow:50"></span><span class="hr-seg s-over" style="flex-grow:12"></span><span class="hr-seg s-break" style="flex-grow:5"></span><span class="hr-seg s-away" id="hr-away" style="flex-grow:35"></span>
-    </div>
-    <ul class="hr-legend">
-      <li><i class="s-focus"></i>Focus<b>50 min</b></li>
-      <li><i class="s-over"></i>Still working after the timer<b>12 min</b></li>
-      <li><i class="s-break"></i>Break<b>5 min</b></li>
-      <li class="hr-awayrow"><i class="s-away"></i>Away<b>35 min</b><span class="hr-noteslot"><button class="hr-pill" type="button" id="hr-addnote">Add a note</button><span class="hr-noted" id="hr-noted" hidden>Noted: lunch</span></span></li>
-    </ul>
-    <figcaption>One sample afternoon</figcaption>
-  </figure>
-  <p class="hr-sub hr-honest">It can see which app was open, not what I was doing in it. So I add a note where it matters.</p>
+<section class="day w" aria-labelledby="h-day">
+  <h2 id="h-day" class="t-heading">Afterwards, I can see where the day went</h2>
+  <p class="day-p">The Day view lays my sessions over what the Mac was doing: the app in front, idle time, and when it was asleep.</p>
 
-  <figure class="hr-week">
-    <p class="hr-weektotal t-lead">9 sessions, 3 h 45 min</p>
-    <div class="hr-wbars" role="img" aria-label="A sample week: 50 minutes on Monday, 25 on Tuesday, 75 on Wednesday, none on Thursday, 50 on Friday, 25 on Saturday, none on Sunday">
+  <div class="mine" id="mine" hidden>
+    <p class="mine-h">On this page</p>
+    <p class="mine-row"><span class="mine-k">Focus</span><span class="mine-v" id="mine-v"></span><span class="mine-s" id="mine-s"></span></p>
+  </div>
+
+  <figure class="aft">
+    <figcaption>One sample afternoon</figcaption>
+    <div class="band" aria-hidden="true">
+      <span class="seg s-focus" style="flex-grow:50"></span><span class="seg s-over" style="flex-grow:12"></span><span class="seg s-break" style="flex-grow:5"></span><span class="seg s-away" style="flex-grow:35"></span>
+    </div>
+    <ul class="legend">
+      <li><i class="s-focus"></i><span>Focus</span><b>50 min</b></li>
+      <li><i class="s-over"></i><span>Still working after the timer</span><b>12 min</b></li>
+      <li><i class="s-break"></i><span>Break</span><b>5 min</b></li>
+      <li class="away"><i class="s-away"></i><span>Away</span><b>35 min</b><span class="note-slot"><button class="pill-b" type="button" id="addnote">Add a note</button><span class="noted" id="noted" hidden>Noted: lunch</span></span></li>
+    </ul>
+  </figure>
+  <p class="day-p day-honest">It can see which app was open, not what I was doing in it. So I add a note where it matters.</p>
+
+  <figure class="week">
+    <p class="week-t t-lead">9 sessions, 3 h 45 min</p>
+    <div class="wbars" role="img" aria-label="A sample week: 50 minutes on Monday, 25 on Tuesday, 75 on Wednesday, none on Thursday, 50 on Friday, 25 on Saturday, none on Sunday">
       <span style="--m:50"><b>50</b><i></i><em>Mon</em></span><span style="--m:25"><b>25</b><i></i><em>Tue</em></span><span style="--m:75"><b>75</b><i></i><em>Wed</em></span><span style="--m:0"><b>0</b><i></i><em>Thu</em></span><span style="--m:50"><b>50</b><i></i><em>Fri</em></span><span style="--m:25"><b>25</b><i></i><em>Sat</em></span><span style="--m:0"><b>0</b><i></i><em>Sun</em></span>
     </div>
     <figcaption>One sample week, minutes of focus per day</figcaption>
-    <p class="hr-hist">Hora shows statistics by day, week and tag, and a month calendar. I can edit or delete any session, export them all as a spreadsheet file, and bring in history from Presto, an earlier focus timer.</p>
   </figure>
-  <p class="hr-sub hr-private">Everything runs on my Mac, and there is no AI model in it. Window titles are kept only if I switch that on, and Hora's own records stay on my Mac.</p>
 </section>
 
-<!-- 5. What else it does -->
-<section class="hr-else hr-w" aria-labelledby="h-else">
-  <h2 id="h-else" class="t-heading">What else it does</h2>
-  <dl class="hr-rows">
-    <div>
-      <dt>Breaks</dt>
-      <dd>
-        <p>A short break is 5 minutes. After every fourth focus session, the break is 20. I can change all three lengths.</p>
-        <svg class="hr-cycle" viewBox="0 0 640 40" role="img" aria-label="Four focus sessions of 25 minutes, with 5-minute breaks between them and a 20-minute break after the fourth">
-          <g class="cf"><rect x="0" y="12" width="115" height="16"/><rect x="138" y="12" width="115" height="16"/><rect x="276" y="12" width="115" height="16"/><rect x="414" y="12" width="115" height="16"/></g>
-          <g class="cb"><rect x="117" y="18" width="19" height="4"/><rect x="255" y="18" width="19" height="4"/><rect x="393" y="18" width="19" height="4"/><rect x="531" y="18" width="92" height="4"/></g>
-        </svg>
-        <p class="hr-cyclekey"><span>Focus 25</span><span>Break 5</span><span>Long break 20, after the fourth</span></p>
-      </dd>
-    </div>
-    <div>
-      <dt>Rules</dt>
-      <dd><p>Breaks and focus can start on their own. The timer can keep counting past zero, pause when I am idle, and stop at a maximum length.</p></dd>
-    </div>
-    <div>
-      <dt>Tasks</dt>
-      <dd><p>I name what I am working on, tick it off, and tag time to see where it goes.</p></dd>
-    </div>
-  </dl>
+<!-- 5. The end -->
+<section class="hr-end w" aria-label="Why I built it">
+  <p class="rule t-title">I wanted one key that starts my timer, locks my distractions and keeps a log of my whole day.</p>
+  <p class="privacy">Everything runs on my Mac, and there is no AI model in it. Window titles are kept only if I switch that on, and Hora's own records stay on my Mac.</p>
+  <p class="end-cta"><a class="cta" href="../index.html?request=hora#write">Ask for early access</a></p>
+  <p class="rights">All rights reserved.</p>
 </section>
 
-<!-- 6. Status, others -->
-<section class="hr-proof hr-w" aria-labelledby="h-status">
-  <h2 class="t-heading hr-statush" id="h-status">What works, and what is next</h2>
-  <div class="hr-status2">
-    <div class="hr-col">
-      <h3 class="t-lead">Works</h3>
-      <ul>
-        <li>One shortcut, with my own keys and session lengths.</li>
-        <li>The check that the block came on.</li>
-        <li>Normal and Hard lock modes.</li>
-        <li>The Day view, statistics and spreadsheet export.</li>
-      </ul>
+<!-- 6. Two sections that open on a press -->
+<section class="folds w" aria-label="More detail">
+  <details id="else">
+    <summary><span class="t-lead">What else it does</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="fold-b">
+      <dl class="rows">
+        <div>
+          <dt>Breaks</dt>
+          <dd>
+            <p>A short break is 5 minutes. After every fourth focus session, the break is 20. I can change all three lengths.</p>
+            <svg class="cycle" viewBox="0 0 640 40" role="img" aria-label="Four focus sessions of 25 minutes, with 5-minute breaks between them and a 20-minute break after the fourth">
+              <g class="cf"><rect x="0" y="12" width="115" height="16" rx="2"/><rect x="138" y="12" width="115" height="16" rx="2"/><rect x="276" y="12" width="115" height="16" rx="2"/><rect x="414" y="12" width="115" height="16" rx="2"/></g>
+              <g class="cb"><rect x="117" y="18" width="19" height="4" rx="1"/><rect x="255" y="18" width="19" height="4" rx="1"/><rect x="393" y="18" width="19" height="4" rx="1"/><rect x="531" y="18" width="92" height="4" rx="1"/></g>
+            </svg>
+            <p class="cyclekey"><span>Focus 25</span><span>Break 5</span><span>Long break 20, after the fourth</span></p>
+          </dd>
+        </div>
+        <div><dt>Rules</dt><dd><p>Breaks and focus can start on their own. The timer can keep counting past zero, pause when I am idle, and stop at a maximum length.</p></dd></div>
+        <div><dt>Tasks</dt><dd><p>I name what I am working on, tick it off, and tag time to see where it goes.</p></dd></div>
+        <div><dt>History</dt><dd><p>Hora shows statistics by day, week and tag, and a month calendar. I can edit or delete any session, export them all as a spreadsheet file, and bring in history from Presto, an earlier focus timer.</p></dd></div>
+      </dl>
     </div>
-    <div class="hr-col">
-      <h3 class="t-lead">Next</h3>
-      <ul>
-        <li>It runs on a Mac only, and there is no release date.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="hr-endrow">
-  <details class="hr-more hr-othersw" open>
-  <summary><h3 class="t-subhead hr-othersh">Others do parts of this</h3><span class="hr-more-k" aria-hidden="true"></span></summary>
-  <dl class="hr-others">
-    <div><dt><a class="link" href="https://stayinsession.com/" target="_blank" rel="noopener">Session<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></dt><dd>Pairs a timer with blocking and progress tracking on the Mac.</dd></div>
-    <div><dt><a class="link" href="https://help.rescuetime.com/article/297-how-to-start-a-focus-session" target="_blank" rel="noopener">RescueTime<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></dt><dd>Its Focus Sessions block sites on a countdown and sum up the session.</dd></div>
-  </dl>
   </details>
-  <div class="hr-coda">
-  <p class="hr-wanted">I wanted one key that starts my timer, locks my distractions and keeps a log of my whole day.</p>
-  <p class="hr-rights">All rights reserved.</p>
-  </div>
-  </div>
+  <details id="works">
+    <summary><span class="t-lead">What works today</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="board">
+      <div class="col">
+        <h3 class="t-lead">Works</h3>
+        <ul>
+          <li>One shortcut, with my own keys and session lengths.</li>
+          <li>The check that the block came on.</li>
+          <li>Normal and Hard lock modes.</li>
+          <li>The Day view, statistics and spreadsheet export.</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3 class="t-lead">Next</h3>
+        <ul>
+          <li>It runs on a Mac only, and there is no release date.</li>
+        </ul>
+      </div>
+    </div>
+    <h3 class="t-lead h-others">Others do parts of this</h3>
+    <dl class="others">
+      <div><dt><a class="link" href="https://stayinsession.com/" target="_blank" rel="noopener">Session<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></dt><dd>Pairs a timer with blocking and progress tracking on the Mac.</dd></div>
+      <div><dt><a class="link" href="https://help.rescuetime.com/article/297-how-to-start-a-focus-session" target="_blank" rel="noopener">RescueTime<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></dt><dd>Its Focus Sessions block sites on a countdown and sum up the session.</dd></div>
+    </dl>
+  </details>
 </section>
 
 <!-- 7. Next project -->
-<nav class="hr-next hr-w" aria-label="Next project">
+<nav class="hr-next w" aria-label="Next project">
   <p class="t-subhead">Saved hundreds of reels and cannot find the one you need?</p>
-  <p><a class="link hr-next-a" href="verbatim.html">Next: Verbatim</a></p>
+  <p><a class="link next-a" href="verbatim.html">Next: Verbatim</a></p>
   <p><a class="link" href="tools.html">All projects</a></p>
 </nav>
 

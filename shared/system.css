@@ -206,6 +206,8 @@ html.menu-open body { overflow: hidden; }
   background: radial-gradient(120% 80% at 75% 20%, rgba(40,54,92,.35), transparent 60%), rgba(9,17,35,.74);
   -webkit-backdrop-filter: blur(28px) saturate(130%); backdrop-filter: blur(28px) saturate(130%);
   opacity: 0; transition: opacity 160ms var(--ease-out); }
+/* v1.3: on a phone the open menu is nearly solid, so the page behind never reads through it where the blur is not drawn */
+@media (max-width: 759px) { .menu { background: radial-gradient(120% 80% at 75% 20%, rgba(40,54,92,.35), transparent 60%), rgba(9,17,35,.97); } }
 .menu.in { opacity: 1; transition: opacity 200ms var(--ease-out); }
 .menu[hidden] { display: none; }
 /* the grid scrolls in its own area under the bar, so nothing slides beneath the name or Close */
@@ -376,3 +378,109 @@ html.landing header.bar .brand, html.landing:not(.scrolled) header.bar .brand { 
 
 /* job 34: the footer Email button keeps weight 500 and full cream even where a page resets its own buttons (".ag button { font: inherit }") */
 .site-foot .copy-email { font-weight: 500; color: var(--text-1); }
+/* ==== The hand-over between pages (job 64-motion Part 2, 29 Dec 2026). Appended to site.css, shared/pages.css and shared/system.css,
+   so every page has it. The page's head script (src/m64-head.js) sets html.m64-vt and the direction classes at pagereveal; src/m64.js
+   names the held parts at pageswap. The navy ground and its light are held still from the old page, the bar never moves, the old words
+   leave in 110 ms and the new ones arrive from 90 ms, so the two pages' text meets for about 20 ms. Reduced motion: a cut.
+   Curves are written out: tools/p21_p9type.py keeps only page-change rules without var(). ==== */
+
+/* the CSS-only path (an engine with page transitions but without the two page events): forward motion, no held ground, no words */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: m64-o-up 110ms cubic-bezier(.23,1,.32,1) both; }
+  ::view-transition-new(root) { animation: m64-i-fade 220ms cubic-bezier(.23,1,.32,1) 90ms both, m64-i-up 320ms cubic-bezier(.23,1,.32,1) 90ms both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* the full path. The old page's root, which holds everything but the content, the bar and the footer (its navy, its light, its
+   grain), is the ground: held as it was until the arriving page's light is drawn (the head script ends it, at 410 ms at the earliest).
+   The content leaves and arrives as two separate images (m64-out, m64-in), so neither is stretched to the other's size. */
+html.m64-vt::view-transition-group(root) { animation: none; }
+html.m64-vt::view-transition-old(root) { animation: m64-hold 1400ms linear both; }
+html.m64-vt::view-transition-new(root) { animation: m64-wait 1400ms linear both; }
+html.m64-vt::view-transition-group(m64-out), html.m64-vt::view-transition-group(m64-out-f), html.m64-vt::view-transition-group(m64-in), html.m64-vt::view-transition-group(m64-in-f) { animation: none; z-index: 1; }
+html.m64-vt::view-transition-old(m64-out), html.m64-vt::view-transition-old(m64-out-f) { animation: m64-o-up 110ms cubic-bezier(.23,1,.32,1) both; }
+html.m64-vt::view-transition-new(m64-in), html.m64-vt::view-transition-new(m64-in-f) { animation: m64-i-fade 220ms cubic-bezier(.23,1,.32,1) 90ms both, m64-i-up 320ms cubic-bezier(.23,1,.32,1) 90ms both; }
+html.m64-vt.m64-back::view-transition-old(m64-out), html.m64-vt.m64-back::view-transition-old(m64-out-f) { animation-name: m64-o-down; }
+html.m64-vt.m64-back::view-transition-new(m64-in), html.m64-vt.m64-back::view-transition-new(m64-in-f) { animation-name: m64-i-fade, m64-i-down; }
+/* into a paper on a phone the sheet rises 40 px over the held ground; going Back it drops away */
+html.m64-vt.m64-paper::view-transition-new(m64-in), html.m64-vt.m64-paper::view-transition-new(m64-in-f) { animation: m64-i-fade 220ms cubic-bezier(.23,1,.32,1) 90ms both, m64-i-sheet 320ms cubic-bezier(.32,.72,0,1) 90ms both; }
+html.m64-vt.m64-unpaper::view-transition-old(m64-out), html.m64-vt.m64-unpaper::view-transition-old(m64-out-f) { animation: m64-o-fade 110ms cubic-bezier(.23,1,.32,1) both, m64-o-sheet 220ms cubic-bezier(.23,1,.32,1) both; }
+/* the bar never moves */
+html.m64-vt::view-transition-group(m64-bar) { animation: none; z-index: 3; }
+/* Part 3 (question 22): the bar's band hands over in the page's own time. The leaving bar fades out exactly as the arriving bar fades in
+   (same 220 ms curve from 90 ms, mirrored) and the two pictures are added (plus-lighter; Chrome only sets it inside its own default
+   animation, so it is set here), so the words, the same pixels in both, stay at full ink while only the band eases from the old page's
+   to the new one's. Both directions. */
+html.m64-vt::view-transition-image-pair(m64-bar) { isolation: isolate; }
+html.m64-vt::view-transition-old(m64-bar) { animation: m64-o-bar 220ms cubic-bezier(.23,1,.32,1) 90ms both; mix-blend-mode: plus-lighter; }
+html.m64-vt::view-transition-new(m64-bar) { animation: m64-i-fade 220ms cubic-bezier(.23,1,.32,1) 90ms both; mix-blend-mode: plus-lighter; }
+/* v1.3 (Fable 24, item 5): a page that arrives already scrolled (Back) has text under its bar, so its solid bar is there from the first frame */
+html.m64-vt.scrolled::view-transition-old(m64-bar) { animation: none; opacity: 0; }
+html.m64-vt.scrolled::view-transition-new(m64-bar) { animation: none; opacity: 1; }
+/* the travelling words: a row's name that becomes the next page's title */
+html.m64-vt::view-transition-group(m64-hand) { animation-duration: 320ms; animation-timing-function: cubic-bezier(.32,.72,0,1); animation-delay: 0ms; z-index: 2; }
+html.m64-vt::view-transition-old(m64-hand) { animation: m64-o-fade 110ms cubic-bezier(.23,1,.32,1) both; }
+html.m64-vt::view-transition-new(m64-hand) { animation: m64-i-fade 220ms cubic-bezier(.23,1,.32,1) 90ms both; }
+html.m64-vt::view-transition-old(m64-hand):only-child { animation: m64-o-up 110ms cubic-bezier(.23,1,.32,1) both; }
+html.m64-vt::view-transition-new(m64-hand):only-child { animation: m64-i-fade 220ms cubic-bezier(.23,1,.32,1) 90ms both, m64-i-up 320ms cubic-bezier(.23,1,.32,1) 90ms both; }
+html.m64-vt::view-transition-old(m64-hand), html.m64-vt::view-transition-new(m64-hand) { mix-blend-mode: normal; }
+@media (prefers-reduced-motion: reduce) {
+  html.m64-vt::view-transition-group(*), html.m64-vt::view-transition-old(*), html.m64-vt::view-transition-new(*) { animation: none !important; }
+}
+
+@keyframes m64-o-up { to { opacity: 0; transform: translateY(-10px); } }
+@keyframes m64-o-down { to { opacity: 0; transform: translateY(10px); } }
+@keyframes m64-o-fade { to { opacity: 0; } }
+@keyframes m64-o-sheet { to { transform: translateY(40px); } }
+@keyframes m64-i-fade { from { opacity: 0; } }
+@keyframes m64-o-bar { from { opacity: 1; } to { opacity: 0; } }
+@keyframes m64-i-up { from { transform: translateY(28px); } }
+@keyframes m64-i-down { from { transform: translateY(-20px); } }
+@keyframes m64-i-sheet { from { transform: translateY(40px); } }
+@keyframes m64-hold { from { opacity: 1; } to { opacity: 1; } }
+@keyframes m64-wait { from { opacity: 0; } to { opacity: 0; } }
+/* ==== The motion system on the four tool pages (job 64-motion Part 2, 29 Dec 2026). Appended to shared/system.css, the one sheet the
+   tool pages share; nothing here touches a tool's own stage. D: each section heading settles, drifting down from 32 px above (16 px
+   where less than 64 px is clear above it), tied to the finger. Verbatim's blocks no longer fade in: words are never hidden. ==== */
+html.m64-st :is(.sys h2.t-heading, .sys h2.t-title) {
+  view-timeline: --m64-head block; animation: m64-head both; animation-timing-function: ease-out;
+  animation-timeline: --m64-head; animation-range: entry 0% cover 35%; }
+html.m64-io .m64-pre[data-m64="head"] { translate: 0 var(--m64-hd, -32px); }
+@keyframes m64-head { from { translate: 0 var(--m64-hd, -32px); } to { translate: 0 0; } }
+html.vb-ready .rv.rv:not(.in) { opacity: 1; }
+html.vb-ready .rv.rv { transition: none; }
+/* Press, on every page (job 64-motion, Part 2 for Home and Investing, Part 3 for every page; 29 Dec 2026). src/m64.js sets .is-press:
+   at once for a mouse, after 70 ms for a finger that stays put (a swipe never lights anything), held at least 120 ms; a link to another
+   page of the site stays pressed (.is-going) until it arrives. The browser's own tap box is turned off only on the things that get a
+   press look here; everything else keeps it. */
+.m64 :is(.ix13-row, .iv-row, .tool-a, .pj-q, .pj-open, .pj-play, .bar .nav a, .bar .brand, .menu-btn, .slip .btn, .end .btn, .site-foot a),
+.m64 :is(p, li, dd, figcaption, h2, h3) a:not(.btn) { -webkit-tap-highlight-color: transparent; }
+
+/* rows of a list: a cream wash over the whole row */
+.m64 :is(.ix13-row, .iv-row, .pj-q):is(.is-press, .is-going) { background-color: rgba(244,237,224,.10); transition: none; }
+.m64 .pj-q:active { background-color: transparent; }   /* Projects: its own :active lit on a swipe's first touch; the press above replaces it */
+.m64 .pj-q:active.is-press { background-color: rgba(244,237,224,.10); }
+.m64 .tool-a:is(.is-press, .is-going) .name { color: var(--text-1, #F4EDE0); text-decoration-color: currentColor; transition: none; }
+
+/* the bar (always on its navy band) */
+.m64 .bar .nav a:is(.is-press, .is-going), .m64 .bar .brand:is(.is-press, .is-going) { color: var(--text-1, #F4EDE0); text-decoration-color: currentColor; background: rgba(244,237,224,.16); transition: none; }
+.m64 .bar .brand:is(.is-press, .is-going) { box-shadow: 0 0 0 6px rgba(244,237,224,.16); border-radius: 8px; }
+
+/* links inside sentences and the footer: the words keep their colour; a tint made from that colour, widened 3 px by a shadow, so it
+   reads on the navy ground and on cream paper alike (Part 3: the cream tint and cream words vanished on paper and in the slip) */
+.m64 :is(p, li, dd, figcaption, h2, h3) a:not(.btn, .ix13-row, .iv-row, .tool-a, .pj-open):is(.is-press, .is-going),
+.m64 a:is(.link, .tl, .sec):is(.is-press, .is-going), .m64 .site-foot a:is(.is-press, .is-going) {
+  text-decoration-color: currentColor; background-color: rgba(244,237,224,.16); box-shadow: 0 0 0 3px rgba(244,237,224,.16);
+  background-color: color-mix(in srgb, currentColor 16%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 8px; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: none; }
+
+/* buttons: a small press (scale .97), released in 160 ms */
+.m64 :is(.slip .btn, .end .btn, .menu-btn, .ix13-row .ar) { transition-property: transform, background-color, color; transition-duration: 160ms; transition-timing-function: var(--ease-out, cubic-bezier(.23,1,.32,1)); }
+.m64 :is(.slip .btn, .end .btn, .menu-btn, .pj-open, .pj-play):is(.is-press, .is-going) { transform: scale(.97); transition-duration: 0ms; }
+.m64 :is(.pj-open, .pj-play):active:not(.is-press) { transform: none; }   /* Projects: same as above, a swipe does not press */
+.m64 .ix13-row.is-going .ar { transform: translateX(3px); color: var(--text-1, #F4EDE0); transition-duration: 0ms; }
+@media (prefers-reduced-motion: reduce) {
+  .m64 :is(.slip .btn, .end .btn, .menu-btn, .pj-open, .pj-play):is(.is-press, .is-going), .m64 .ix13-row.is-going .ar { transform: none; }
+}

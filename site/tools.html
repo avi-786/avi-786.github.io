@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>/* m64-head */(function () { var d = document.documentElement, f = '', q, still = matchMedia('(prefers-reduced-motion: reduce)').matches; try { f = localStorage.getItem('m64') || ''; } catch (x) { /* storage off */ } q = /[?&]m64=(io|st|off)\b/.exec(location.search); if (q) f = q[1]; if (!still && f !== 'off') d.classList.add(f !== 'io' && window.CSS && CSS.supports && CSS.supports('animation-timeline: view()') ? 'm64-st' : 'm64-io'); try { if (document.referrer && new URL(document.referrer).origin === location.origin) d.classList.add('nav-in'); } catch (x) { /* no referrer */ } try { var nv = performance.getEntriesByType('navigation')[0]; if (nv && nv.type === 'back_forward') d.classList.add('m64-return'); } catch (x) { /* old engine */ } addEventListener('pageshow', function (e) { if (e.persisted) d.classList.add('m64-return'); }); var sol = function () { if (scrollY > 24) { d.classList.add('scrolled', 'bar-solid'); if (document.body) document.body.classList.add('scrolled'); } }; addEventListener('pagereveal', sol); addEventListener('scroll', sol, { once: true, passive: true }); try { var sk = 'm64-sc:' + location.pathname; if (d.classList.contains('m64-return') && sessionStorage.getItem(sk) === '1') d.classList.add('scrolled', 'bar-solid'); addEventListener('pagehide', function () { try { sessionStorage.setItem(sk, scrollY > 24 ? '1' : '0'); } catch (x) { /* storage off */ } }); } catch (x) { /* storage off */ } var c = function (p) { return String(p).replace(/index\.html$/, ''); }; addEventListener('pagereveal', function (e) { var t = e.viewTransition, n = null; if (!t) return; try { n = JSON.parse(sessionStorage.getItem('m64-vt')); sessionStorage.removeItem('m64-vt'); } catch (x) { /* storage off */ } if (n && (Date.now() - n.t > 6000 || c(n.to) !== c(location.pathname))) n = null; if (still) { t.skipTransition(); return; } if (!n) return;   /* the old page named nothing (no motion script there): the CSS-only page change runs */ var act = window.navigation && navigation.activation, back = n ? n.kind === 'back' : !!(act && act.navigationType === 'traverse'); var phone = innerWidth < 760, b = document.body, cls = ['m64-vt', back ? 'm64-back' : 'm64-fwd']; if (phone && !back && b && b.hasAttribute('data-paper')) cls.push('m64-paper'); if (phone && back && n && n.paper) cls.push('m64-unpaper'); cls.forEach(function (k) { d.classList.add(k); }); var named = [], nm = function (el, v) { if (el) { el.style.viewTransitionName = v; named.push(el); } }; nm(document.querySelector('header.bar'), 'm64-bar'); nm(document.querySelector('main'), 'm64-in'); nm(document.querySelector('footer.site-foot'), 'm64-in-f'); if (n && n.word && !back) { var h = document.querySelector('main h1'), w = function (s) { return String(s).replace(/\s+/g, ' ').trim().toLowerCase(); }; if (h && w(h.textContent) === n.word) { var r = h.getBoundingClientRect(); if (r.width > 8 && r.bottom > 0 && r.top < innerHeight) nm(h, 'm64-hand'); } } var done = function () { cls.forEach(function (k) { d.classList.remove(k); }); named.forEach(function (el) { el.style.viewTransitionName = ''; }); }; t.ready.then(function () { var t0 = performance.now(), hold = function () { var el = performance.now() - t0, lit = document.querySelector('#light.on'); if (el >= 410 && (lit || el >= 1200)) { try { document.getAnimations().forEach(function (a) { var p = a.effect && a.effect.pseudoElement; if (p && /\(root\)/.test(p)) a.cancel(); }); d.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'linear', fill: 'forwards', pseudoElement: '::view-transition-old(root)' }); } catch (x) { /* the 1.4 s cap ends it */ } } else requestAnimationFrame(hold); }; requestAnimationFrame(hold); }, function () {}); t.finished.then(done, done); }); })();</script>
 <title>Personal projects, Aviral Tripathi</title>
 <meta name="description" content="Four tools I built for problems I kept running into: Verbatim, AgentOS, Life-OS and Hora. Built for my own use.">
 <meta name="theme-color" content="#0B1428">
@@ -16,17 +17,20 @@
 <meta property="og:title" content="Personal projects, Aviral Tripathi">
 <meta property="og:description" content="Four tools I built for problems I kept running into: Verbatim, AgentOS, Life-OS and Hora. Built for my own use.">
 <meta property="og:url" content="https://aviraltripathi.in/site/tools.html">
-<meta property="og:image" content="https://aviraltripathi.in/shared/og/og-tools.jpg?v=2">
+<meta property="og:image" content="https://aviraltripathi.in/shared/og/og-tools.jpg?v=3">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="My Tools page: four tools I built for my own use">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://aviraltripathi.in/shared/og/og-tools.jpg?v=2">
+<meta name="twitter:image" content="https://aviraltripathi.in/shared/og/og-tools.jpg?v=3">
 <meta name="twitter:image:alt" content="My Tools page: four tools I built for my own use">
 <link rel="preload" href="../fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../shared/look.min.css">
 <link rel="stylesheet" href="../shared/pages.css">
+<link rel="stylesheet" href="projects.css">
+<script>(function(d){d.classList.add("pj-js");var k=location.hash.slice(1);d.setAttribute("data-pj",["verbatim","agentos","lifeos","hora"].indexOf(k)>-1?k:"verbatim")})(document.documentElement)</script>
 <script src="../shared/site.js" defer></script>
+<script src="projects.js" defer></script>
 </head>
 <body class="page tools-page" data-section="tools" data-light="tools">
 <!-- p21-p14 -->
@@ -40,51 +44,73 @@
   </div>
 </header>
 <main id="main">
-<div class="stage tp-head">
-  <h1>Personal projects</h1>
+<!-- p61 -->
+<div class="pj">
+  <div class="stage tp-head pj-head">
+    <h1>Personal projects</h1>
+  </div>
+  <h2 class="pj-h" id="pj-verbatim" data-k="verbatim"><span class="pj-ask">Saved hundreds of reels and cannot find the one you need?</span> <span class="pj-meta"><span class="pj-name">Verbatim</span> <span class="pj-sw">Works</span> <span class="pj-sr"><b>29 of 30</b> details right, on my 20 test questions</span></span></h2>
+  <div class="pj-p" id="pj-p-verbatim" data-k="verbatim">
+    <div class="pj-film">
+      <video id="pj-v-verbatim" width="1920" height="1080" playsinline preload="none" controls poster="verbatim-poster-reels.webp" aria-label="The Verbatim film, 59 seconds, with music and no voice">
+        <source src="../shared/films/verbatim-540.mp4" type="video/mp4" media="(max-width: 700px)">
+        <source src="../shared/films/verbatim.mp4" type="video/mp4">
+        <track kind="captions" srclang="en" label="English" src="../shared/films/verbatim-captions.vtt">
+        <a href="../shared/films/verbatim.mp4">Play the film, 59 seconds</a>
+      </video>
+      <div class="pj-over"><button class="pj-play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4l8.4-5.2z"/></svg><span>Play the film, 59 seconds</span></button><p class="pj-k">With music, no voice</p></div>
+    </div>
+    <p class="pj-line">I ask my saved videos a question, and it takes me to the exact second.</p>
+    <p class="pj-go"><a class="pj-open" href="verbatim.html">Open Verbatim</a></p>
+  </div>
+  <h2 class="pj-h" id="pj-agentos" data-k="agentos"><span class="pj-ask">The work is on your computer, but you are away from it?</span> <span class="pj-meta"><span class="pj-name">AgentOS</span> <span class="pj-sw">Works</span> <span class="pj-sr"><b>10 of 10</b> everyday Mac tasks done with no question back, in my tests</span></span></h2>
+  <div class="pj-p" id="pj-p-agentos" data-k="agentos">
+    <div class="pj-film">
+      <video id="pj-v-agentos" width="1920" height="1080" playsinline preload="none" controls poster="agentos-poster-gap.webp" aria-label="The AgentOS film, 59 seconds, with music and no voice">
+        <source src="../shared/films/agentos-540.mp4" type="video/mp4" media="(max-width: 700px)">
+        <source src="../shared/films/agentos.mp4" type="video/mp4">
+        <track kind="captions" srclang="en" label="English" src="../shared/films/agentos-captions.vtt">
+        <a href="../shared/films/agentos.mp4">Play the film, 59 seconds</a>
+      </video>
+      <div class="pj-over"><button class="pj-play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4l8.4-5.2z"/></svg><span>Play the film, 59 seconds</span></button><p class="pj-k">With music, no voice</p></div>
+    </div>
+    <p class="pj-line">I send my Mac a task by message or voice. It does the work, and it asks me only when it matters. Sending from my phone is still being tested.</p>
+    <p class="pj-go"><a class="pj-open" href="agentos.html">Open AgentOS</a></p>
+  </div>
+  <h2 class="pj-h" id="pj-lifeos" data-k="lifeos"><span class="pj-ask">Using ten different apps for notes, plans and reminders?</span> <span class="pj-meta"><span class="pj-name">Life-OS</span> <span class="pj-sw">Works</span> <span class="pj-sr"><b>32 of 38</b> hard questions answered right, in one run</span></span></h2>
+  <div class="pj-p" id="pj-p-lifeos" data-k="lifeos">
+    <div class="pj-film">
+      <video id="pj-v-lifeos" width="1920" height="1080" playsinline preload="none" controls poster="lifeos-poster-note.webp" aria-label="The Life-OS film, 59 seconds, with music and no voice">
+        <source src="../shared/films/lifeos-540.mp4" type="video/mp4" media="(max-width: 700px)">
+        <source src="../shared/films/lifeos.mp4" type="video/mp4">
+        <track kind="captions" srclang="en" label="English" src="../shared/films/lifeos-captions.vtt">
+        <a href="../shared/films/lifeos.mp4">Play the film, 59 seconds</a>
+      </video>
+      <div class="pj-over"><button class="pj-play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4l8.4-5.2z"/></svg><span>Play the film, 59 seconds</span></button><p class="pj-k">With music, no voice</p></div>
+    </div>
+    <p class="pj-line">My second brain. Everything I want to keep goes into one place, and it answers from my own notes.</p>
+    <p class="pj-go"><a class="pj-open" href="lifeos.html">Open Life-OS</a></p>
+  </div>
+  <h2 class="pj-h" id="pj-hora" data-k="hora"><span class="pj-ask">No willpower against distractions? You do not need it.</span> <span class="pj-meta"><span class="pj-name">Hora</span> <span class="pj-sw">Works</span> <span class="pj-sr"><b>Checks that the block came on</b>, and shows me an error if it did not</span></span></h2>
+  <div class="pj-p" id="pj-p-hora" data-k="hora">
+    <div class="pj-film">
+      <video id="pj-v-hora" width="1920" height="1080" playsinline preload="none" controls poster="hora-poster-skip.webp" aria-label="The Hora film, 59 seconds, with music and no voice">
+        <source src="../shared/films/hora-540.mp4" type="video/mp4" media="(max-width: 700px)">
+        <source src="../shared/films/hora.mp4" type="video/mp4">
+        <track kind="captions" srclang="en" label="English" src="../shared/films/hora-captions.vtt">
+        <a href="../shared/films/hora.mp4">Play the film, 59 seconds</a>
+      </video>
+      <div class="pj-over"><button class="pj-play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4l8.4-5.2z"/></svg><span>Play the film, 59 seconds</span></button><p class="pj-k">With music, no voice</p></div>
+    </div>
+    <p class="pj-line">One shortcut starts my timer and locks the sites I chose.</p>
+    <p class="pj-go"><a class="pj-open" href="hora.html">Open Hora</a></p>
+  </div>
 </div>
-<ul class="tp-list" aria-label="The four tools">
-  <li class="tp-row">
-    <div class="tp-shot" data-clip="verbatim"><a class="tp-pic" href="verbatim.html" tabindex="-1" aria-hidden="true"><img src="../img/verbatim.webp" width="1200" height="675" alt="" loading="eager" decoding="async"></a><video class="tp-clip" muted playsinline preload="none" src="../shared/films/clips/verbatim-clip.mp4" aria-hidden="true" tabindex="-1"></video><button class="tp-play" type="button" aria-label="Play six seconds of the Verbatim film"><svg class="pi" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z"/></svg><svg class="pp" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9"/></svg><span class="pl">6 seconds</span></button></div>
-    <div class="tp-words">
-      <h2 id="tp-verbatim"><span class="q">Saved hundreds of reels and cannot find the one you need?</span> <span class="name">Verbatim</span></h2>
-      <p class="tp-line">I ask my saved videos and podcasts a question, and each point in the answer names its clip.</p>
-      <p class="tp-num tp-state"><span class="sw"><i aria-hidden="true"></i>Works</span><span class="sr"><b>29 of 30</b> details right, on my 20 test questions</span></p>
-      <p class="tp-go"><a class="link" href="verbatim.html">Read about Verbatim</a></p>
-    </div>
-  </li>
-  <li class="tp-row">
-    <div class="tp-shot" data-clip="agentos"><a class="tp-pic" href="agentos.html" tabindex="-1" aria-hidden="true"><img src="../img/agentos.webp" width="1200" height="675" alt="" loading="eager" decoding="async"></a><video class="tp-clip" muted playsinline preload="none" src="../shared/films/clips/agentos-clip.mp4" aria-hidden="true" tabindex="-1"></video><button class="tp-play" type="button" aria-label="Play six seconds of the AgentOS film"><svg class="pi" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z"/></svg><svg class="pp" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9"/></svg><span class="pl">6 seconds</span></button></div>
-    <div class="tp-words">
-      <h2 id="tp-agentos"><span class="q">The work is on your computer, but you are away from it?</span> <span class="name">AgentOS</span></h2>
-      <p class="tp-line">I send a task by voice or message, and an AI agent does it on my Mac. Sending from my phone is still being tested.</p>
-      <p class="tp-num tp-state"><span class="sw"><i aria-hidden="true"></i>Works</span><span class="sr"><b>10 of 10</b> everyday Mac tasks done with no question back, in my tests</span></p>
-      <p class="tp-go"><a class="link" href="agentos.html">Read about AgentOS</a></p>
-    </div>
-  </li>
-  <li class="tp-row">
-    <div class="tp-shot" data-clip="lifeos"><a class="tp-pic" href="lifeos.html" tabindex="-1" aria-hidden="true"><img src="../img/lifeos.webp" width="1200" height="675" alt="" loading="lazy" decoding="async"></a><video class="tp-clip" muted playsinline preload="none" src="../shared/films/clips/lifeos-clip.mp4" aria-hidden="true" tabindex="-1"></video><button class="tp-play" type="button" aria-label="Play six seconds of the Life-OS film"><svg class="pi" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z"/></svg><svg class="pp" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9"/></svg><span class="pl">6 seconds</span></button></div>
-    <div class="tp-words">
-      <h2 id="tp-lifeos"><span class="q">Using ten different apps for notes, plans and reminders?</span> <span class="name">Life-OS</span></h2>
-      <p class="tp-line">Everything I want to keep goes into one box, and it answers from my own notes.</p>
-      <p class="tp-num tp-state"><span class="sw"><i aria-hidden="true"></i>Works</span><span class="sr"><b>32 of 38</b> hard questions answered right, in one run</span></p>
-      <p class="tp-go"><a class="link" href="lifeos.html">Read about Life-OS</a></p>
-    </div>
-  </li>
-  <li class="tp-row">
-    <div class="tp-shot" data-clip="hora"><a class="tp-pic" href="hora.html" tabindex="-1" aria-hidden="true"><img src="../img/hora.webp" width="1200" height="675" alt="" loading="lazy" decoding="async"></a><video class="tp-clip" muted playsinline preload="none" src="../shared/films/clips/hora-clip.mp4" aria-hidden="true" tabindex="-1"></video><button class="tp-play" type="button" aria-label="Play six seconds of the Hora film"><svg class="pi" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z"/></svg><svg class="pp" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9"/></svg><span class="pl">6 seconds</span></button></div>
-    <div class="tp-words">
-      <h2 id="tp-hora"><span class="q">No willpower against distractions? You do not need it.</span> <span class="name">Hora</span></h2>
-      <p class="tp-line">One shortcut starts my timer and locks the sites I chose.</p>
-      <p class="tp-num tp-state"><span class="sw"><i aria-hidden="true"></i>Works</span><span class="sr"><b>Checks that the block came on</b>, and shows me an error if it did not</span></p>
-      <p class="tp-go"><a class="link" href="hora.html">Read about Hora</a></p>
-    </div>
-  </li>
-</ul>
 <section class="tp-end" aria-label="Code and rights">
   <p class="sl">All rights reserved.</p>
   <p class="fine">The code for these four projects is private.</p>
   <p class="fine">The pictures are frames from each tool's film, rebuilt with sample data.</p>
+  <p class="fine pj-credit">Film music: Sascha Ende, ende.app (CC BY 4.0)</p>
 </section>
 </main>
 <footer class="site-foot">

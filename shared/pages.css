@@ -1051,6 +1051,8 @@ html.menu-open body { overflow: hidden; }
   background: radial-gradient(120% 80% at 75% 20%, rgba(40,54,92,.35), transparent 60%), rgba(9,17,35,.74);
   -webkit-backdrop-filter: blur(28px) saturate(130%); backdrop-filter: blur(28px) saturate(130%);
   opacity: 0; transition: opacity 160ms var(--ease-out); }
+/* v1.3: on a phone the open menu is nearly solid, so the page behind never reads through it where the blur is not drawn */
+@media (max-width: 759px) { .menu { background: radial-gradient(120% 80% at 75% 20%, rgba(40,54,92,.35), transparent 60%), rgba(9,17,35,.97); } }
 .menu.in { opacity: 1; transition: opacity 200ms var(--ease-out); }
 .menu[hidden] { display: none; }
 /* the grid scrolls in its own area under the bar, so nothing slides beneath the name or Close */
@@ -1765,3 +1767,341 @@ html:active-view-transition-type(handover)::view-transition-group(iv-bar) { anim
 /* FamCare: the old #mind link (the cut "Open questions" section) lands on Risks, at the heading's own top */
 .paper h2:has(> .h-alias) { position: relative; }
 .paper h2 > .h-alias { position: absolute; top: 0; left: 0; width: 0; height: 0; }
+/* ================= Job 60-reading (29 Dec 2026): the thesis table and map, the Persistent estimate, shared small fixes =================
+   Every rule is scoped to body.p60 (thesis, Persistent, FamCare, options; tools/p60_reading.py), so the Rezolv memo is untouched. */
+
+/* --- the screening table: C1 to C6 and Total are buttons (src/p60.js) --- */
+.p60 .paper table.sc thead th { padding-top: 0; padding-bottom: 0; vertical-align: middle; }
+.p60 .sc-b { display: inline-flex; align-items: center; gap: 4px; min-width: 44px; min-height: 44px; margin: 0; padding: 0 6px 0 0;
+  border: 0; border-radius: 8px; background: transparent; font: inherit; font-weight: 550; color: var(--on-paper-1, #14213D); cursor: pointer;
+  -webkit-tap-highlight-color: transparent; transition: background-color 160ms var(--ease-out, cubic-bezier(.23,1,.32,1)); }
+.p60 .sc-ico { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+  opacity: .3; transition: opacity 160ms var(--ease-out, cubic-bezier(.23,1,.32,1)); }
+.p60 th.sc-on .sc-ico { opacity: 1; }
+.p60 .sc-b:active { background-color: rgba(20,33,61,.10); transition-duration: 0s; }
+@media (hover: hover) and (pointer: fine) { .p60 .sc-b:hover { background-color: rgba(20,33,61,.06); } .p60 .sc-b:hover .sc-ico { opacity: .7; } }
+.p60 .sc-b:focus-visible { outline: 2px solid var(--on-paper-1, #14213D); outline-offset: 2px; }
+.p60 .paper table.sc td.sc-on { font-weight: 600; color: var(--on-paper-1, #14213D); }
+.p60 .paper table.sc tbody tr { background-color: var(--cream-100, #F4EDE0); }   /* a row that passes over another while it moves hides it */
+.p60 .paper .sc-note { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: var(--on-paper-2, rgba(20,33,61,.82)); }
+.p60 .paper .sc-note[hidden] { display: none; }
+.p60 .sc-wrap { container-type: inline-size; }
+/* narrow: each row is the name, then its seven marks across the full width, so every heading button is at least 44 px wide */
+@container (max-width: 459px) {
+  .p60 .paper table.sc, .p60 .paper table.sc thead, .p60 .paper table.sc tbody { display: block; }
+  .p60 .paper table.sc tr { display: grid; grid-template-columns: repeat(6, minmax(44px, 1fr)) minmax(56px, 1.25fr); }   /* Total needs room for its word and arrow */
+  .p60 .paper table.sc tr > :first-child { grid-column: 1 / -1; }
+  .p60 .paper table.sc thead tr { border-bottom: 1px solid rgba(20,33,61,.3); }
+  .p60 .paper table.sc thead tr > :first-child { position: absolute; top: 0; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .p60 .paper table.sc th, .p60 .paper table.sc td { padding: 0; border: 0; text-align: center; }
+  .p60 .paper table.sc tbody tr { border-bottom: 1px solid rgba(20,33,61,.1); }
+  .p60 .paper table.sc tbody tr > :first-child { padding: 12px 0 0; text-align: left; font-weight: 550; color: var(--on-paper-1, #14213D); }
+  .p60 .paper table.sc tbody td + td { padding: 4px 0 12px; }
+  .p60 .sc-b { justify-content: center; width: 100%; padding: 0; }
+}
+/* a 360 px phone: the table takes 12 px of the paper's margin on each side, so six 44 px columns and Total still fit */
+@media (max-width: 380px) {
+  .p60 .paper .sc-wrap { margin-inline: -12px; }
+  .p60 .paper table.sc tbody tr > :first-child { padding-inline: 12px; }
+}
+
+/* --- the market map on a phone: four open-and-close rows of 56 px with their hairline (src/p60.js adds .tm-acc under 760 px) --- */
+.p60 .tmap .tm-in { display: contents; }
+.p60 .tmap.tm-acc .layer { gap: 0; padding: 0; }
+.p60 .tmap.tm-acc .lk { margin: 0; }
+.p60 .tm-b { display: flex; flex-direction: column; justify-content: center; position: relative; width: 100%; min-height: 55px; margin: 0; padding: 6px 40px 6px 0;
+  border: 0; background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background-color 160ms var(--ease-out, cubic-bezier(.23,1,.32,1)); }
+.p60 .tm-b:active { background-color: rgba(20,33,61,.08); transition-duration: 0s; }
+.p60 .tm-b:focus-visible { outline: 2px solid var(--on-paper-1, #14213D); outline-offset: 2px; border-radius: 8px; }
+.p60 .tm-ico { position: absolute; right: 8px; top: 50%; width: 16px; height: 16px; margin-top: -8px; transform: rotate(180deg);
+  transition: transform 300ms cubic-bezier(.32,.72,0,1); }
+.p60 .tm-shut .tm-ico { transform: none; transition-duration: 200ms; }
+.p60 .tmap.tm-acc .lb { display: grid; grid-template-rows: 1fr; grid-template-columns: minmax(0, 1fr); }
+.p60 .tmap.tm-acc .tm-in { display: grid; gap: 12px; min-height: 0; overflow: hidden; }
+.p60 .tmap.tm-acc .tm-in > :last-child { margin-bottom: 8px; }
+.p60 .tmap.tm-acc .tm-in > :first-child { margin-top: 2px; }
+.p60 .tmap.tm-acc .tm-shut .lb { grid-template-rows: 0fr; visibility: hidden; }
+/* Open (job 64-motion plan): 300 ms opening, 200 ms closing, on the drawer curve; nothing under reduced motion */
+.p60 .tmap.tm-acc .lb.tm-anim { transition: grid-template-rows 300ms cubic-bezier(.32,.72,0,1), visibility 0s; }
+.p60 .tmap.tm-acc .tm-shut .lb.tm-anim { transition: grid-template-rows 200ms cubic-bezier(.32,.72,0,1), visibility 0s 200ms; }
+@media (prefers-reduced-motion: reduce) { .p60 .tmap .lb.tm-anim, .p60 .tm-ico, .p60 .sc-b, .p60 .sc-ico { transition: none !important; } }
+
+/* --- Persistent: the estimate above the viewer; zoom buttons 44 px on every screen --- */
+.p60 .sv-b { min-width: 44px; height: 44px; font-size: 15px; }
+
+/* --- shared small fix: the wide-table arrows are 44 px --- */
+.p60 .paper .tw-more { width: 56px; }
+.p60 .paper .tw-more b { width: 44px; height: 44px; }
+/* ==== Job 59-invest-home, done in job 64-motion Part 2 (29 Dec 2026): the layout of the Investing index and of Home.
+   Appended to site.css and shared/pages.css after the page system and before src/m64.css (motion sits on top of layout). ==== */
+
+/* ---------- Investing: one slip per row, in the reading order ---------- */
+/* pick (1100 px and wider, fine pointer): the chosen slip stands in the right column. It stays inside its row's list item in the page's
+   order, so Tab goes from a row into its slip; only its box is placed beside the list. Nothing between it and .iv-grid is positioned. */
+.iv .iv-grid { position: relative; }
+@media (min-width: 1100px) and (hover: hover) and (pointer: fine) {
+  .iv .iv-list > li, .iv .iv-list > li.iv-hasreq { position: static; }
+  .iv .iv-list .slip:not([hidden]) { display: block; position: absolute; top: 16px; left: calc((100% - 72px) * 7 / 12 + 72px); width: calc((100% - 72px) * 5 / 12); margin: 0; }
+  .iv .iv-row .iv-tg { display: none; }
+}
+@media (min-width: 1100px) and (max-width: 1279px) and (hover: hover) and (pointer: fine) {
+  .iv .iv-list .slip:not([hidden]) { left: calc((100% - 48px) * 3 / 5 + 48px); width: calc((100% - 48px) * 2 / 5); }
+}
+/* open at 1100 px and wider (a touch screen): the phone's rows, one column */
+@media (min-width: 1100px) {
+  .iv[data-mode="open"] .iv-grid { display: block; max-width: 760px; }
+  .iv[data-mode="open"] .iv-group h2 .col { display: none; }
+  .iv[data-mode="open"] .iv-row { grid-template-columns: minmax(0, 1fr) 20px; grid-template-areas: "mn tg" "iva iva"; row-gap: 10px; }
+  .iv[data-mode="open"] .iv-row .mn { grid-area: mn; }
+  .iv[data-mode="open"] .iv-row .iva { grid-area: iva; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+  .iv[data-mode="open"] .iv-row .iv-tg { display: block; grid-area: tg; width: 16px; height: 16px; margin-top: 6px; fill: none; stroke: var(--text-2); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 200ms var(--ease-out, cubic-bezier(.23,1,.32,1)); }
+  .iv[data-mode="open"] .iv-row[aria-expanded="true"] .iv-tg { transform: rotate(180deg); }
+  .iv[data-mode="open"] .iv-row[aria-expanded="true"] { background-color: rgba(244,237,224,.06); }
+  .iv[data-mode="open"] .iv-list .slip:not([hidden]) { display: block; margin: 0 0 20px; }
+  .iv[data-mode="open"] .iv-list > li.iv-hasreq { grid-template-columns: minmax(0, 1fr); }
+  .iv[data-mode="open"] .iv-out { grid-column: 1; align-self: end; padding: 0 0 22px; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+}
+/* the dated list of the work: under the rows, plain text; hidden on phones as before */
+.iv .trail { margin-top: 56px; max-width: 640px; }
+@media (max-width: 1099px) { .iv .trail { display: none; } }
+/* FamCare's request: a 44 px target, its words where they were */
+.iv-out .iv-req { display: inline-flex; align-items: center; min-height: 44px; margin: -8px 0; }
+/* phone, 393 x 695 (ORCH ruling 5): the call and "Read the Rezolv memo" show on arrival. The headings sit closer, and in an open slip the
+   links follow the opening sentence; the evidence comes after them. The links are the slip's only stops, so the keyboard order and the
+   reading order of the words do not change; only where the two links sit on the screen. */
+@media (max-width: 759px) {
+  .ix13.iv { padding-top: 72px; }
+  .iv .iv-group { margin-top: 28px; }
+  .iv .iv-list { margin-top: 12px; }
+  .iv .iv-list .slip:not([hidden]) { display: flex; flex-direction: column; }
+  .iv .iv-list .slip > * { order: 2; }
+  .iv .iv-list .slip > .k, .iv .iv-list .slip > .q, .iv .iv-list .slip > .a, .iv .iv-list .slip > .why { order: 1; }
+  .iv .iv-list .slip > .go { order: 1; margin-top: 14px; }
+}
+
+/* ---------- Home ---------- */
+/* the empty stretch under the road's last stop ("Today") to "Investing": at most 160 px on desktop and 96 px on a phone (job 59 ruling 6),
+   and on phones no empty run longer than 96 px between the middle rooms (advisor-23 F). Each room keeps its top padding, which holds the
+   bar and the arrival gap for a link that lands on it (src/arrive.js); the room is drawn up over the space above it instead. */
+.inv14.room { margin-top: -126px; }
+/* under 1100 px the journey already ends with -150 px (src/flow.css), and the two margins collapse to the larger: so 150 + the pull */
+@media (max-width: 1099px) { .inv14.room { margin-top: -240px; } }
+@media (max-width: 759px) {
+  .inv14.room, .tools-part.room { min-height: 0; }
+  .tools-part.room { margin-top: -76px; }
+  .hello.room { margin-top: -64px; }
+}
+/* the journey's roles and dates at 15 px (job 59 faults) */
+.stop .what, .stop .when { font-size: 15px; }
+/* the drawings: under 390 px the question stays 15 px and Life-OS keeps its answer line (job 59 faults); the citation mark and the keys
+   are pictures of controls, so they take no pointer and no hover */
+@media (max-width: 389px) {
+  .tools .tool > .tsk .m-q { font-size: 15px; }
+  .tools .tool > .tsk .lo-a { display: block; }
+}
+.tsk .cite, .tsk kbd { pointer-events: none; cursor: default; }
+.tsk .cite::after { content: none; }
+/* the preview beside the project list lines its top up with the row pointed at or reached by keyboard (src/home.js moves it) */
+@media (min-width: 1100px) {
+  .tools-part .film { position: relative; top: auto; transition: transform 200ms var(--ease-out, cubic-bezier(.23,1,.32,1)); }
+  .tools-part .film > .tsk { transition-duration: 150ms; }
+}
+@media (min-width: 1100px) and (prefers-reduced-motion: reduce) { .tools-part .film, .tools-part .film > .tsk { transition: none; } }
+/* ==== The motion system (job 64-motion Part 2, 29 Dec 2026). Appended last to site.css and shared/pages.css.
+   Every selector that carries motion is listed in jobs/64-motion/out/wiring.md and, for the fallback, in src/m64.js (W).
+   Scroll motion (rows, the call's ink, headings, the project cards) runs on scroll timelines where the engine has them (html.m64-st);
+   elsewhere the same keyframes play once on entry (html.m64-io, src/m64.js). The head script (src/m64-head.js) picks one; with no
+   script or with reduced motion neither class is set and everything sits finished. Opacity never changes, except on the project
+   drawings (E). Curves: --ease-out for what settles, linear for what is drawn by the finger. ==== */
+:root { --ease-drawer: cubic-bezier(.32, .72, 0, 1); --m64-rise: 28px; }   /* advisor 16 and 24 px; doubled on phones so the arrival reads (ORCH ruling 4) */
+@media (max-width: 759px) { :root { --m64-rise: 48px; } }
+
+/* ---- B: rows rise to rest as the finger brings them up (entry 0% to cover 30%); their hairline is drawn with the finger.
+   Scroll-linked parts (B, D, E) use the plain ease-out: the finger is the clock, and the strong UI curve finished 95% of the move in
+   the first 100 px of scroll, where nobody saw it (out/p2/strips/s3). The timed fallback keeps the strong curve ---- */
+html.m64-st .inv14 .ix13-list > li, html.m64-st .tools-part .tool, html.m64-st .iv .iv-list > li { view-timeline: --m64-row block; }
+html.m64-st .inv14 .ix13-list > li, html.m64-st .tools-part .tool,
+html.m64-st .iv:not([data-mode="open"]) .iv-list > li > :is(.iv-row, .iv-out), html.m64-st .iv[data-mode="open"] .iv-list > li {
+  animation: m64-rise both; animation-timing-function: ease-out;
+  animation-timeline: --m64-row; animation-range: entry 0% cover 30%; }
+/* hairlines: home's investing rows at their top, home's project rows at their bottom, Investing's rows when they stack */
+html.m64-st .inv14 .ix13-list > li, html.m64-st .iv[data-mode="open"] .iv-list > li { position: relative; border-top-color: transparent; }
+html.m64-st .tools-part .tool { position: relative; border-bottom-color: transparent; }
+html.m64-st .inv14 .ix13-list > li::before, html.m64-st .iv[data-mode="open"] .iv-list > li::before, html.m64-st .tools-part .tool::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 1px; background: rgba(244,237,224,.16); pointer-events: none; transform-origin: 0 50%;
+  animation: m64-rule linear both; animation-timeline: --m64-row; animation-range: entry 0% cover 30%; }
+html.m64-st .inv14 .ix13-list > li::before, html.m64-st .iv[data-mode="open"] .iv-list > li::before { top: -1px; }
+html.m64-st .tools-part .tool::after { bottom: -1px; }
+@keyframes m64-rise { from { translate: 0 var(--m64-rise); } to { translate: 0 0; } }
+@keyframes m64-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ---- C: the coral underline under the call on Investing's rows, drawn from the left by the finger (cover 15% to 40%) ---- */
+html.m64-st .iv .iv-row .mark { animation: m64-ink linear both; animation-timeline: --m64-row; animation-range: cover 15% cover 40%; }
+@keyframes m64-ink { from { background-size: 0% 2px; } to { background-size: 100% 2px; } }
+
+/* ---- D: headings settle, drifting down from 32 px above (16 px where less than 64 px is clear above; src/m64.js sets --m64-hd) ---- */
+html.m64-st :is(.inv14 > h2, .tools-part > h2, .hello .e-words .sub, .iv .iv-group > h2) {
+  view-timeline: --m64-head block; animation: m64-head both; animation-timing-function: ease-out;
+  animation-timeline: --m64-head; animation-range: entry 0% cover 35%; }
+@keyframes m64-head { from { translate: 0 var(--m64-hd, -32px); } to { translate: 0 0; } }
+
+/* ---- E: on phones each project drawing speaks in three beats as it passes: the ask, the reply, the proof ---- */
+@media (max-width: 759px) {
+  html.m64-st .tools-part .tool > .tsk { view-timeline: --m64-card block; }
+  html.m64-st .tools-part .tool > .tsk :is(.m-q, .bub.me, .hr-top, .m-a, .lo-a, .ag-ready, .hr-web, .m-srcs, .lo-note, .ag-src, .hr-cap) {
+    animation-name: m64-beat; animation-duration: auto; animation-fill-mode: both; animation-timing-function: ease-out; animation-timeline: --m64-card; }
+  /* longhands, no range here: :is() takes its strongest argument (.bub.me), so a shorthand here outranked the beat ranges below */
+  html.m64-st .tools-part .tool > .tsk :is(.m-q, .bub.me, .hr-top) { animation-range: cover 10% cover 28%; }
+  html.m64-st .tools-part .tool > .tsk :is(.m-a, .lo-a, .ag-ready, .hr-web) { animation-range: cover 22% cover 40%; }
+  html.m64-st .tools-part .tool > .tsk :is(.m-srcs, .lo-note, .ag-src, .hr-cap) { animation-range: cover 34% cover 52%; }
+  /* the third beat's accents: the note's coral rule drawn from the top, Hora's keys lit one after another */
+  html.m64-st .tools-part .tool > .tsk .lo-note::before { transform-origin: 50% 0; animation: m64-drop linear both; animation-timeline: --m64-card; animation-range: cover 38% cover 52%; }
+  html.m64-st .tools-part .tool > .tsk .hr-top kbd { animation: m64-key linear both; animation-timeline: --m64-card; }
+  html.m64-st .tools-part .tool > .tsk .hr-top kbd:nth-child(1) { animation-range: cover 34% cover 44%; }
+  html.m64-st .tools-part .tool > .tsk .hr-top kbd:nth-child(2) { animation-range: cover 38% cover 48%; }
+  html.m64-st .tools-part .tool > .tsk .hr-top kbd:nth-child(3) { animation-range: cover 42% cover 52%; }
+}
+@keyframes m64-beat { from { opacity: .35; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+@keyframes m64-drop { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes m64-key { 50% { background-color: rgba(255,107,91,.32); } }
+
+/* ---- the same, played once on entry where there are no scroll timelines (src/m64.js adds .m64-pre below the screen, then plays) ---- */
+html.m64-io .m64-pre[data-m64="row"] { translate: 0 var(--m64-rise); }
+html.m64-io .m64-pre[data-m64="head"] { translate: 0 var(--m64-hd, -32px); }
+html.m64-io .m64-pre[data-m64="row"] .mark { background-size: 0% 2px; }
+html.m64-io .m64-pre[data-m64="card"] :is(.m-q, .bub.me, .hr-top, .m-a, .lo-a, .ag-ready, .hr-web, .m-srcs, .lo-note, .ag-src, .hr-cap) { opacity: .35; translate: 0 14px; }
+html.m64-io .m64-pre[data-m64="card"] .lo-note::before { transform: scaleY(0); transform-origin: 50% 0; }
+
+/* ---- Text is never shown faint (ORCH, 29 Dec 2026): the road's stop labels and "Today" wait hidden until the script has placed them, then
+   show at full strength in one frame; the closing room's words no longer start low and faint (their heading settles, D, instead) ---- */
+html:not(.road-on):not(.no-js) .world .stop, html:not(.road-on):not(.no-js) .world .now, html:not(.road-on):not(.no-js) .world .stop a { opacity: 1; visibility: hidden; }
+.world .stop a { transition: border-color 180ms ease; }
+html:not(.no-js) .world .now { opacity: 1; visibility: hidden; transition: none; }
+html:not(.no-js) .world .now.here { visibility: visible; }
+.flow-end .end:not(.arrived) .e-words > * { opacity: 1; transform: none; }
+.end .e-words > * { transition: none; }
+
+/* ---- Leaving Home: the 3D road's canvas is not in the snapshot (it was captured as a white sheet); the HTML road stands in ---- */
+html.m64-leave .scene canvas { visibility: hidden; }
+html.m64-leave.gl-road-done .world :is(.road2d, .r2-top, .r2-ghost) { visibility: visible; }
+
+/* ---- Returning to a page: what was drawn is drawn in the first frame ---- */
+html.m64-return .pen-word .pen-ink path { stroke-dashoffset: 0 !important; transition: none !important; }
+
+/* ---- Press: src/m64-press.css (every page, job 64-motion Part 3) ---- */
+
+/* ---- Open (Investing, one column): the slip unrolls from its row while the rows below slide down with it; src/m64-invest.js times it ---- */
+.m64 .iv[data-mode="open"] .iv-list > li { position: relative; }
+.m64 .slip.m64-leaving { position: absolute; left: 0; right: 0; z-index: 0; pointer-events: none; }
+
+/* ---- G, the reading pages: the phone contents row rolls its section name (src/m64.js); the reading line under it follows the paper
+   on a scroll timeline, from the paper's top meeting the bar to its end meeting the screen's foot (pages.js draws it where timelines
+   are missing) ---- */
+.toc summary > span { position: relative; }
+html.m64-st .paper { view-timeline: --m64-paper block; view-timeline-inset: var(--bar-h, 56px) 0px; }
+html.m64-st .paper .read-line .rl-prog { animation: m64-prog linear both; animation-timeline: --m64-paper; animation-range: contain 0% contain 100%; }
+@keyframes m64-prog { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ---- The Rezolv memo's call (Part 3): the same coral line as on Investing, drawn once as the page arrives (450 ms, after the page
+   change has settled). Drawn from the start with the script off, under reduced motion and when coming back. Nothing else on the
+   reading pages moves on its own ---- */
+.paper [data-iv-call] { background: linear-gradient(var(--coral-500, #FF6B5B), var(--coral-500, #FF6B5B)) 0 100% / 100% 2px no-repeat; padding-bottom: 3px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+html:is(.m64-st, .m64-io):not(.m64-return) .paper [data-iv-call] { animation: m64-ink 700ms cubic-bezier(.77,0,.175,1) 450ms both; }
+/* Press, on every page (job 64-motion, Part 2 for Home and Investing, Part 3 for every page; 29 Dec 2026). src/m64.js sets .is-press:
+   at once for a mouse, after 70 ms for a finger that stays put (a swipe never lights anything), held at least 120 ms; a link to another
+   page of the site stays pressed (.is-going) until it arrives. The browser's own tap box is turned off only on the things that get a
+   press look here; everything else keeps it. */
+.m64 :is(.ix13-row, .iv-row, .tool-a, .pj-q, .pj-open, .pj-play, .bar .nav a, .bar .brand, .menu-btn, .slip .btn, .end .btn, .site-foot a),
+.m64 :is(p, li, dd, figcaption, h2, h3) a:not(.btn) { -webkit-tap-highlight-color: transparent; }
+
+/* rows of a list: a cream wash over the whole row */
+.m64 :is(.ix13-row, .iv-row, .pj-q):is(.is-press, .is-going) { background-color: rgba(244,237,224,.10); transition: none; }
+.m64 .pj-q:active { background-color: transparent; }   /* Projects: its own :active lit on a swipe's first touch; the press above replaces it */
+.m64 .pj-q:active.is-press { background-color: rgba(244,237,224,.10); }
+.m64 .tool-a:is(.is-press, .is-going) .name { color: var(--text-1, #F4EDE0); text-decoration-color: currentColor; transition: none; }
+
+/* the bar (always on its navy band) */
+.m64 .bar .nav a:is(.is-press, .is-going), .m64 .bar .brand:is(.is-press, .is-going) { color: var(--text-1, #F4EDE0); text-decoration-color: currentColor; background: rgba(244,237,224,.16); transition: none; }
+.m64 .bar .brand:is(.is-press, .is-going) { box-shadow: 0 0 0 6px rgba(244,237,224,.16); border-radius: 8px; }
+
+/* links inside sentences and the footer: the words keep their colour; a tint made from that colour, widened 3 px by a shadow, so it
+   reads on the navy ground and on cream paper alike (Part 3: the cream tint and cream words vanished on paper and in the slip) */
+.m64 :is(p, li, dd, figcaption, h2, h3) a:not(.btn, .ix13-row, .iv-row, .tool-a, .pj-open):is(.is-press, .is-going),
+.m64 a:is(.link, .tl, .sec):is(.is-press, .is-going), .m64 .site-foot a:is(.is-press, .is-going) {
+  text-decoration-color: currentColor; background-color: rgba(244,237,224,.16); box-shadow: 0 0 0 3px rgba(244,237,224,.16);
+  background-color: color-mix(in srgb, currentColor 16%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 8px; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: none; }
+
+/* buttons: a small press (scale .97), released in 160 ms */
+.m64 :is(.slip .btn, .end .btn, .menu-btn, .ix13-row .ar) { transition-property: transform, background-color, color; transition-duration: 160ms; transition-timing-function: var(--ease-out, cubic-bezier(.23,1,.32,1)); }
+.m64 :is(.slip .btn, .end .btn, .menu-btn, .pj-open, .pj-play):is(.is-press, .is-going) { transform: scale(.97); transition-duration: 0ms; }
+.m64 :is(.pj-open, .pj-play):active:not(.is-press) { transform: none; }   /* Projects: same as above, a swipe does not press */
+.m64 .ix13-row.is-going .ar { transform: translateX(3px); color: var(--text-1, #F4EDE0); transition-duration: 0ms; }
+@media (prefers-reduced-motion: reduce) {
+  .m64 :is(.slip .btn, .end .btn, .menu-btn, .pj-open, .pj-play):is(.is-press, .is-going), .m64 .ix13-row.is-going .ar { transform: none; }
+}
+/* ==== The hand-over between pages (job 64-motion Part 2, 29 Dec 2026). Appended to site.css, shared/pages.css and shared/system.css,
+   so every page has it. The page's head script (src/m64-head.js) sets html.m64-vt and the direction classes at pagereveal; src/m64.js
+   names the held parts at pageswap. The navy ground and its light are held still from the old page, the bar never moves, the old words
+   leave in 110 ms and the new ones arrive from 90 ms, so the two pages' text meets for about 20 ms. Reduced motion: a cut.
+   Curves are written out: tools/p21_p9type.py keeps only page-change rules without var(). ==== */
+
+/* the CSS-only path (an engine with page transitions but without the two page events): forward motion, no held ground, no words */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: m64-o-up 110ms cubic-bezier(.23,1,.32,1) both; }
+  ::view-transition-new(root) { animation: m64-i-fade 220ms cubic-bezier(.23,1,.32,1) 90ms both, m64-i-up 320ms cubic-bezier(.23,1,.32,1) 90ms both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* the full path. The old page's root, which holds everything but the content, the bar and the footer (its navy, its light, its
+   grain), is the ground: held as it was until the arriving page's light is drawn (the head script ends it, at 410 ms at the earliest).
+   The content leaves and arrives as two separate images (m64-out, m64-in), so neither is stretched to the other's size. */
+html.m64-vt::view-transition-group(root) { animation: none; }
+html.m64-vt::view-transition-old(root) { animation: m64-hold 1400ms linear both; }
+html.m64-vt::view-transition-new(root) { animation: m64-wait 1400ms linear both; }
+html.m64-vt::view-transition-group(m64-out), html.m64-vt::view-transition-group(m64-out-f), html.m64-vt::view-transition-group(m64-in), html.m64-vt::view-transition-group(m64-in-f) { animation: none; z-index: 1; }
+html.m64-vt::view-transition-old(m64-out), html.m64-vt::view-transition-old(m64-out-f) { animation: m64-o-up 110ms cubic-bezier(.23,1,.32,1) both; }
+html.m64-vt::view-transition-new(m64-in), html.m64-vt::view-transition-new(m64-in-f) { animation: m64-i-fade 220ms cubic-bezier(.23,1,.32,1) 90ms both, m64-i-up 320ms cubic-bezier(.23,1,.32,1) 90ms both; }
+html.m64-vt.m64-back::view-transition-old(m64-out), html.m64-vt.m64-back::view-transition-old(m64-out-f) { animation-name: m64-o-down; }
+html.m64-vt.m64-back::view-transition-new(m64-in), html.m64-vt.m64-back::view-transition-new(m64-in-f) { animation-name: m64-i-fade, m64-i-down; }
+/* into a paper on a phone the sheet rises 40 px over the held ground; going Back it drops away */
+html.m64-vt.m64-paper::view-transition-new(m64-in), html.m64-vt.m64-paper::view-transition-new(m64-in-f) { animation: m64-i-fade 220ms cubic-bezier(.23,1,.32,1) 90ms both, m64-i-sheet 320ms cubic-bezier(.32,.72,0,1) 90ms both; }
+html.m64-vt.m64-unpaper::view-transition-old(m64-out), html.m64-vt.m64-unpaper::view-transition-old(m64-out-f) { animation: m64-o-fade 110ms cubic-bezier(.23,1,.32,1) both, m64-o-sheet 220ms cubic-bezier(.23,1,.32,1) both; }
+/* the bar never moves */
+html.m64-vt::view-transition-group(m64-bar) { animation: none; z-index: 3; }
+/* Part 3 (question 22): the bar's band hands over in the page's own time. The leaving bar fades out exactly as the arriving bar fades in
+   (same 220 ms curve from 90 ms, mirrored) and the two pictures are added (plus-lighter; Chrome only sets it inside its own default
+   animation, so it is set here), so the words, the same pixels in both, stay at full ink while only the band eases from the old page's
+   to the new one's. Both directions. */
+html.m64-vt::view-transition-image-pair(m64-bar) { isolation: isolate; }
+html.m64-vt::view-transition-old(m64-bar) { animation: m64-o-bar 220ms cubic-bezier(.23,1,.32,1) 90ms both; mix-blend-mode: plus-lighter; }
+html.m64-vt::view-transition-new(m64-bar) { animation: m64-i-fade 220ms cubic-bezier(.23,1,.32,1) 90ms both; mix-blend-mode: plus-lighter; }
+/* v1.3 (Fable 24, item 5): a page that arrives already scrolled (Back) has text under its bar, so its solid bar is there from the first frame */
+html.m64-vt.scrolled::view-transition-old(m64-bar) { animation: none; opacity: 0; }
+html.m64-vt.scrolled::view-transition-new(m64-bar) { animation: none; opacity: 1; }
+/* the travelling words: a row's name that becomes the next page's title */
+html.m64-vt::view-transition-group(m64-hand) { animation-duration: 320ms; animation-timing-function: cubic-bezier(.32,.72,0,1); animation-delay: 0ms; z-index: 2; }
+html.m64-vt::view-transition-old(m64-hand) { animation: m64-o-fade 110ms cubic-bezier(.23,1,.32,1) both; }
+html.m64-vt::view-transition-new(m64-hand) { animation: m64-i-fade 220ms cubic-bezier(.23,1,.32,1) 90ms both; }
+html.m64-vt::view-transition-old(m64-hand):only-child { animation: m64-o-up 110ms cubic-bezier(.23,1,.32,1) both; }
+html.m64-vt::view-transition-new(m64-hand):only-child { animation: m64-i-fade 220ms cubic-bezier(.23,1,.32,1) 90ms both, m64-i-up 320ms cubic-bezier(.23,1,.32,1) 90ms both; }
+html.m64-vt::view-transition-old(m64-hand), html.m64-vt::view-transition-new(m64-hand) { mix-blend-mode: normal; }
+@media (prefers-reduced-motion: reduce) {
+  html.m64-vt::view-transition-group(*), html.m64-vt::view-transition-old(*), html.m64-vt::view-transition-new(*) { animation: none !important; }
+}
+
+@keyframes m64-o-up { to { opacity: 0; transform: translateY(-10px); } }
+@keyframes m64-o-down { to { opacity: 0; transform: translateY(10px); } }
+@keyframes m64-o-fade { to { opacity: 0; } }
+@keyframes m64-o-sheet { to { transform: translateY(40px); } }
+@keyframes m64-i-fade { from { opacity: 0; } }
+@keyframes m64-o-bar { from { opacity: 1; } to { opacity: 0; } }
+@keyframes m64-i-up { from { transform: translateY(28px); } }
+@keyframes m64-i-down { from { transform: translateY(-20px); } }
+@keyframes m64-i-sheet { from { transform: translateY(40px); } }
+@keyframes m64-hold { from { opacity: 1; } to { opacity: 1; } }
+@keyframes m64-wait { from { opacity: 0; } to { opacity: 0; } }

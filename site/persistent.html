@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>/* m64-head */(function () { var d = document.documentElement, f = '', q, still = matchMedia('(prefers-reduced-motion: reduce)').matches; try { f = localStorage.getItem('m64') || ''; } catch (x) { /* storage off */ } q = /[?&]m64=(io|st|off)\b/.exec(location.search); if (q) f = q[1]; if (!still && f !== 'off') d.classList.add(f !== 'io' && window.CSS && CSS.supports && CSS.supports('animation-timeline: view()') ? 'm64-st' : 'm64-io'); try { if (document.referrer && new URL(document.referrer).origin === location.origin) d.classList.add('nav-in'); } catch (x) { /* no referrer */ } try { var nv = performance.getEntriesByType('navigation')[0]; if (nv && nv.type === 'back_forward') d.classList.add('m64-return'); } catch (x) { /* old engine */ } addEventListener('pageshow', function (e) { if (e.persisted) d.classList.add('m64-return'); }); var sol = function () { if (scrollY > 24) { d.classList.add('scrolled', 'bar-solid'); if (document.body) document.body.classList.add('scrolled'); } }; addEventListener('pagereveal', sol); addEventListener('scroll', sol, { once: true, passive: true }); try { var sk = 'm64-sc:' + location.pathname; if (d.classList.contains('m64-return') && sessionStorage.getItem(sk) === '1') d.classList.add('scrolled', 'bar-solid'); addEventListener('pagehide', function () { try { sessionStorage.setItem(sk, scrollY > 24 ? '1' : '0'); } catch (x) { /* storage off */ } }); } catch (x) { /* storage off */ } var c = function (p) { return String(p).replace(/index\.html$/, ''); }; addEventListener('pagereveal', function (e) { var t = e.viewTransition, n = null; if (!t) return; try { n = JSON.parse(sessionStorage.getItem('m64-vt')); sessionStorage.removeItem('m64-vt'); } catch (x) { /* storage off */ } if (n && (Date.now() - n.t > 6000 || c(n.to) !== c(location.pathname))) n = null; if (still) { t.skipTransition(); return; } if (!n) return;   /* the old page named nothing (no motion script there): the CSS-only page change runs */ var act = window.navigation && navigation.activation, back = n ? n.kind === 'back' : !!(act && act.navigationType === 'traverse'); var phone = innerWidth < 760, b = document.body, cls = ['m64-vt', back ? 'm64-back' : 'm64-fwd']; if (phone && !back && b && b.hasAttribute('data-paper')) cls.push('m64-paper'); if (phone && back && n && n.paper) cls.push('m64-unpaper'); cls.forEach(function (k) { d.classList.add(k); }); var named = [], nm = function (el, v) { if (el) { el.style.viewTransitionName = v; named.push(el); } }; nm(document.querySelector('header.bar'), 'm64-bar'); nm(document.querySelector('main'), 'm64-in'); nm(document.querySelector('footer.site-foot'), 'm64-in-f'); if (n && n.word && !back) { var h = document.querySelector('main h1'), w = function (s) { return String(s).replace(/\s+/g, ' ').trim().toLowerCase(); }; if (h && w(h.textContent) === n.word) { var r = h.getBoundingClientRect(); if (r.width > 8 && r.bottom > 0 && r.top < innerHeight) nm(h, 'm64-hand'); } } var done = function () { cls.forEach(function (k) { d.classList.remove(k); }); named.forEach(function (el) { el.style.viewTransitionName = ''; }); }; t.ready.then(function () { var t0 = performance.now(), hold = function () { var el = performance.now() - t0, lit = document.querySelector('#light.on'); if (el >= 410 && (lit || el >= 1200)) { try { document.getAnimations().forEach(function (a) { var p = a.effect && a.effect.pseudoElement; if (p && /\(root\)/.test(p)) a.cancel(); }); d.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'linear', fill: 'forwards', pseudoElement: '::view-transition-old(root)' }); } catch (x) { /* the 1.4 s cap ends it */ } } else requestAnimationFrame(hold); }; requestAnimationFrame(hold); }, function () {}); t.finished.then(done, done); }); })();</script>
 <title>Valuing Persistent Systems, by Aviral Tripathi</title>
-<meta name="description" content="A student valuation project on Persistent Systems, November 2025, team of four: forecast statements, residual income, adjusted present value, 15 listed peers and past takeovers, with the working sheets.">
+<meta name="description" content="A student valuation project on Persistent Systems, November 2025, my own work: forecast statements, residual income, adjusted present value, 15 listed peers and past takeovers, with the working sheets.">
 <meta name="theme-color" content="#0B1428">
 <!-- 12-craft head -->
 <link rel="canonical" href="https://aviraltripathi.in/site/persistent.html">
@@ -15,16 +16,16 @@
 <meta property="og:site_name" content="Aviral Tripathi">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Valuing Persistent Systems, by Aviral Tripathi">
-<meta property="og:description" content="A student valuation project on Persistent Systems, November 2025, team of four: forecast statements, residual income, adjusted present value, 15 listed peers and past takeovers, with the working sheets.">
+<meta property="og:description" content="A student valuation project on Persistent Systems, November 2025, my own work: forecast statements, residual income, adjusted present value, 15 listed peers and past takeovers, with the working sheets.">
 <meta property="og:url" content="https://aviraltripathi.in/site/persistent.html">
-<meta property="og:image" content="https://aviraltripathi.in/shared/og/og-investing.jpg">
+<meta property="og:image" content="https://aviraltripathi.in/shared/og/og-investing.jpg?v=3">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="My Investing page">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Valuing Persistent Systems, by Aviral Tripathi">
-<meta name="twitter:description" content="A student valuation project on Persistent Systems, November 2025, team of four: forecast statements, residual income, adjusted present value, 15 listed peers and past takeovers, with the working sheets.">
-<meta name="twitter:image" content="https://aviraltripathi.in/shared/og/og-investing.jpg">
+<meta name="twitter:description" content="A student valuation project on Persistent Systems, November 2025, my own work: forecast statements, residual income, adjusted present value, 15 listed peers and past takeovers, with the working sheets.">
+<meta name="twitter:image" content="https://aviraltripathi.in/shared/og/og-investing.jpg?v=3">
 <meta name="twitter:image:alt" content="My Investing page">
 <!-- /12-craft head -->
 <link rel="stylesheet" href="../shared/look.min.css">
@@ -33,7 +34,7 @@
 <script src="../shared/site.js" defer></script>
 <script src="../shared/sheets.js" defer></script>
 </head>
-<body class="read" data-paper="memo" data-section="investing" data-light="read">
+<body class="read p60" data-paper="memo" data-section="investing" data-light="read">
 <a class="skip" href="#main">Skip to main content</a>
 <header class="bar" data-root="../">
   <a class="brand" href="../index.html">Aviral Tripathi</a>
@@ -54,14 +55,14 @@
     <nav class="crumb" aria-label="This page in Investing"><a class="back" href="investing.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>Back to Investing</a><a class="next" href="options.html">Next: the options study<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></nav>
     <p class="when">Nov 2025</p>
     <h1>Valuing Persistent Systems</h1>
-    <p class="meta">Student valuation project, team of four.</p>
+    <p class="meta">Student valuation project, my own work.</p>
     <p class="plain">Persistent Systems is a listed Indian IT services company.</p>
   </div>
   <div class="read-line"><details class="toc"><summary><span>On this page</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
     <nav aria-label="On this page"><ol><li><a href="#project">What the project was</a></li><li><a href="#model">What the model contains</a></li><li><a href="#did">What I did</a></li><li><a href="#sheets">The working sheets</a></li><li><a href="#sources">Sources</a></li></ol></nav>
   </details><i class="rl-prog" aria-hidden="true"></i></div>
   <h2 id="project">What the project was</h2>
-  <p>A valuation of Persistent Systems that four of us built as students in November 2025, in one workbook: the company's own statements, a forecast, and the prices of listed companies and past takeovers. Market values in it use share prices of 1 July 2025.</p>
+  <p>A valuation of Persistent Systems that I built alone as a student in November 2025, in one workbook: the company's own statements, a forecast, and the prices of listed companies and past takeovers. Market values in it use share prices of 1 July 2025.</p>
 
   <h2 id="model">What the model contains</h2>
   <dl class="defs">
@@ -73,21 +74,20 @@
   </dl>
 
   <h2 id="did">What I did</h2>
-  <p>The work was shared by the four of us.</p>
   <ul>
     <li>I argued that value in IT is moving from services, growing 4 to 5% a year, to AI-first companies, growing more than 40%.</li>
     <li>I compared Persistent with 15 listed IT peers in three size groups, and with 5 past takeovers, allowing for the premium a buyer pays for control.</li>
     <li>I projected six years of statements for the residual income and adjusted present value methods.</li>
     <li>I set the results side by side on one chart.</li>
   </ul>
-  <p>In November 2025 the residual income and adjusted present value methods gave Rs 5,403 to 5,567 a share. A student project on the data of that time, not investment advice.</p>
 
   <h2 id="sheets">The working sheets</h2>
-  <p>Five sheets from our workbook.</p>
+  <p class="sv-est">In November 2025 the residual income and adjusted present value methods gave Rs 5,403 to 5,567 a share. A student project on the data of that time, not investment advice.</p>
+  <p>Five sheets from my workbook.</p>
   <div class="sv" id="sv" data-base="sheets/">
     <div class="sv-cue vh" id="sv-cue" hidden>Scroll for more sheets <span aria-hidden="true">↔</span></div>
     <div class="sv-tabs" role="tablist" aria-label="Working sheets"><button class="sv-tab" type="button" role="tab" id="sv-t1" aria-controls="sv-panel" aria-selected="true" tabindex="0">Listed peers</button><button class="sv-tab" type="button" role="tab" id="sv-t2" aria-controls="sv-panel" aria-selected="false" tabindex="-1">Benchmark</button><button class="sv-tab" type="button" role="tab" id="sv-t3" aria-controls="sv-panel" aria-selected="false" tabindex="-1">Past takeovers</button><button class="sv-tab" type="button" role="tab" id="sv-t4" aria-controls="sv-panel" aria-selected="false" tabindex="-1">Residual income</button><button class="sv-tab" type="button" role="tab" id="sv-t5" aria-controls="sv-panel" aria-selected="false" tabindex="-1">Adjusted present value</button></div>
-    <p class="sv-line" id="sv-line">15 listed Indian IT companies by size, with their market value and sales.</p>
+    <p class="sv-line" id="sv-line" aria-live="polite">15 listed Indian IT companies by size, with their market value and sales.</p>
     <div class="sv-frame" id="sv-panel" role="tabpanel" aria-labelledby="sv-t1">
       <div class="sv-bar"><button class="sv-b" type="button" data-z="out" aria-label="Zoom out"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button><output class="sv-z" aria-live="polite">100%</output><button class="sv-b" type="button" data-z="in" aria-label="Zoom in"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button><button class="sv-b sv-fit" type="button" data-z="fit">Fit</button><button class="sv-b sv-full" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg><span class="t">Full screen</span></button></div>
       <div class="sv-stage"><div class="sv-view" tabindex="0" role="region" aria-roledescription="sheet viewer" aria-label="Listed peers. Arrow keys move, plus and minus zoom." aria-busy="true"><div class="sv-layer"></div></div><div class="sv-status" role="status">Loading Listed peers sheet…</div></div>

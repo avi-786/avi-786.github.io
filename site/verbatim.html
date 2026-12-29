@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>/* m64-head */(function () { var d = document.documentElement, f = '', q, still = matchMedia('(prefers-reduced-motion: reduce)').matches; try { f = localStorage.getItem('m64') || ''; } catch (x) { /* storage off */ } q = /[?&]m64=(io|st|off)\b/.exec(location.search); if (q) f = q[1]; if (!still && f !== 'off') d.classList.add(f !== 'io' && window.CSS && CSS.supports && CSS.supports('animation-timeline: view()') ? 'm64-st' : 'm64-io'); try { if (document.referrer && new URL(document.referrer).origin === location.origin) d.classList.add('nav-in'); } catch (x) { /* no referrer */ } try { var nv = performance.getEntriesByType('navigation')[0]; if (nv && nv.type === 'back_forward') d.classList.add('m64-return'); } catch (x) { /* old engine */ } addEventListener('pageshow', function (e) { if (e.persisted) d.classList.add('m64-return'); }); var sol = function () { if (scrollY > 24) { d.classList.add('scrolled', 'bar-solid'); if (document.body) document.body.classList.add('scrolled'); } }; addEventListener('pagereveal', sol); addEventListener('scroll', sol, { once: true, passive: true }); try { var sk = 'm64-sc:' + location.pathname; if (d.classList.contains('m64-return') && sessionStorage.getItem(sk) === '1') d.classList.add('scrolled', 'bar-solid'); addEventListener('pagehide', function () { try { sessionStorage.setItem(sk, scrollY > 24 ? '1' : '0'); } catch (x) { /* storage off */ } }); } catch (x) { /* storage off */ } var c = function (p) { return String(p).replace(/index\.html$/, ''); }; addEventListener('pagereveal', function (e) { var t = e.viewTransition, n = null; if (!t) return; try { n = JSON.parse(sessionStorage.getItem('m64-vt')); sessionStorage.removeItem('m64-vt'); } catch (x) { /* storage off */ } if (n && (Date.now() - n.t > 6000 || c(n.to) !== c(location.pathname))) n = null; if (still) { t.skipTransition(); return; } if (!n) return;   /* the old page named nothing (no motion script there): the CSS-only page change runs */ var act = window.navigation && navigation.activation, back = n ? n.kind === 'back' : !!(act && act.navigationType === 'traverse'); var phone = innerWidth < 760, b = document.body, cls = ['m64-vt', back ? 'm64-back' : 'm64-fwd']; if (phone && !back && b && b.hasAttribute('data-paper')) cls.push('m64-paper'); if (phone && back && n && n.paper) cls.push('m64-unpaper'); cls.forEach(function (k) { d.classList.add(k); }); var named = [], nm = function (el, v) { if (el) { el.style.viewTransitionName = v; named.push(el); } }; nm(document.querySelector('header.bar'), 'm64-bar'); nm(document.querySelector('main'), 'm64-in'); nm(document.querySelector('footer.site-foot'), 'm64-in-f'); if (n && n.word && !back) { var h = document.querySelector('main h1'), w = function (s) { return String(s).replace(/\s+/g, ' ').trim().toLowerCase(); }; if (h && w(h.textContent) === n.word) { var r = h.getBoundingClientRect(); if (r.width > 8 && r.bottom > 0 && r.top < innerHeight) nm(h, 'm64-hand'); } } var done = function () { cls.forEach(function (k) { d.classList.remove(k); }); named.forEach(function (el) { el.style.viewTransitionName = ''; }); }; t.ready.then(function () { var t0 = performance.now(), hold = function () { var el = performance.now() - t0, lit = document.querySelector('#light.on'); if (el >= 410 && (lit || el >= 1200)) { try { document.getAnimations().forEach(function (a) { var p = a.effect && a.effect.pseudoElement; if (p && /\(root\)/.test(p)) a.cancel(); }); d.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'linear', fill: 'forwards', pseudoElement: '::view-transition-old(root)' }); } catch (x) { /* the 1.4 s cap ends it */ } } else requestAnimationFrame(hold); }; requestAnimationFrame(hold); }, function () {}); t.finished.then(done, done); }); })();</script>
 <title>Verbatim, a project by Aviral Tripathi</title>
 <meta name="description" content="Verbatim: I ask my saved videos a question, and it takes me to the exact second. A tool I built and use myself.">
 <meta name="theme-color" content="#0B1428">
@@ -16,15 +17,15 @@
 <meta property="og:title" content="Verbatim, a project by Aviral Tripathi">
 <meta property="og:description" content="I ask my saved videos a question, and it takes me to the exact second. A tool I built and use myself.">
 <meta property="og:url" content="https://aviraltripathi.in/site/verbatim.html">
-<meta property="og:image" content="https://aviraltripathi.in/shared/og/og-verbatim.jpg?v=2">
+<meta property="og:image" content="https://aviraltripathi.in/shared/og/og-verbatim.jpg?v=3">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="The Verbatim page: a tool I built to ask my saved videos a question">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Verbatim, a project by Aviral Tripathi">
 <meta name="twitter:description" content="I ask my saved videos a question, and it takes me to the exact second. A tool I built and use myself.">
-<meta name="twitter:image" content="https://aviraltripathi.in/shared/og/og-verbatim.jpg?v=2">
-<script>document.documentElement.classList.add("js")</script>
+<meta name="twitter:image" content="https://aviraltripathi.in/shared/og/og-verbatim.jpg?v=3">
+<script>document.documentElement.classList.add("js");addEventListener("load",function(){var d=document.documentElement;if(!d.classList.contains("vb-ready"))d.classList.add("vb-fail")})</script>
 <link rel="preload" href="../fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../shared/system.css">
 <link rel="stylesheet" href="verbatim.css">
@@ -43,183 +44,276 @@
 </header>
 <main id="main">
 
-<!-- 1. First screen: name, his question, the one sentence, the status line, the film -->
-<section class="vb-top w" aria-labelledby="vb-name">
-  <div class="vb-intro">
-    <h1 id="vb-name" class="t-title">Verbatim</h1>
-    <p class="vb-q t-subhead">Saved hundreds of reels and cannot find the one you need?</p>
-    <p class="vb-one t-lead">I ask my saved videos a question, and it takes me to the exact <span class="nw">second.<a class="chip" href="#c1" aria-label="Source 1">1</a></span></p>
-    <p class="vb-status">I use it myself. It is not open to others yet. <a class="link ea-a" href="../index.html?request=verbatim#write">Ask for early access</a></p>
-  </div>
-  <figure class="vb-film">
-    <div class="film">
-      <video id="vb-video" width="1920" height="1080" playsinline preload="none" poster="verbatim-poster.webp" aria-label="The Verbatim film, 59 seconds, with music and no voice">
-        <source src="../shared/films/verbatim-540.mp4" type="video/mp4" media="(max-width: 700px)">
-        <source src="../shared/films/verbatim.mp4" type="video/mp4">
-        <track kind="captions" srclang="en" label="English" src="../shared/films/verbatim-captions.vtt">
-      </video>
-      <button class="film-play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4l8.4-5.2z"/></svg><span>Play the film, 59 seconds</span></button>
+<!-- 1. First screen: his question on the left, the wall of saved reels on the right running off the window's edge -->
+<section class="vb-hero" aria-labelledby="vb-name">
+  <div class="vb-intro w-l">
+    <div class="vb-head">
+      <h1 id="vb-name" class="vb-label">Verbatim</h1>
+      <p class="vb-q t-heading">Saved hundreds of reels and cannot find the one you need?</p>
+      <p class="vb-one t-lead">I ask my saved videos a question, and it takes me to the exact second.</p>
     </div>
-    <figcaption>
-      <span>With music, no voice. The film and every screen on this page use sample data.</span>
-      <span class="vb-credit">Film music: Sascha Ende, ende.app (CC BY 4.0)</span>
-    </figcaption>
-  </figure>
+  </div>
+
+  <div class="stage" id="stage" role="group" aria-label="A sketch of Verbatim with sample data">
+    <div class="st-top">
+      <p class="st-label">About 1,000 saved reels. Sample data.</p>
+      <p class="count" id="count" aria-hidden="true"><span id="count-n">0</span> of 1,000</p>
+      <button class="txt again" id="again" type="button" hidden>Start again</button>
+    </div>
+    <div class="field" id="field" aria-label="About 1,000 saved reels. Sample data.">
+      <img class="wall-still" src="verbatim-wall.webp" width="1440" height="1034" alt="A wall of about 1,000 upright tiles, one for each saved reel">
+      <canvas id="wall" aria-hidden="true"></canvas>
+      <div class="tip" id="tip" aria-hidden="true"></div>
+      <div class="pay" id="pay">
+        <div class="reel" id="reel" aria-hidden="true">
+          <svg class="scene" viewBox="0 0 180 320" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <defs>
+              <linearGradient id="sc-wall" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="320"><stop offset="0" stop-color="#27375C"/><stop offset="1" stop-color="#1A2643"/></linearGradient>
+              <linearGradient id="sc-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#19243D"/><stop offset="1" stop-color="#0D1526"/></linearGradient>
+              <radialGradient id="sc-glow" gradientUnits="userSpaceOnUse" cx="133" cy="70" r="108" gradientTransform="translate(133 70) scale(1 1.78) translate(-133 -70)"><stop offset="0" stop-color="#F4EDE0" stop-opacity=".3"/><stop offset="1" stop-color="#F4EDE0" stop-opacity="0"/></radialGradient>
+              <linearGradient id="sc-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4EDE0" stop-opacity=".16"/><stop offset="1" stop-color="#F4EDE0" stop-opacity=".03"/></linearGradient>
+              <linearGradient id="sc-pane" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F1E6"/><stop offset="1" stop-color="#DCC9A8"/></linearGradient>
+              <linearGradient id="sc-shaft" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4EDE0" stop-opacity=".2"/><stop offset="1" stop-color="#F4EDE0" stop-opacity="0"/></linearGradient>
+              <linearGradient id="sc-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1428" stop-opacity="0"/><stop offset="1" stop-color="#0B1428" stop-opacity=".78"/></linearGradient>
+            </defs>
+            <rect x="-200" y="-200" width="580" height="520" fill="url(#sc-wall)"/>
+            <rect x="-200" y="-200" width="580" height="520" fill="url(#sc-glow)"/>
+            <rect x="18" y="62" width="38" height="28" rx="1.5" fill="none" stroke="#F4EDE0" stroke-opacity=".24"/>
+            <rect x="24" y="68" width="26" height="16" fill="#F4EDE0" fill-opacity=".06"/>
+            <rect x="106" y="28" width="50" height="98" rx="2" fill="url(#sc-pane)"/>
+            <path d="M131 28v98M106 77h50" stroke="#24345A" stroke-width="3"/>
+            <rect x="102" y="125" width="58" height="4" rx="1" fill="#F4EDE0" fill-opacity=".34"/>
+            <rect x="-200" y="176" width="580" height="144" fill="url(#sc-floor)"/>
+            <rect x="-200" y="319.5" width="580" height="400" fill="#0D1526"/>
+            <path d="M-200 176.5h580" stroke="#F4EDE0" stroke-opacity=".09"/>
+            <path d="M106 126 L156 126 L112 262 L22 262 Z" fill="url(#sc-shaft)"/>
+            <path d="M58 214 L132 214 L112 262 L22 262 Z" fill="#F4EDE0" fill-opacity=".1"/>
+            <path d="M73 222 L92 222 L88 233 L67 233 Z M96 222 L115 222 L111 233 L91 233 Z" fill="#F4EDE0" fill-opacity=".07"/>
+            <ellipse cx="54" cy="217" rx="20" ry="2.6" fill="#05080F" fill-opacity=".35"/>
+            <ellipse cx="126" cy="217" rx="20" ry="2.6" fill="#05080F" fill-opacity=".35"/>
+            <ellipse cx="90" cy="217" rx="14" ry="2.4" fill="#05080F" fill-opacity=".4"/>
+            <g fill="#5A6A80"><rect x="36" y="140" width="6" height="76" rx="2"/><rect x="36" y="186" width="34" height="6" rx="2"/><rect x="38" y="192" width="3.5" height="24" rx="1"/><rect x="64" y="192" width="3.5" height="24" rx="1"/></g>
+            <g fill="#75695A"><rect x="138" y="140" width="6" height="76" rx="2"/><rect x="143" y="141" width="1.2" height="74" fill="#F4EDE0" fill-opacity=".35"/><rect x="110" y="186" width="34" height="6" rx="2"/><rect x="112.5" y="192" width="3.5" height="24" rx="1"/><rect x="138.5" y="192" width="3.5" height="24" rx="1"/></g>
+            <rect x="87.5" y="184" width="5" height="31" fill="#6E6455"/>
+            <ellipse cx="90" cy="215.5" rx="12" ry="2.4" fill="#5C5448"/>
+            <ellipse cx="90" cy="183" rx="25" ry="5" fill="#B9AC95"/>
+            <path d="M92 179.2 A25 5 0 0 1 115 183" stroke="#F4EDE0" stroke-opacity=".55" stroke-width="1.2" fill="none"/>
+            <rect x="79" y="173" width="6.5" height="8.5" rx="1.2" fill="#F4EDE0" fill-opacity=".92"/>
+            <rect x="95" y="174.5" width="5.5" height="7" rx="1.2" fill="#DCCFB7"/>
+            <rect x="150" y="198" width="14" height="18" rx="2" fill="#6B5D4E"/>
+            <ellipse cx="153" cy="190" rx="5" ry="9" fill="#5E7366" transform="rotate(-18 153 190)"/>
+            <ellipse cx="161" cy="189" rx="4.5" ry="8" fill="#6B8073" transform="rotate(20 161 189)"/>
+            <rect x="-200" y="214" width="580" height="106" fill="url(#sc-shade)"/>
+            <rect x="-200" y="319.5" width="580" height="400" fill="#0B1428" fill-opacity=".78"/>
+          </svg>
+          <p class="sub" id="sub"></p>
+          <span class="reel-p"><span class="reel-pf"></span></span>
+        </div>
+        <div class="clip" id="clip">
+          <p class="ans-a t-heading" id="ans">Ask what success looks like in the first 90 days.</p>
+          <div class="meta">
+            <p class="clip-k">Soft skills</p>
+            <p class="clip-t">3 lines to close any interview</p>
+            <div class="clip-bar" aria-hidden="true"><span class="clip-fill"></span><span class="clip-head"></span></div>
+            <p class="clip-time"><button class="replay" id="replay" type="button" aria-label="Play the line at 0:24 again"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.6v8.8l7-4.4z"/></svg><span id="clip-now">0:24</span></button><span class="of">of 0:48</span></p>
+            <p class="vh" id="line-sr"></p>
+          </div>
+        </div>
+      </div>
+      <p class="nope" id="nope">That is not in my library.</p>
+    </div>
+    <div class="asks">
+      <button class="ask on" id="ask1" type="button">How should I close an interview?</button>
+      <button class="ask" id="ask2" type="button">What salary should I ask for?</button>
+    </div>
+    <div class="say" id="say">
+      <p class="on" id="s-rest">Before an interview, I needed one reel out of about 1,000.</p>
+      <p id="s-ten">I scrolled through 50 or 60. Sometimes I still left without the answer.</p>
+      <p id="s-ans">An answer took about 14 seconds, the median in my test.</p>
+      <p id="s-no">When nothing I saved covers a question, it says so instead of guessing.</p>
+    </div>
+    <!-- with no script: the same two replies as plain text -->
+    <dl class="still-qa">
+      <div><dt>How should I close an interview?</dt><dd>Ask what success looks like in the first 90 days.</dd><dd class="q-s">3 lines to close any interview, 0:24 of 0:48</dd><dd class="q-s">…and before you leave, ask what success looks like in the first 90 days.</dd></div>
+      <div><dt>What salary should I ask for?</dt><dd>That is not in my library.</dd></div>
+    </dl>
+    <p class="vh" id="live" aria-live="polite"></p>
+    <p class="vh" id="wall-live" aria-live="polite"></p>
+  </div>
+  <!-- after the stage in reading order, so a phone's tab order follows the eye; on a wide screen it sits under the question -->
+  <p class="vb-status">I use it myself. It is not open to others yet. <a class="link ea-a" href="../index.html?request=verbatim#write">Ask for early access</a></p>
 </section>
 
-<!-- 2. The pile and the moment -->
-<section class="vb-pile w" id="pile" aria-labelledby="h-pile">
-  <div class="vb-why">
-    <h2 id="h-pile" class="t-heading">Before an interview, I needed one reel out of about <span class="nw">1,000<a class="chip" href="#c2" aria-label="Source 2">2</a></span></h2>
-    <p>It was the one about what to say at the end.</p>
-    <ol class="vb-steps">
-      <li>I saved reels and YouTube videos whenever they looked useful.</li>
-      <li>Later, I remembered a tip from one of them.</li>
-      <li>I opened my saved collection and scrolled through 50 or 60.</li>
-      <li>Sometimes I still left without the answer.</li>
-    </ol>
+<!-- 2. What changed, and the one test -->
+<section class="vb-story w rv" aria-labelledby="h-now">
+  <h2 id="h-now" class="t-title now">Now I ask instead of scrolling</h2>
+  <p class="limit t-lead">Each point in an answer links to where it was said. On some video sites the link cannot open at the second.</p>
+  <div class="test">
+    <div class="num">
+      <p class="t-display">29 of 30</p>
+      <p>I wrote 20 questions that asked for 30 details. It got 29 right. One run.</p>
+    </div>
+    <div class="num">
+      <p class="t-display">7 of 7</p>
+      <p>Seven of those details were not in my library. Each time, it said so.</p>
+    </div>
+    <a class="t-link" href="#tested">What I tested</a>
   </div>
+</section>
 
-  <div class="stage" id="stage" aria-label="A sketch of Verbatim with sample data">
-    <div class="field" id="field">
-      <canvas id="tiles" aria-hidden="true"></canvas>
-      <div class="sweep" aria-hidden="true"></div>
-      <div class="reel" id="reel" aria-hidden="true"><span class="reel-head"></span></div>
-      <div class="clip" id="clip" hidden>
-        <p class="clip-k">Soft skills</p>
-        <p class="clip-t">3 lines to close any interview</p>
-        <div class="clip-bar" aria-hidden="true"><span class="clip-fill"></span><span class="clip-head"></span></div>
-        <p class="clip-time"><span id="clip-now">0:24</span> of 0:48</p>
-        <p class="clip-line"><span>…and before you leave, ask what success looks like in the first 90 days.</span></p>
+<!-- 3. The film, with three places to start -->
+<section class="vb-film w rv" aria-label="The film">
+  <div class="film">
+    <video id="vb-video" width="1920" height="1080" playsinline preload="none" controls poster="verbatim-poster-reels.webp" aria-label="The Verbatim film, 59 seconds, with music and no voice">
+      <source src="../shared/films/verbatim-540.mp4" type="video/mp4" media="(max-width: 700px)">
+      <source src="../shared/films/verbatim.mp4" type="video/mp4">
+      <track kind="captions" srclang="en" label="English" src="../shared/films/verbatim-captions.vtt">
+    </video>
+    <button class="film-play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4l8.4-5.2z"/></svg><span>Play the film, 59 seconds</span></button>
+  </div>
+  <div class="film-under">
+    <p class="film-k">With music, no voice</p>
+    <div class="beats">
+      <a class="beat" href="../shared/films/verbatim.mp4#t=5.2" data-t="5.2"><span class="bd" aria-hidden="true"></span>Find the&nbsp;reel</a>
+      <a class="beat" href="../shared/films/verbatim.mp4#t=22.5" data-t="22.5"><span class="bd" aria-hidden="true"></span>Ask ten videos at&nbsp;once</a>
+      <a class="beat" href="../shared/films/verbatim.mp4#t=34.1" data-t="34.1"><span class="bd" aria-hidden="true"></span>The morning&nbsp;memo</a>
+    </div>
+    <p class="film-credit">Film music: Sascha Ende, ende.app (CC BY 4.0)</p>
+  </div>
+</section>
+
+<!-- 4. Ten videos, as an act: ask the ten at once -->
+<section class="vb-ten w" aria-labelledby="h-ten">
+  <div class="ten-head rv">
+    <h2 id="h-ten" class="t-heading">Learn a topic from videos I pick</h2>
+    <p class="t-lead lede">For a topic like the GMAT there can be a thousand videos, and about ten are worth watching.</p>
+  </div>
+  <div class="ten-act rv" id="ten">
+    <div class="ten-l">
+      <button class="ask on" id="ask-ten" type="button">What should I practise for pacing?</button>
+      <p class="ls-h">GMAT prep, 10 videos. Sample data.</p>
+      <ul class="ls">
+        <li><span class="n">1</span><span class="nm">GMAT lesson 1</span><span class="len">12:40</span></li>
+        <li><span class="n">2</span><span class="nm">GMAT lesson 2</span><span class="len">18:05</span></li>
+        <li data-hit><span class="n">3</span><span class="nm">GMAT lesson 3</span><span class="len">9:30</span></li>
+        <li><span class="n">4</span><span class="nm">GMAT lesson 4</span><span class="len">21:15</span></li>
+        <li><span class="n">5</span><span class="nm">GMAT lesson 5</span><span class="len">14:50</span></li>
+        <li><span class="n">6</span><span class="nm">GMAT lesson 6</span><span class="len">16:20</span></li>
+        <li data-hit><span class="n">7</span><span class="nm">GMAT lesson 7</span><span class="len">11:45</span></li>
+        <li><span class="n">8</span><span class="nm">GMAT lesson 8</span><span class="len">19:10</span></li>
+        <li><span class="n">9</span><span class="nm">GMAT lesson 9</span><span class="len">13:25</span></li>
+        <li><span class="n">10</span><span class="nm">GMAT lesson 10</span><span class="len">17:00</span></li>
+      </ul>
+    </div>
+    <div class="ten-r">
+      <div class="grow" id="ten-grow"><div>
+        <p class="ten-ans t-subhead" id="ten-ans">Try a timed set. Review the questions that ran long. <span class="cn">3</span> <span class="cn">7</span></p>
+      </div></div>
+      <div class="grow" id="today-grow"><div>
+        <div class="paper today" id="today" aria-label="Sample Learn card">
+          <p class="pp-k">Today</p>
+          <p class="pp-t">GMAT prep</p>
+          <button class="dupe" type="button" aria-label="Slide the two copies together again"><span class="r r1"></span><span class="r r2"></span><span class="r r3"></span><span class="r r4"></span></button>
+          <p class="pp-s">From 4 saved reels. Two are the same video, so it counts 3.</p>
+          <dl class="pp-dl">
+            <div><dt>Know first</dt><dd>How the test is scored</dd></div>
+            <div><dt>Done when</dt><dd>I can explain the scoring without notes</dd></div>
+          </dl>
+        </div>
+      </div></div>
+      <div class="ten-notes">
+        <p>I pick those ten myself and ask them all at once. I can also ask where they disagree and what none of them covers.</p>
+        <p>Each day it offers one thing to learn, with a condition for when it counts as done.</p>
       </div>
     </div>
-    <div class="askbar">
-      <p class="askq" id="askq" aria-label="Question">How should I close an interview?</p>
-      <button class="btn-ask" id="ask" type="button">Ask</button>
-    </div>
-    <div class="answer" id="answer" aria-live="polite"><p class="field-cap">1,000 tiles, one for each saved reel</p></div>
-    <div class="after">
-      <button class="btn-ask" id="ask2" type="button" hidden>Ask something I never saved</button>
-      <button class="btn-quiet" id="again" type="button" hidden>Start again</button>
-    </div>
-  </div>
-
-  <div class="vb-now">
-    <h3 class="t-subhead">Now I ask instead of scrolling</h3>
-    <p>It finds the line, shows where it came from, and opens the reel at that second. An answer took about 14 seconds, the median in my <span class="nw">test.<a class="chip" href="#c3" aria-label="Source 3">3</a></span></p>
-    <p class="vb-refuse" id="refuse">When nothing I saved covers a question, it says so instead of guessing. In my test it did that 7 times out of <span class="nw">7.<a class="chip" href="#c4" aria-label="Source 4">4</a></span></p>
+    <p class="ten-run">In one test, a one-hour lecture was ready to ask in 5 minutes.</p>
   </div>
 </section>
 
-<!-- 3. Two more ways -->
-<section class="vb-ways w" aria-labelledby="h-ways">
-  <h2 id="h-ways" class="t-heading">Two more ways I use it</h2>
-
-  <div class="way">
-    <div class="way-text">
-      <h3 class="t-subhead">Learn a topic from videos I pick</h3>
-      <p class="way-why">For a topic like the GMAT there can be a thousand videos, and about ten are worth watching. I pick those ten myself and ask them all at once, instead of watching each one end to end.</p>
-      <ul class="pts">
-        <li>They go into a notebook, and I can also ask where they disagree and what none of them covers.</li>
-        <li>Learn spots the same reel posted twice and pulls out the ideas and what to know first. Each day it offers one thing to learn, with a condition for when it counts as done.</li>
-        <li>A one-hour lecture was ready to ask in 5 <span class="nw">minutes.<a class="chip" href="#c5" aria-label="Source 5">5</a></span></li>
-      </ul>
-    </div>
-    <div class="paper today" id="today" aria-label="Sample Learn card">
-      <p class="pp-k">Today</p>
-      <p class="pp-t">GMAT prep</p>
-      <div class="dupe" aria-hidden="true"><span class="r r1"></span><span class="r r2"></span><span class="r r3"></span><span class="r r4"></span></div>
-      <p class="pp-s">From 4 saved reels. Two are the same video, so it counts 3.</p>
-      <dl class="pp-dl">
-        <div><dt>Know first</dt><dd>How the test is scored</dd></div>
-        <div><dt>Done when</dt><dd>I can explain the scoring without notes</dd></div>
-      </dl>
-    </div>
+<!-- 5. The shows: the memo arrives -->
+<section class="vb-shows w" aria-labelledby="h-shows">
+  <div class="sh-head rv">
+    <h2 id="h-shows" class="t-heading">Keep up with the shows I follow</h2>
+    <p class="t-lead lede">Banks, brokerages and the business podcasters all have their own shows, and I cannot go through a hundred sources every day.</p>
   </div>
-
-  <div class="way">
-    <div class="way-text">
-      <h3 class="t-subhead">Keep up with the shows I follow</h3>
-      <p class="way-why">Banks, brokerages and the business podcasters all have their own shows, and I cannot go through a hundred sources every day. I wanted the useful signals in a two- or three-page memo each morning.</p>
-      <p class="big"><span class="t-heading">331.5 hours</span> of new episodes in 30 days from the shows on my list. That is about 11 hours a <span class="nw">day.<a class="chip" href="#c6" aria-label="Source 6">6</a></span></p>
-      <ul class="pts">
-        <li>It writes out each new episode with its times and who is speaking, and leaves out the ads where it <span class="nw">can.<a class="chip" href="#c7" aria-label="Source 7">7</a></span></li>
-        <li>I save an instruction once. On a schedule it writes a memo from the new episodes, cites each point, and emails it to <span class="nw">me.<a class="chip" href="#c8" aria-label="Source 8">8</a></span></li>
-      </ul>
+  <div class="memo-act rv" id="memo-act">
+    <p class="ma-intro t-lead">I save an instruction once, and a memo on the new episodes arrives by email, with each point cited.</p>
+    <div class="instr">
+      <p class="instr-f"><span class="instr-k">Sample instruction</span><span class="instr-t">Flag changes in hiring and demand</span></p>
+      <button class="save" id="save" type="button">Save instruction</button>
     </div>
-    <div class="paper memo" aria-label="Sample memo">
-      <p class="pp-k">Instruction</p>
-      <p class="pp-t">Flag changes in hiring and demand</p>
-      <p class="pp-line">Hiring: two shows heard that sales hiring slowed this quarter. <span class="cite">A careers podcast, ep. 112</span> <span class="cite">A markets podcast, ep. 230</span></p>
+    <div class="paper memo" id="memo">
+      <p class="pp-k">Sample memo</p>
+      <p class="pp-t">My 7 a.m. memo</p>
+      <p class="pp-line">Hiring: two shows heard that sales hiring slowed this quarter.</p>
+      <p class="cites"><button class="cite" type="button" aria-expanded="false" aria-controls="ep" data-ep="Who is hiring in sales this quarter">A careers podcast, ep. 112</button><button class="cite" type="button" aria-expanded="false" aria-controls="ep" data-ep="Notes from a retail results season">A markets podcast, ep. 230</button></p>
+      <div class="ep-w"><p class="ep" id="ep"></p></div>
       <p class="pp-line">Demand: not covered in these episodes.</p>
       <span class="pp-rule" aria-hidden="true"></span><span class="pp-rule s" aria-hidden="true"></span>
     </div>
   </div>
-</section>
-
-<!-- 4. Proof -->
-<section class="vb-proof w" aria-labelledby="h-proof">
-  <h2 id="h-proof" class="t-heading">Does it get things right?</h2>
-  <div class="bigs">
-    <div class="bign"><p class="t-title">29 of 30</p><p>I wrote 20 questions that asked for 30 separate things. It got 29 <span class="nw">right.<a class="chip" href="#c9" aria-label="Source 9">9</a></span></p><p class="quiet">It was one run, so a gap of one means little.</p></div>
-    <div class="bign"><p class="t-title">7 of 7</p><p>Seven of those things were not in my library. Each time, it said <span class="nw">so.<a class="chip" href="#c4" aria-label="Source 4">4</a></span></p></div>
+  <p class="sh-more rv">I wanted the useful signals in a two- or three-page memo each morning.</p>
+  <div class="hrs rv">
+    <p class="t-display">331.5 hours</p>
+    <p>of new episodes in 30 days from the shows on my list. That is about 11 hours a day.</p>
   </div>
 </section>
 
-<!-- 5. Status -->
-<section class="vb-status-board w" aria-labelledby="h-status">
-  <h2 id="h-status" class="t-heading">What works, and what is next</h2>
-  <div class="board">
-    <div class="col">
-      <h3 class="t-lead">Works</h3>
-      <ul>
-        <li>Ask, with every point cited, and "not in my library" when that is <span class="nw">true.<a class="chip" href="#c4" aria-label="Source 4">4</a></span></li>
-        <li>Adding links, files and folders, and exporting the library.</li>
-        <li>Notebooks, Learn, and podcast memos on a schedule. The first automatic memo went out on 10 <span class="nw">December.<a class="chip" href="#c8" aria-label="Source 8">8</a></span></li>
-        <li>Videos with no captions, and reels that are only text over <span class="nw">music.<a class="chip" href="#c10" aria-label="Source 10">10</a></span></li>
-        <li>In part: my saved Instagram collections, and sending a set to Gemini Notebook.</li>
-      </ul>
-    </div>
-    <div class="col">
-      <h3 class="t-lead">Next</h3>
-      <ul>
-        <li>Opening it to others. There is no date yet.</li>
-      </ul>
-    </div>
-  </div>
-
-  <h3 class="t-subhead h-others">Others do parts of this</h3>
-  <dl class="others">
-    <div><dt>SavedThat</dt><dd>Searches inside saved videos and shows the matching second.</dd></div>
-    <div><dt>Gemini Notebook</dt><dd>Answers from the files and links you give it. Verbatim can send it a set.</dd></div>
-    <div><dt>Snipd</dt><dd>Gives podcast transcripts, summaries and search across shows.</dd></div>
-  </dl>
-  <p class="wanted">What I wanted was all of it in one library on my Mac: my saved reels, the videos I pick and the shows I follow, with a Learn queue and memos written to my instruction.</p>
+<!-- 6. The end -->
+<section class="vb-end w rv" aria-label="What I wanted">
+  <p class="wanted t-lead">What I wanted was all of it in one library on my Mac: my saved reels, the videos I pick and the shows I follow, with a Learn queue and memos written to my instruction.</p>
   <p class="privacy">My library stays on my Mac. A cloud AI model sees only the text it needs.</p>
+  <p class="end-cta"><a class="cta" href="../index.html?request=verbatim#write">Ask for early access</a></p>
   <p class="rights">All rights reserved. The code is private.</p>
 </section>
 
-<!-- 6. Sources -->
-<section class="vb-sources w" aria-label="Sources">
-  <details id="sources" open>
-    <summary><span class="t-lead">Where each claim comes from</span><span class="cnt">10 notes</span></summary>
-    <ol class="src">
-      <li id="c1">Each point in an answer links to where it was said. On some video sites the link cannot open at the second, and there I read the timed text in Verbatim. From my live checks.</li>
-      <li id="c2">About 1,000 is my own count of my saved reels. The 50 or 60 is how many I remember scrolling through. Both are from memory, not measured.</li>
-      <li id="c3">The median answer time in my test of 13 October 2026. Checks in September 2026 took 13 to 21 seconds.</li>
-      <li id="c4">Test of 13 October 2026. Seven parts of my questions asked for things not in the library. It said so all seven times.</li>
-      <li id="c5">One run with a one-hour lecture, September 2026: 300 seconds from start to ready to ask.</li>
-      <li id="c6">One check on 21 November 2026 of 69 of the 71 shows on my list: 797 episodes in 30 days. 331.5 divided by 30 is about 11.</li>
-      <li id="c7">Coverage and language quality vary.</li>
-      <li id="c8">The first automatic memo went out by email on 10 December 2026.</li>
-      <li id="c9">Test of 13 October 2026: 20 questions, 30 parts, 7 of them not in the library. One run, so one or two parts either way is noise.</li>
-      <li id="c10">Works in part: results depend on the language, the site, access and sound quality. From live runs.</li>
-    </ol>
+<!-- 7. Two sections that open on a press -->
+<section class="folds w rv" aria-label="More detail">
+  <details id="tested">
+    <summary><span class="t-lead">What I tested</span><span class="chev" aria-hidden="true"></span></summary>
+    <ul class="notes">
+      <li><span class="subj">The exact second:</span> each point in an answer links to where it was said. On some video sites the link cannot open at the second, and there I read the timed text in Verbatim. From my live checks.</li>
+      <li><span class="subj">About 1,000 reels, 50 or 60 scrolled:</span> the first is my own count of my saved reels, the second how many I remember scrolling through. Both are from memory, not measured.</li>
+      <li><span class="subj">Answer time:</span> about 14 seconds was the median in my test of 13 October 2026. Checks in September 2026 took 13 to 21 seconds.</li>
+      <li><span class="subj">29 of 30:</span> my test of 13 October 2026 had 20 questions asking for 30 details, 7 of them not in the library. One run, so one or two details either way is noise.</li>
+      <li><span class="subj">Not in my library:</span> in the same test, it said so for all seven details the library did not have.</li>
+      <li><span class="subj">A one-hour lecture:</span> one run in September 2026 took 300 seconds from start to ready to ask.</li>
+      <li><span class="subj">331.5 hours:</span> one check on 21 November 2026 of 69 of the 71 shows on my list found 797 episodes in 30 days. 331.5 divided by 30 is about 11.</li>
+      <li><span class="subj">Podcast transcripts:</span> coverage and language quality vary.</li>
+      <li><span class="subj">The morning memo:</span> the first automatic memo went out by email on 10 December 2026.</li>
+      <li><span class="subj">Videos with no captions:</span> this works in part. Results depend on the language, the site, access and sound quality. From live runs.</li>
+    </ul>
+  </details>
+  <details id="works">
+    <summary><span class="t-lead">What works today</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="board">
+      <div class="col">
+        <h3 class="vh">Works</h3>   <!-- the fold's own title already says "What works today" -->
+        <ul>
+          <li>Ask, with every point cited, and "not in my library" when that is true.</li>
+          <li>Adding links, files and folders, and exporting the library.</li>
+          <li>Notebooks, Learn, and podcast memos on a schedule. The first automatic memo went out on 10 December.</li>
+          <li>In part: videos with no captions, reels that are only text over music, my saved Instagram collections, and sending a set to Gemini Notebook.</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3 class="t-lead">Next</h3>
+        <ul>
+          <li>Opening it to others. There is no date yet.</li>
+        </ul>
+      </div>
+    </div>
+    <h3 class="t-lead h-others">Others do parts of this</h3>
+    <dl class="others">
+      <div><dt>SavedThat</dt><dd>Searches inside saved videos and shows the matching second.</dd></div>
+      <div><dt>Gemini Notebook</dt><dd>Answers from the files and links you give it. Verbatim can send it a set.</dd></div>
+      <div><dt>Snipd</dt><dd>Gives podcast transcripts, summaries and search across shows.</dd></div>
+    </dl>
   </details>
 </section>
 
-<!-- 7. Next project -->
-<nav class="vb-next w" aria-label="Next project">
+<!-- 8. Next project -->
+<nav class="vb-next w rv" aria-label="Next project">
   <p class="t-subhead">The work is on your computer, but you are away from it?</p>
   <p><a class="link next-a" href="agentos.html">Next: AgentOS</a></p>
   <p><a class="link" href="tools.html">All projects</a></p>

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>/* m64-head */(function () { var d = document.documentElement, f = '', q, still = matchMedia('(prefers-reduced-motion: reduce)').matches; try { f = localStorage.getItem('m64') || ''; } catch (x) { /* storage off */ } q = /[?&]m64=(io|st|off)\b/.exec(location.search); if (q) f = q[1]; if (!still && f !== 'off') d.classList.add(f !== 'io' && window.CSS && CSS.supports && CSS.supports('animation-timeline: view()') ? 'm64-st' : 'm64-io'); try { if (document.referrer && new URL(document.referrer).origin === location.origin) d.classList.add('nav-in'); } catch (x) { /* no referrer */ } try { var nv = performance.getEntriesByType('navigation')[0]; if (nv && nv.type === 'back_forward') d.classList.add('m64-return'); } catch (x) { /* old engine */ } addEventListener('pageshow', function (e) { if (e.persisted) d.classList.add('m64-return'); }); var sol = function () { if (scrollY > 24) { d.classList.add('scrolled', 'bar-solid'); if (document.body) document.body.classList.add('scrolled'); } }; addEventListener('pagereveal', sol); addEventListener('scroll', sol, { once: true, passive: true }); try { var sk = 'm64-sc:' + location.pathname; if (d.classList.contains('m64-return') && sessionStorage.getItem(sk) === '1') d.classList.add('scrolled', 'bar-solid'); addEventListener('pagehide', function () { try { sessionStorage.setItem(sk, scrollY > 24 ? '1' : '0'); } catch (x) { /* storage off */ } }); } catch (x) { /* storage off */ } var c = function (p) { return String(p).replace(/index\.html$/, ''); }; addEventListener('pagereveal', function (e) { var t = e.viewTransition, n = null; if (!t) return; try { n = JSON.parse(sessionStorage.getItem('m64-vt')); sessionStorage.removeItem('m64-vt'); } catch (x) { /* storage off */ } if (n && (Date.now() - n.t > 6000 || c(n.to) !== c(location.pathname))) n = null; if (still) { t.skipTransition(); return; } if (!n) return;   /* the old page named nothing (no motion script there): the CSS-only page change runs */ var act = window.navigation && navigation.activation, back = n ? n.kind === 'back' : !!(act && act.navigationType === 'traverse'); var phone = innerWidth < 760, b = document.body, cls = ['m64-vt', back ? 'm64-back' : 'm64-fwd']; if (phone && !back && b && b.hasAttribute('data-paper')) cls.push('m64-paper'); if (phone && back && n && n.paper) cls.push('m64-unpaper'); cls.forEach(function (k) { d.classList.add(k); }); var named = [], nm = function (el, v) { if (el) { el.style.viewTransitionName = v; named.push(el); } }; nm(document.querySelector('header.bar'), 'm64-bar'); nm(document.querySelector('main'), 'm64-in'); nm(document.querySelector('footer.site-foot'), 'm64-in-f'); if (n && n.word && !back) { var h = document.querySelector('main h1'), w = function (s) { return String(s).replace(/\s+/g, ' ').trim().toLowerCase(); }; if (h && w(h.textContent) === n.word) { var r = h.getBoundingClientRect(); if (r.width > 8 && r.bottom > 0 && r.top < innerHeight) nm(h, 'm64-hand'); } } var done = function () { cls.forEach(function (k) { d.classList.remove(k); }); named.forEach(function (el) { el.style.viewTransitionName = ''; }); }; t.ready.then(function () { var t0 = performance.now(), hold = function () { var el = performance.now() - t0, lit = document.querySelector('#light.on'); if (el >= 410 && (lit || el >= 1200)) { try { document.getAnimations().forEach(function (a) { var p = a.effect && a.effect.pseudoElement; if (p && /\(root\)/.test(p)) a.cancel(); }); d.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'linear', fill: 'forwards', pseudoElement: '::view-transition-old(root)' }); } catch (x) { /* the 1.4 s cap ends it */ } } else requestAnimationFrame(hold); }; requestAnimationFrame(hold); }, function () {}); t.finished.then(done, done); }); })();</script>
 <title>AgentOS, a project by Aviral Tripathi</title>
 <meta name="description" content="AgentOS: I send my Mac a task by message or voice. It does the work, and it asks me only when it matters. A tool I built and use every day.">
 <meta name="theme-color" content="#0B1428">
@@ -16,15 +17,15 @@
 <meta property="og:title" content="AgentOS, a project by Aviral Tripathi">
 <meta property="og:description" content="I send my Mac a task by message or voice. It does the work, and it asks me only when it matters.">
 <meta property="og:url" content="https://aviraltripathi.in/site/agentos.html">
-<meta property="og:image" content="https://aviraltripathi.in/shared/og/og-agentos.jpg?v=2">
+<meta property="og:image" content="https://aviraltripathi.in/shared/og/og-agentos.jpg?v=3">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="The AgentOS page: a phone and a Mac, and a task passed between them">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AgentOS, a project by Aviral Tripathi">
 <meta name="twitter:description" content="I send my Mac a task by message or voice. It does the work, and it asks me only when it matters.">
-<meta name="twitter:image" content="https://aviraltripathi.in/shared/og/og-agentos.jpg?v=2">
-<script>document.documentElement.classList.add("js")</script>
+<meta name="twitter:image" content="https://aviraltripathi.in/shared/og/og-agentos.jpg?v=3">
+<script>document.documentElement.classList.add("js");addEventListener("load",function(){var d=document.documentElement;if(!d.classList.contains("ag-ready"))d.classList.add("ag-fail")})</script>
 <link rel="preload" href="../fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../shared/system.css">
 <link rel="stylesheet" href="agentos.css">
@@ -42,225 +43,222 @@
   </div>
 </header>
 <main id="main">
-
-<!-- 1. First screen: name, the question, the one sentence, the status line, the film -->
-<section class="ag-top ag-w" aria-labelledby="ag-name">
-  <div class="ag-intro">
-    <h1 id="ag-name" class="t-title">AgentOS</h1>
-    <p class="ag-q t-subhead">The work is on your computer, but you are away from it?</p>
+<!-- 1. First screen: the question, then the stage: my phone at the far left, my Mac at the far right, empty distance between -->
+<section class="ag-hero" aria-labelledby="ag-name">
+  <div class="ag-head">
+    <h1 id="ag-name" class="ag-label">AgentOS</h1>
+    <p class="ag-q t-heading">The work is on your computer, but you are away from it?</p>
     <p class="ag-one t-lead">I send my Mac a task by message or voice. It does the work, and it asks me only when it matters.</p>
-    <p class="ag-status">I use it myself every day. It is not open to others yet. <a class="link ea-a" href="../index.html?request=agentos#write">Ask for early access</a></p>
   </div>
-  <figure class="ag-film">
-    <div class="ag-frame">
-      <video id="ag-video" width="1920" height="1080" playsinline preload="none" poster="agentos-poster.webp" aria-label="The AgentOS film, 59 seconds, with music and no voice">
-        <source src="../shared/films/agentos-540.mp4" type="video/mp4" media="(max-width: 700px)">
-        <source src="../shared/films/agentos.mp4" type="video/mp4">
-        <track kind="captions" srclang="en" label="English" src="../shared/films/agentos-captions.vtt">
-      </video>
-      <button class="ag-play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4l8.4-5.2z"/></svg><span>Play the film, 59 seconds</span></button>
+
+  <div class="stage" id="stage" role="group" aria-label="A drawing of AgentOS with sample data">
+    <p class="st-label" id="st-label">Sample data. The phone steps here are drawn. I am still testing sending from my own phone.</p>
+
+    <!-- my phone, away -->
+    <div class="ph-w" id="ph-w">
+      <p class="ph-lab">Me, away</p>
+      <div class="phone" id="phone">
+        <div class="ph-top"><p class="ph-app">My Mac</p><p class="ph-st" id="ph-st" aria-hidden="true"></p></div>
+        <ol class="thread" id="thread" aria-label="Messages"></ol>
+        <div class="compose" id="compose" tabindex="-1" aria-label="Message to send">
+          <div class="cmp" id="cmp">
+            <p class="cmp-t" id="cmp-t">Pull four quarters of revenue for Apple.</p>
+            <button class="send" id="send" type="button">Send</button>
+          </div>
+          <div class="pill" id="pill" role="group" aria-label="Reply with a number" hidden>
+            <button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button>
+          </div>
+          <button class="finish" id="finish" type="button" hidden>Let it finish</button>
+        </div>
+      </div>
     </div>
-    <figcaption>
-      <span>With music, no voice. The film and every screen on this page use sample data.</span>
-      <span class="ag-credit">Film music: Sascha Ende, ende.app (CC BY 4.0)</span>
-    </figcaption>
-  </figure>
+
+    <!-- the distance between them; one small dot crosses it once per message -->
+    <div class="gap" id="gap" aria-hidden="true"><span class="dot" id="dot"></span></div>
+
+    <!-- the Mac: after the phone in the reading order, so Send comes before the switch on the keyboard -->
+    <div class="mac-w" id="mac-w">
+      <div class="mac on" id="mac" data-act="none">
+        <div class="mac-bar">
+          <p class="mac-id"><span class="mac-lab" id="mac-lab">My Mac</span><span class="mac-st2" id="mac-st2" aria-hidden="true"></span></p>
+          <button class="sw" id="sw" type="button" role="switch" aria-checked="true"><span class="sw-t" aria-hidden="true"><span class="sw-k"></span></span><span class="sw-l" id="sw-l">Switch the Mac off</span></button>
+        </div>
+        <div class="screen" id="screen">
+          <div class="scr" id="scr" role="region" aria-label="Mac screen">
+            <div class="desk" aria-hidden="true">
+              <svg class="desk-l" viewBox="0 0 600 300" preserveAspectRatio="xMidYMin slice" focusable="false">
+                <rect width="600" height="300" fill="#F1E9DB"/>
+                <path d="M0 214 C 120 170 230 236 350 200 S 520 150 600 176 V300 H0Z" fill="#E2D9C8"/>
+                <path d="M0 252 C 150 222 260 270 400 240 S 540 214 600 230 V300 H0Z" fill="#C9CDD5"/>
+                <rect width="600" height="14" fill="#14213D" fill-opacity=".07"/>
+                <rect x="12" y="5" width="9" height="4" rx="2" fill="#14213D" fill-opacity=".3"/><rect x="30" y="5" width="22" height="4" rx="2" fill="#14213D" fill-opacity=".18"/><rect x="60" y="5" width="18" height="4" rx="2" fill="#14213D" fill-opacity=".18"/><rect x="556" y="5" width="32" height="4" rx="2" fill="#14213D" fill-opacity=".18"/>
+                <g transform="translate(70 52)"><rect width="228" height="132" rx="7" fill="#FBF7F0" stroke="#14213D" stroke-opacity=".14"/><path d="M0 7a7 7 0 0 1 7-7h214a7 7 0 0 1 7 7v13H0z" fill="#14213D" fill-opacity=".06"/><circle cx="12" cy="10" r="3" fill="#14213D" fill-opacity=".22"/><circle cx="22" cy="10" r="3" fill="#14213D" fill-opacity=".22"/><circle cx="32" cy="10" r="3" fill="#14213D" fill-opacity=".22"/><rect x="16" y="36" width="120" height="5" rx="2.5" fill="#14213D" fill-opacity=".16"/><rect x="16" y="52" width="176" height="5" rx="2.5" fill="#14213D" fill-opacity=".1"/><rect x="16" y="66" width="150" height="5" rx="2.5" fill="#14213D" fill-opacity=".1"/><rect x="16" y="80" width="164" height="5" rx="2.5" fill="#14213D" fill-opacity=".1"/></g>
+                <g fill="#FBF7F0" stroke="#14213D" stroke-opacity=".28" stroke-width="1.2"><path d="M532 40h18l8 8v24h-26z"/><path d="M532 96h18l8 8v24h-26z"/></g>
+                <path d="M528 154h12l4 4h18v24h-34z" fill="#8F9BB2"/>
+              </svg>
+              <svg class="desk-s" viewBox="0 0 260 100" preserveAspectRatio="xMidYMid slice" focusable="false">
+                <rect width="260" height="100" fill="#F1E9DB"/>
+                <path d="M0 66 C 60 52 110 76 170 62 S 235 54 260 58 V100 H0Z" fill="#E2D9C8"/>
+                <path d="M0 84 C 66 73 124 92 190 80 S 240 75 260 78 V100 H0Z" fill="#C9CDD5"/>
+                <rect width="260" height="14" fill="#14213D" fill-opacity=".07"/>
+                <g transform="translate(26 30)"><rect width="92" height="34" rx="4" fill="#FBF7F0" stroke="#14213D" stroke-opacity=".14"/><path d="M0 4a4 4 0 0 1 4-4h84a4 4 0 0 1 4 4v5H0z" fill="#14213D" fill-opacity=".06"/><rect x="8" y="16" width="48" height="3" rx="1.5" fill="#14213D" fill-opacity=".16"/><rect x="8" y="24" width="66" height="3" rx="1.5" fill="#14213D" fill-opacity=".1"/></g>
+                <path d="M210 26h10l5 5v14h-15z" fill="#FBF7F0" stroke="#14213D" stroke-opacity=".3" stroke-width="1.2"/>
+                <path d="M208 52h8l3 3h11v13h-22z" fill="#8F9BB2"/>
+              </svg>
+              <svg class="desk-d" viewBox="-1 -1 178 30" focusable="false"><rect width="176" height="28" rx="9" fill="#FBF7F0" fill-opacity=".7" stroke="#14213D" stroke-opacity=".12"/><rect x="12" y="6" width="16" height="16" rx="4" fill="#2C3C60" fill-opacity=".7"/><rect x="38" y="6" width="16" height="16" rx="4" fill="#8F9BB2"/><rect x="64" y="6" width="16" height="16" rx="4" fill="#C8B79C"/><rect x="90" y="6" width="16" height="16" rx="4" fill="#B5BDCB"/><rect x="116" y="6" width="16" height="16" rx="4" fill="#DCCFB9"/><rect x="148" y="6" width="16" height="16" rx="4" fill="#14213D" fill-opacity=".12"/></svg>
+            </div>
+            <div class="view" id="v-apple" data-v="apple" hidden>
+              <div class="v-top"><p class="v-title">Four quarters of revenue for Apple</p></div>
+              <p class="v-cap">Apple, revenue by quarter, fiscal 2025 (US$ billions)</p>
+              <table class="rev">
+                <thead><tr><th scope="col">Quarter</th><th scope="col">Revenue</th><th scope="col">Source</th></tr></thead>
+                <tbody>
+                  <tr data-q="1"><th scope="row">Q1</th><td><span class="val">124.3</span></td><td><span class="src">Results, 30 Jan 2025</span></td></tr>
+                  <tr data-q="2"><th scope="row">Q2</th><td><span class="val">95.4</span></td><td><span class="src">Results, 1 May 2025</span></td></tr>
+                  <tr data-q="3"><th scope="row">Q3</th><td><span class="cell"><span class="miss">Missing</span><span class="val">94.0</span></span></td><td><span class="src">Results, 31 Jul 2025</span></td></tr>
+                  <tr data-q="4"><th scope="row">Q4</th><td><span class="val">102.5</span></td><td><span class="src">Results, 30 Oct 2025</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="view" id="v-files" data-v="files" hidden>
+              <div class="v-top"><p class="v-title">Big files</p></div>
+              <ol class="files">
+                <li data-f="1"><span class="fn">1</span><span class="fname">old-export.zip</span><span class="fsz">2.1 GB</span><span class="ftag"></span></li>
+                <li data-f="2"><span class="fn">2</span><span class="fname">screen-recording.mov</span><span class="fsz">1.4 GB</span><span class="ftag"></span></li>
+                <li data-f="3"><span class="fn">3</span><span class="fname">installer-copy.dmg</span><span class="fsz">0.9 GB</span><span class="ftag"></span></li>
+              </ol>
+            </div>
+            <div class="view" id="v-fri" data-v="friday" hidden>
+              <div class="v-top"><p class="v-title">Friday</p></div>
+              <ul class="fri">
+                <li data-i="1">Send the draft for printing</li>
+                <li data-i="2">Renew passport</li>
+              </ul>
+            </div>
+            <p class="v-st" id="mac-st" aria-hidden="true"></p>
+          </div>
+          <p class="readout" id="readout" aria-hidden="true"></p>
+        </div>
+      </div>
+    </div>
+
+    <button class="txt again" id="again" type="button" hidden>Start again</button>
+
+    <img class="still" src="agentos-still.webp" width="1248" height="432" alt="My Mac switched off and dark. On my phone, one message: Waiting for the Mac. I will carry on when it is back.">
+
+    <!-- his line under the stage: one at a time, and it changes with what the visitor did -->
+    <div class="say" id="say">
+      <div class="on" data-k="rest"><p>Making a revenue table from four quarterly reports took five steps.</p></div>
+      <div data-k="whatif"><p>What if my Mac is off?</p></div>
+      <div data-k="waits"><p>It waits, and it tells me once.</p></div>
+      <div data-k="test"><p>In my test the Mac was off for 21.5 minutes. It sent one message. After the Mac came back, it picked the task up again by itself.</p><p class="lim">This was one test. Another run could take more or less time.</p></div>
+      <div data-k="checked"><p>About 9.5 minutes for a checked research table of 5 rows and 6 columns, in one measured run. The check found 4 gaps, and they were fixed.</p><p class="lim">The Apple table here is an example from the film, not that run.</p><p class="srcs"><a href="https://www.apple.com/newsroom/2025/01/apple-reports-first-quarter-results/" target="_blank" rel="noopener">Results, 30 Jan 2025</a> <a href="https://www.apple.com/newsroom/2025/05/apple-reports-second-quarter-results/" target="_blank" rel="noopener">Results, 1 May 2025</a> <a href="https://www.apple.com/newsroom/2025/07/apple-reports-third-quarter-results/" target="_blank" rel="noopener">Results, 31 Jul 2025</a> <a href="https://www.apple.com/newsroom/2025/10/apple-reports-fourth-quarter-results/" target="_blank" rel="noopener">Results, 30 Oct 2025</a></p></div>
+      <div data-k="ask"><p>Risky requests wait for my yes. In my tests, three kinds of risky request each paused, twice.</p></div>
+      <div data-k="moved"><p>It found three big files and moved only the one I picked. A check confirmed the other two were untouched.</p><p class="lim">Saying yes from my phone is not tested yet.</p></div>
+      <div data-k="small"><p>10 of 10 everyday Mac actions ran in my tests with no question back.</p><p class="lim">Controlled tests on my Mac, not yet from my own phone.</p></div>
+    </div>
+
+    <!-- with no script: the three tasks as plain text -->
+    <dl class="still-qa">
+      <div><dt>Pull four quarters of revenue for Apple.</dt><dd>Waiting for the Mac. I will carry on when it is back.</dd><dd>Q3 revenue was missing. I found it in Apple’s results of 31 Jul 2025 and added the source.</dd><dd>Done. Four quarters of revenue, each with its source.</dd></div>
+      <div><dt>Voice note, 0:04. Find big files I could move to Trash.</dt><dd>Looking for big files you could move to Trash.</dd><dd>Which one should I move? Reply with its number.</dd><dd>One file moved to Trash.</dd></div>
+      <div><dt>Add “renew passport” to my Friday to-do list.</dt><dd>Added to Friday.</dd></div>
+    </dl>
+    <p class="vh" id="live" aria-live="polite"></p>
+  </div>
+
+  <p class="ag-status"><span class="nw">I use it myself every day.</span> <span class="nw">It is not open to others yet.</span> <a class="link ea-a" href="../index.html?request=agentos#write">Ask for early access</a></p>
 </section>
 
-<!-- 2. One task, from me away to my Mac -->
-<div class="ag-journey ag-w" id="journey">
-  <p class="ag-rule">The rule I gave it: “Do not ever tell me to do things which you can do for yourself.”</p>
-
-  <!-- Sent -->
-  <section class="ag-row" id="sent" aria-labelledby="h-sent">
-    <div class="ag-txt">
-      <h2 id="h-sent" class="t-heading">What used to need me at my desk</h2>
-      <p class="ag-sub">Making a revenue table from four quarterly reports took five steps.</p>
-      <ol class="ag-steps">
-        <li>Wait until I am back at the Mac.</li>
-        <li>Open the report for each quarter.</li>
-        <li>Find the same number in each one.</li>
-        <li>Make a table and note where each number came from.</li>
-        <li>Fill anything missing by hand.</li>
-      </ol>
-    </div>
-    <div class="ag-lanes" aria-label="The same task now">
-      <div class="ag-lane ag-away"><p class="ag-lab">Me, away</p>
-        <p class="ag-bub ag-me">Pull four quarters of revenue for Apple.</p>
-        <p class="ag-meta">One message, from my phone</p></div>
-      <div class="ag-sp"><p class="ag-spl">Sent</p><span class="ag-dot" aria-hidden="true"></span></div>
-      <div class="ag-lane ag-mac"><p class="ag-lab">My Mac</p>
-        <div class="ag-paper ag-brief"><p class="ag-ph">Brief ready on my Mac</p><p>4 quarters of revenue, with sources</p></div></div>
-    </div>
-  </section>
-
-  <!-- Done -->
-  <section class="ag-row" id="done" aria-labelledby="h-done">
-    <div class="ag-txt">
-      <h2 id="h-done" class="t-heading">Small things just happen</h2>
-      <p class="ag-big"><span class="t-title">10 of 10</span><span class="ag-big-l">everyday Mac actions ran in my tests with no question back.</span></p>
-      <p class="ag-quiet">Controlled tests on my Mac, not yet from my own phone.</p>
-    </div>
-    <div class="ag-lanes" aria-label="A small task">
-      <div class="ag-lane ag-away"><p class="ag-lab">Me, away</p>
-        <p class="ag-bub ag-me">Add “renew passport” to my Friday to-do list.</p>
-        <p class="ag-bub ag-it">Added to Friday.</p></div>
-      <div class="ag-sp"><p class="ag-spl">Done</p><span class="ag-dot" aria-hidden="true"></span></div>
-      <div class="ag-lane ag-mac"><p class="ag-lab">My Mac, in Life-OS</p>
-        <div class="ag-paper"><p class="ag-ph">Friday</p><ul class="ag-list"><li>Send the draft for printing</li><li>Renew passport</li></ul></div></div>
-    </div>
-  </section>
-
-  <!-- Asking me -->
-  <section class="ag-row" id="ask" aria-labelledby="h-ask">
-    <div class="ag-txt">
-      <h2 id="h-ask" class="t-heading">It asks when it matters</h2>
-      <ul class="ag-pts">
-        <li>It found three big files and moved only the one I picked. A check confirmed the other two were untouched.</li>
-        <li>Risky requests wait for my yes. In my tests, three kinds of risky request each paused, twice.</li>
-      </ul>
-      <p class="ag-quiet">Saying yes from my phone is not tested yet.</p>
-    </div>
-    <div class="ag-lanes" aria-label="A vague request narrowed to a choice">
-      <div class="ag-lane ag-away"><p class="ag-lab">Me, away</p>
-        <p class="ag-bub ag-me"><span class="ag-vn">Voice note, 0:04</span>Find big files I could move to Trash.</p>
-        <p class="ag-bub ag-it">Which one should I move? Reply with its number.</p>
-        <p class="ag-bub ag-me ag-short">1</p></div>
-      <div class="ag-sp"><p class="ag-spl">Asking me</p><span class="ag-dot" aria-hidden="true"></span></div>
-      <div class="ag-lane ag-mac"><p class="ag-lab">My Mac</p>
-        <div class="ag-paper ag-files" id="ag-files"><p class="ag-ph">Big files</p>
-          <ol>
-            <li class="ag-pick"><span class="ag-n">1</span><span class="ag-fn">old-export.zip</span><span class="ag-sz">2.1 GB</span><span class="ag-moved">Moved to Trash</span></li>
-            <li><span class="ag-n">2</span><span class="ag-fn">screen-recording.mov</span><span class="ag-sz">1.4 GB</span></li>
-            <li><span class="ag-n">3</span><span class="ag-fn">installer-copy.dmg</span><span class="ag-sz">0.9 GB</span></li>
-          </ol>
-        </div></div>
-    </div>
-  </section>
-
-  <!-- Long work, checked -->
-  <section class="ag-row" id="plan" aria-labelledby="h-plan">
-    <div class="ag-txt">
-      <h2 id="h-plan" class="t-heading">Long work comes back checked</h2>
-      <p class="ag-big ag-big2"><span class="t-heading">About 9.5 minutes</span><span class="ag-big-l">for a checked research table of 5 rows and 6 columns, in one measured run. The check found 4 gaps, and they were fixed.</span></p>
-      <p class="ag-quiet ag-exnote">The Apple table here is an example from the film, not that run.</p>
-      <p class="ag-p">Small apps too. It builds them on my Mac, tells me how it is going, and I can steer it.</p>
-    </div>
-    <div class="ag-lanes" aria-label="The check finds a gap">
-      <div class="ag-lane ag-away"><p class="ag-lab">Me, away</p>
-        <p class="ag-bub ag-it">Q3 revenue was missing. I found it in Apple’s results of 31 Jul 2025 and added the source.</p></div>
-      <div class="ag-sp"><p class="ag-spl">Working</p><span class="ag-dot" aria-hidden="true"></span></div>
-      <div class="ag-lane ag-mac"><p class="ag-lab">My Mac, an example from the film</p>
-        <div class="ag-paper ag-tbl" id="ag-tbl">
-          <p class="ag-ph">Apple, revenue by quarter, fiscal 2025 (US$ billions)</p>
-          <table>
-            <thead><tr><th scope="col">Quarter</th><th scope="col">Revenue</th><th scope="col">Source</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Q1</th><td>124.3</td><td><a class="ag-src" href="https://www.apple.com/newsroom/2025/01/apple-reports-first-quarter-results/" target="_blank" rel="noopener">Results, 30 Jan 2025</a></td></tr>
-              <tr><th scope="row">Q2</th><td>95.4</td><td><a class="ag-src" href="https://www.apple.com/newsroom/2025/05/apple-reports-second-quarter-results/" target="_blank" rel="noopener">Results, 1 May 2025</a></td></tr>
-              <tr class="ag-gap"><th scope="row">Q3</th><td><span class="ag-cell"><span class="ag-miss">Missing</span><span class="ag-fill">94.0</span></span></td><td><span class="ag-fill"><a class="ag-src" href="https://www.apple.com/newsroom/2025/07/apple-reports-third-quarter-results/" target="_blank" rel="noopener">Results, 31 Jul 2025</a></span></td></tr>
-              <tr><th scope="row">Q4</th><td>102.5</td><td><a class="ag-src" href="https://www.apple.com/newsroom/2025/10/apple-reports-fourth-quarter-results/" target="_blank" rel="noopener">Results, 30 Oct 2025</a></td></tr>
-            </tbody>
-          </table>
-        </div></div>
-    </div>
-  </section>
-
-  <!-- The moment: Waiting for the Mac -->
-  <section class="ag-row ag-moment" id="moment" aria-labelledby="h-moment">
-    <div class="ag-txt">
-      <h2 id="h-moment" class="t-heading">What if my Mac is off?</h2>
-      <p class="ag-sub">It waits, and it tells me once.</p>
-      <button class="ag-switch" id="ag-sw" type="button" aria-controls="ag-stage">Switch the Mac off</button>
-      <div class="ag-result" id="ag-result">
-        <p class="ag-p ag-res1">In my test the Mac was off for 21.5 minutes. It sent one message. After the Mac came back, it picked the task up again by itself.</p>
-        <p class="ag-quiet">This was one test. Another run could take more or less time.</p>
-      </div>
-      <p class="ag-vh" id="ag-live" role="status" aria-live="polite"></p>
-    </div>
-    <div class="ag-stage" id="ag-stage" data-f="0">
-      <div class="ag-lanes">
-        <div class="ag-lane ag-away"><p class="ag-lab">Me, away</p>
-          <p class="ag-bub ag-it ag-m1">Waiting for the Mac. I will carry on when it is back.</p>
-          <p class="ag-meta ag-m1c">Messages while waiting: 1</p>
-          <p class="ag-bub ag-it ag-m2">Done. Four quarters of revenue, each with its source.</p></div>
-        <div class="ag-sp"><p class="ag-spl" id="ag-spst">Working</p><span class="ag-dot" aria-hidden="true"></span></div>
-        <div class="ag-lane ag-mac"><p class="ag-lab" id="ag-maclab">My Mac</p>
-          <div class="ag-paper ag-task"><p class="ag-tk">Four quarters of revenue for Apple</p></div></div>
-      </div>
-      <p class="ag-read" aria-hidden="true"><span class="ag-clock" id="ag-clk"></span></p>
-      <div class="ag-tbar" aria-hidden="true">
-        <div class="ag-track"><span class="ag-seg ag-s-on"></span><span class="ag-seg ag-s-off"></span><span class="ag-seg ag-s-pick"></span><span class="ag-seg ag-s-fin"></span></div>
-        <div class="ag-tlabs"><span class="ag-tl-off">Mac off, 21.5 min</span><span class="ag-tl-pick">Picked up again</span></div>
-      </div>
-      <p class="ag-tnote" aria-hidden="true">The bar shows the time I measured: 21.5 minutes off.</p>
-    </div>
-  </section>
-</div>
-
-<!-- 3. Proof -->
-<section class="ag-proof ag-w" id="proof" aria-labelledby="h-proof">
-  <h2 id="h-proof" class="t-heading">What I measured</h2>
-  <div class="ag-proof-g">
-    <table class="ag-checks">
-      <thead><tr><th scope="col">What</th><th scope="col">Result</th><th scope="col">How it was tested</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Mac switched off mid-task</th><td>Off for 21.5 minutes, one message while waiting, and the task picked up again after it came back</td><td>One controlled test</td></tr>
-        <tr><th scope="row">Risky requests</th><td>Three kinds each paused, twice</td><td>Six test runs</td></tr>
-        <tr><th scope="row">Saying “I can’t”, with a reason and a next step</th><td>6 of 6</td><td>Six tests</td></tr>
-        <tr><th scope="row">Small coding jobs</th><td>9 app tests passing, then 12 after I steered it. A second job: 15 tests, about 4 minutes.</td><td>Two jobs</td></tr>
-        <tr><th scope="row">Going back to old work</th><td>Picked it up where it left off, both times</td><td>Two runs, after a simulated gap</td></tr>
-      </tbody>
-    </table>
-    <p class="ag-not">These are small tests.</p>
+<!-- 2. The film, with three places to start -->
+<section class="ag-film w" aria-labelledby="h-film">
+  <h2 id="h-film" class="t-heading film-h">Call soon. Away from my Mac.</h2>
+  <div class="film">
+    <video id="ag-video" width="1920" height="1080" playsinline preload="none" controls poster="agentos-poster-gap.webp" aria-label="The AgentOS film, 59 seconds, with music and no voice">
+      <source src="../shared/films/agentos-540.mp4" type="video/mp4" media="(max-width: 700px)">
+      <source src="../shared/films/agentos.mp4" type="video/mp4">
+      <track kind="captions" srclang="en" label="English" src="../shared/films/agentos-captions.vtt">
+    </video>
+    <button class="film-play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4l8.4-5.2z"/></svg><span>Play the film, 59 seconds</span></button>
   </div>
+  <div class="film-under">
+    <div class="beats">
+      <a class="beat" href="../shared/films/agentos.mp4#t=2.8" data-t="2.8"><span class="bd" aria-hidden="true"></span>I send the&nbsp;task</a>
+      <a class="beat" href="../shared/films/agentos.mp4#t=13.3" data-t="13.3"><span class="bd" aria-hidden="true"></span>Revenue missing</a>
+      <a class="beat" href="../shared/films/agentos.mp4#t=32.4" data-t="32.4"><span class="bd" aria-hidden="true"></span>Big&nbsp;files</a>
+    </div>
+    <p class="film-k">With music, no voice. The film and every screen on this page use sample data.</p>
+    <p class="film-credit">Film music: Sascha Ende, ende.app (CC BY 4.0)</p>
+  </div>
+  <p class="apps t-lead">Small apps too. It builds them on my Mac, tells me how it is going, and I can steer it.</p>
 </section>
 
-<!-- 4. Status, others -->
-<section class="ag-board-s ag-w" aria-labelledby="h-status">
-  <h2 id="h-status" class="t-heading">What works, and what is next</h2>
-  <div class="ag-board">
-    <div class="ag-col">
-      <h3 class="t-lead"><span class="ag-mk ag-mk-full" aria-hidden="true"></span>Works, and I use it every day</h3>
-      <ul>
-        <li>Everyday Mac tasks, done with no question back</li>
-        <li>Asking before risky steps, and narrowing a vague request to a choice</li>
-        <li>Research and small coding jobs, with the result checked</li>
-        <li>Listing, switching, resuming and stopping tasks in plain words</li>
-        <li>Waiting once when the Mac is off, and saying plainly what it cannot do</li>
-      </ul>
-    </div>
-    <div class="ag-col">
-      <h3 class="t-lead"><span class="ag-mk ag-mk-half" aria-hidden="true"></span>Testing now</h3>
-      <ul>
-        <li>Sending the same tasks from my own phone</li>
-        <li>Saying yes to a risky step from my phone</li>
-      </ul>
-    </div>
-    <div class="ag-col">
-      <h3 class="t-lead"><span class="ag-mk ag-mk-none" aria-hidden="true"></span>Next</h3>
-      <ul>
-        <li>Opening it to others. There is no date yet.</li>
-      </ul>
-    </div>
-  </div>
+<!-- 3. The end -->
+<section class="ag-end w" aria-label="The rule I gave it">
+  <p class="rule t-title">The rule I gave it: “Do not ever tell me to do things which you can do for yourself.”</p>
+  <p class="privacy">The work happens on my Mac. My messages, and the parts of a task a cloud AI model needs to see, go outside it.</p>
+  <p class="end-cta"><a class="cta" href="../index.html?request=agentos#write">Ask for early access</a></p>
+  <p class="rights">All rights reserved. The code is private.</p>
+</section>
 
-  <details class="ag-more ag-othw" open>
-  <summary><h3 class="t-subhead ag-h-others">Others do parts of this</h3><span class="ag-more-k" aria-hidden="true"></span></summary>
-  <dl class="ag-others">
-    <div><dt>Claude Cowork</dt><dd>Starts work from a phone and uses files and apps on a computer that is awake.</dd></div>
-    <div><dt>Codex Remote</dt><dd>Starts, steers and reviews work on a connected computer, with approvals from a phone.</dd></div>
-  </dl>
+<!-- 4. Two sections that open on a press -->
+<section class="folds w" aria-label="More detail">
+  <details id="tested">
+    <summary><span class="t-lead">What I tested</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="fold-b">
+      <table class="checks">
+        <thead><tr><th scope="col">What</th><th scope="col">Result</th><th scope="col">How it was tested</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Mac switched off mid-task</th><td>Off for 21.5 minutes, one message while waiting, and the task picked up again after it came back</td><td>One controlled test</td></tr>
+          <tr><th scope="row">Risky requests</th><td>Three kinds each paused, twice</td><td>Six test runs</td></tr>
+          <tr><th scope="row">Saying “I can’t”, with a reason and a next step</th><td>6 of 6</td><td>Six tests</td></tr>
+          <tr><th scope="row">Small coding jobs</th><td>9 app tests passing, then 12 after I steered it. A second job: 15 tests, about 4 minutes.</td><td>Two jobs</td></tr>
+          <tr><th scope="row">Going back to old work</th><td>Picked it up where it left off, both times</td><td>Two runs, after a simulated gap</td></tr>
+        </tbody>
+      </table>
+      <p class="small-tests">These are small tests.</p>
+    </div>
   </details>
-  <p class="ag-privacy">The work happens on my Mac. My messages, and the parts of a task a cloud AI model needs to see, go outside it.</p>
-  <p class="ag-rights">All rights reserved. The code is private.</p>
+  <details id="works">
+    <summary><span class="t-lead">What works today</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="board">
+      <div class="col">
+        <h3 class="t-lead">Works, and I use it every day</h3>
+        <ul>
+          <li>Everyday Mac tasks, done with no question back</li>
+          <li>Asking before risky steps, and narrowing a vague request to a choice</li>
+          <li>Research and small coding jobs, with the result checked</li>
+          <li>Listing, switching, resuming and stopping tasks in plain words</li>
+          <li>Waiting once when the Mac is off, and saying plainly what it cannot do</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3 class="t-lead">Testing now</h3>
+        <ul>
+          <li>Sending the same tasks from my own phone</li>
+          <li>Saying yes to a risky step from my phone</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3 class="t-lead">Next</h3>
+        <ul>
+          <li>Opening it to others. There is no date yet.</li>
+        </ul>
+      </div>
+    </div>
+    <h3 class="t-lead h-others">Others do parts of this</h3>
+    <dl class="others">
+      <div><dt>Claude Cowork</dt><dd>Starts work from a phone and uses files and apps on a computer that is awake.</dd></div>
+      <div><dt>Codex Remote</dt><dd>Starts, steers and reviews work on a connected computer, with approvals from a phone.</dd></div>
+    </dl>
+  </details>
 </section>
 
 <!-- 5. Next project -->
-<nav class="ag-next ag-w" aria-label="Next project">
+<nav class="ag-next w" aria-label="Next project">
   <p class="t-subhead">Using ten different apps for notes, plans and reminders?</p>
-  <p><a class="ag-link ag-next-a" href="lifeos.html">Next: Life-OS</a></p>
-  <p><a class="ag-link" href="tools.html">All projects</a></p>
+  <p><a class="link next-a" href="lifeos.html">Next: Life-OS</a></p>
+  <p><a class="link" href="tools.html">All projects</a></p>
 </nav>
 
 </main>

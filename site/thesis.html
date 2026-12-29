@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>/* m64-head */(function () { var d = document.documentElement, f = '', q, still = matchMedia('(prefers-reduced-motion: reduce)').matches; try { f = localStorage.getItem('m64') || ''; } catch (x) { /* storage off */ } q = /[?&]m64=(io|st|off)\b/.exec(location.search); if (q) f = q[1]; if (!still && f !== 'off') d.classList.add(f !== 'io' && window.CSS && CSS.supports && CSS.supports('animation-timeline: view()') ? 'm64-st' : 'm64-io'); try { if (document.referrer && new URL(document.referrer).origin === location.origin) d.classList.add('nav-in'); } catch (x) { /* no referrer */ } try { var nv = performance.getEntriesByType('navigation')[0]; if (nv && nv.type === 'back_forward') d.classList.add('m64-return'); } catch (x) { /* old engine */ } addEventListener('pageshow', function (e) { if (e.persisted) d.classList.add('m64-return'); }); var sol = function () { if (scrollY > 24) { d.classList.add('scrolled', 'bar-solid'); if (document.body) document.body.classList.add('scrolled'); } }; addEventListener('pagereveal', sol); addEventListener('scroll', sol, { once: true, passive: true }); try { var sk = 'm64-sc:' + location.pathname; if (d.classList.contains('m64-return') && sessionStorage.getItem(sk) === '1') d.classList.add('scrolled', 'bar-solid'); addEventListener('pagehide', function () { try { sessionStorage.setItem(sk, scrollY > 24 ? '1' : '0'); } catch (x) { /* storage off */ } }); } catch (x) { /* storage off */ } var c = function (p) { return String(p).replace(/index\.html$/, ''); }; addEventListener('pagereveal', function (e) { var t = e.viewTransition, n = null; if (!t) return; try { n = JSON.parse(sessionStorage.getItem('m64-vt')); sessionStorage.removeItem('m64-vt'); } catch (x) { /* storage off */ } if (n && (Date.now() - n.t > 6000 || c(n.to) !== c(location.pathname))) n = null; if (still) { t.skipTransition(); return; } if (!n) return;   /* the old page named nothing (no motion script there): the CSS-only page change runs */ var act = window.navigation && navigation.activation, back = n ? n.kind === 'back' : !!(act && act.navigationType === 'traverse'); var phone = innerWidth < 760, b = document.body, cls = ['m64-vt', back ? 'm64-back' : 'm64-fwd']; if (phone && !back && b && b.hasAttribute('data-paper')) cls.push('m64-paper'); if (phone && back && n && n.paper) cls.push('m64-unpaper'); cls.forEach(function (k) { d.classList.add(k); }); var named = [], nm = function (el, v) { if (el) { el.style.viewTransitionName = v; named.push(el); } }; nm(document.querySelector('header.bar'), 'm64-bar'); nm(document.querySelector('main'), 'm64-in'); nm(document.querySelector('footer.site-foot'), 'm64-in-f'); if (n && n.word && !back) { var h = document.querySelector('main h1'), w = function (s) { return String(s).replace(/\s+/g, ' ').trim().toLowerCase(); }; if (h && w(h.textContent) === n.word) { var r = h.getBoundingClientRect(); if (r.width > 8 && r.bottom > 0 && r.top < innerHeight) nm(h, 'm64-hand'); } } var done = function () { cls.forEach(function (k) { d.classList.remove(k); }); named.forEach(function (el) { el.style.viewTransitionName = ''; }); }; t.ready.then(function () { var t0 = performance.now(), hold = function () { var el = performance.now() - t0, lit = document.querySelector('#light.on'); if (el >= 410 && (lit || el >= 1200)) { try { document.getAnimations().forEach(function (a) { var p = a.effect && a.effect.pseudoElement; if (p && /\(root\)/.test(p)) a.cancel(); }); d.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'linear', fill: 'forwards', pseudoElement: '::view-transition-old(root)' }); } catch (x) { /* the 1.4 s cap ends it */ } } else requestAnimationFrame(hold); }; requestAnimationFrame(hold); }, function () {}); t.finished.then(done, done); }); })();</script>
 <title>Own the record, not the voice: a sector thesis by Aviral Tripathi</title>
-<meta name="description" content="A sector thesis on AI agents for the back office of Indian lenders and insurers, September 2026.">
+<meta name="description" content="A sector thesis on AI agents for the back office of Indian lenders and insurers, October 2026.">
 <meta name="theme-color" content="#0B1428">
 <!-- 12-craft head -->
 <link rel="canonical" href="https://aviraltripathi.in/site/thesis.html">
@@ -15,24 +16,25 @@
 <meta property="og:site_name" content="Aviral Tripathi">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Own the record, not the voice: a sector thesis by Aviral Tripathi">
-<meta property="og:description" content="A sector thesis on AI agents for the back office of Indian lenders and insurers, September 2026.">
+<meta property="og:description" content="A sector thesis on AI agents for the back office of Indian lenders and insurers, October 2026.">
 <meta property="og:url" content="https://aviraltripathi.in/site/thesis.html">
-<meta property="og:image" content="https://aviraltripathi.in/shared/og/og-thesis.jpg">
+<meta property="og:image" content="https://aviraltripathi.in/shared/og/og-thesis.jpg?v=3">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="The first screen of my sector thesis, Own the record, not the voice">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Own the record, not the voice: a sector thesis by Aviral Tripathi">
-<meta name="twitter:description" content="A sector thesis on AI agents for the back office of Indian lenders and insurers, September 2026.">
-<meta name="twitter:image" content="https://aviraltripathi.in/shared/og/og-thesis.jpg">
+<meta name="twitter:description" content="A sector thesis on AI agents for the back office of Indian lenders and insurers, October 2026.">
+<meta name="twitter:image" content="https://aviraltripathi.in/shared/og/og-thesis.jpg?v=3">
 <meta name="twitter:image:alt" content="The first screen of my sector thesis, Own the record, not the voice">
 <!-- /12-craft head -->
 <link rel="stylesheet" href="../shared/look.min.css">
 <link rel="stylesheet" href="../shared/pages.css">
 <script>addEventListener('pagereveal',function(e){var t=e.viewTransition;if(!t)return;try{var g=JSON.parse(sessionStorage.getItem('ivh')||'null');sessionStorage.removeItem('ivh');if(g&&g.to===location.pathname&&Date.now()-g.t<5000){t.types.add('handover');if(g.sheet){t.types.add('sheet');document.documentElement.classList.add('ivh')}}}catch(x){}})</script>
 <script src="../shared/site.js" defer></script>
+<script src="../shared/p60.js" defer></script>
 </head>
-<body class="read" data-paper="thesis" data-section="investing" data-light="read">
+<body class="read p60" data-paper="thesis" data-section="investing" data-light="read">
 <!-- p21-p14 -->
 <a class="skip" href="#main">Skip to main content</a>
 <header class="bar" data-root="../">
@@ -58,9 +60,9 @@
 
   <div class="head">
     <nav class="crumb" aria-label="This page in Investing"><a class="back" href="investing.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>Back to Investing</a><a class="next" href="memo-rezolv.html">Next: the Rezolv memo<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></nav>
-    <p class="when">Sep 2026</p>
+    <p class="when">Oct 2026</p>
     <h1>Own the record, not the voice</h1>
-    <p class="meta">A <button class="term" type="button" data-t="thesis" aria-expanded="false">sector thesis</button> on AI agents for the back office of Indian lenders and insurers. Aviral Tripathi, September 2026. Desk research on public sources.</p>
+    <p class="meta">A <button class="term" type="button" data-t="thesis" aria-expanded="false">sector thesis</button> on AI agents for the back office of Indian lenders and insurers. Aviral Tripathi, October 2026. Desk research on public sources.</p>
     <p class="stamp">Checked 13 December 2026</p>
     <p class="plain">AI phone calls are getting cheap, so any vendor can offer them. I think Indian lenders will pay more for software that runs their loan collections and keeps a record of each case they can show the Reserve Bank of India (RBI).</p>
     <p class="also">It is the market work behind my <a href="memo-rezolv.html">Rezolv memo</a>.</p>
@@ -76,7 +78,7 @@
   </details><i class="rl-prog" aria-hidden="true"></i></div>
   <h2 id="view">The view in short</h2>
   <div class="dated">
-    <p class="when"><b>Sep 2026</b>my view</p>
+    <p class="when"><b>Oct 2026</b>my view</p>
     <p class="lead">Voice agents will win the first contracts, because a cheap AI call is easy for a lender to try. The value that lasts goes to the vendor that runs the whole collections process, from the first reminder to a legal notice, across calls, WhatsApp and field visits, and keeps the record of every step that the lender must show <button class="term" type="button" data-t="rbi" aria-expanded="false">RBI</button>. I expect those vendors to charge per account handled or per outcome, such as the money recovered.</p>
   </div>
   <figure class="tmap" id="map" aria-labelledby="tmap-cap">
@@ -100,7 +102,7 @@
     <p><strong>The money so far sits in workflow and data, not in voice alone.</strong> Credgenics, a collections workflow platform that also sells recovery services, <a class="src" href="https://entrackr.com/snippets/credgenics-clocks-rs-220-cr-revenue-and-rs-25-cr-pbt-in-fy25-9357515">earned Rs 220</a> <button class="term" type="button" data-t="crore" aria-expanded="false">crore</button> in <button class="term" type="button" data-t="fy" aria-expanded="false">FY25</button> with Rs 25 crore of pre-tax profit. Perfios, which sells bank-data and underwriting tools, earned Rs 669.5 crore with Rs 104.3 crore of profit. Voice-first firms are smaller: Gnani.ai earned Rs 53.9 crore and GreyLabs, founded in 2023, <a class="src" href="https://inc42.com/company/greylabs-ai/financials/">Rs 3.8 crore</a>.</p>
   </div>
   <div class="dated">
-    <p class="when"><b>Sep 2026</b>my judgement</p>
+    <p class="when"><b>Oct 2026</b>my judgement</p>
     <p>The first half of the view (voice is the way in, not the moat) is well supported by prices, vendor counts and margins. The second half is a reasoned bet. The rules demand a record, but I found no lender price list or contract that pays for a record as a separate line. The pricing point is the weakest: no public evidence yet shows that pricing per account or per outcome beats a plain software licence.</p>
   </div>
   <h2 id="why">Why now: six rule changes in 13 months</h2>
@@ -147,7 +149,7 @@
     <p>About 2,200 lenders and insurers are the core buyers. At end-March 2025, about 710 of them were mid-size lenders (656 middle-layer NBFCs, 11 small finance banks and 43 rural banks). From 1 May 2025, mergers cut the rural banks to 28 (<a class="src" href="https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23639">RBI, paragraph IV.91</a>), about 695 on the same basis. Using the 710 count, if each paid Rs 0.5 to 1.5 crore a year for workflow software, the ceiling is Rs 355 to 1,065 crore a year (estimate).</p>
   </div>
   <div class="dated">
-    <p class="when"><b>Sep 2026</b>my estimate</p>
+    <p class="when"><b>Oct 2026</b>my estimate</p>
     <p>Sized from the bottom up (accounts, overdue share, minutes, price, vendor share), the voice pool for collections and reminders is Rs 220 to 1,680 crore a year, about $24M to $183M. Both views are small for venture returns. A winner must take a large share, charge on outcomes, or grow beyond collections.</p>
   </div>
   <h2 id="screen">Screening: from 39 names to one memo</h2>

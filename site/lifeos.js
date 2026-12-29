@@ -1,194 +1,509 @@
-/* Life-OS page (job 29). No library. Three things move: the loose notes settle (tied to scroll, once settled they stay),
-   the notebook rolls back when a question is pressed, and the day sheet swaps on press.
-   Nothing on this page sends what the reader types anywhere: there is no network call in this file. */
+/* Life-OS page. No library. The first screen is one long sheet of paper that rolls through the years and stops on a line.
+   One state object (S) decides what is on screen; render() draws any state at once with no motion, and every act ends by calling it.
+   A token is raised by every valid action, so a timer, a frame or an announcement from an older action never lands. */
 (() => {
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const D = document.documentElement;
   const RM = matchMedia('(prefers-reduced-motion: reduce)');
   const reduced = () => RM.matches;
-  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const inOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-
-  /* ---- the film: one press plays it with sound and shows its controls ---- */
-  const video = $('#lo-video'), play = $('.film-play');
-  if (video && play) {
-    const start = () => { video.controls = true; play.hidden = true; const p = video.play(); if (p && p.catch) p.catch(() => {}); video.focus({ preventScroll: true }); };
-    play.addEventListener('click', start);
-    video.addEventListener('play', () => { play.hidden = true; video.controls = true; });
-  }
-
-  /* ---- the notebook ---- */
-  const nb = $('#nb'); if (!nb) return;
-  const list = $('#nb-list'), win = $('.nb-win', nb), month = $('#nb-month'), lk = $('#nb-lk');
-  const target = $('#n-2023'), mineT = $('#mine-t'), said = $('#nb-said'), input = $('#nb-in');
-  const ans = $('#ask-a'), q1 = $('#q1'), q2 = $('#q2');
-  const before = $('#before'), stage = $('.lo-stage');
-  const slips = $$('.e.slip', list);
-  mineT.classList.add('empty');
-
-  // Months from this month back to March 2023, for the counter in the notebook's header
-  const now = new Date();
-  const months = [];
-  for (let yr = now.getFullYear(), m = now.getMonth(); yr > 2023 || (yr === 2023 && m >= 2);) {
-    months.push(MON[m] + ' ' + yr);
-    if (--m < 0) { m = 11; yr--; }
-  }
-  if (!months.length) months.push('Mar 2023');
-  const lastM = months.length - 1;
-  month.textContent = months[0];
-  const ago = () => {
-    let m = (now.getFullYear() - 2023) * 12 + now.getMonth() - 2;
-    if (now.getDate() < 14) m--;
-    const y = Math.floor(m / 12), r = m % 12;
-    const ys = y === 1 ? '1 year' : y + ' years', ms = r === 1 ? '1 month' : r + ' months';
-    return r ? `${ys} and ${ms} ago` : `${ys} ago`;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const press = b => { if (!b || reduced()) return; b.classList.remove('press'); void b.offsetWidth; b.classList.add('press'); setTimeout(() => b.classList.remove('press'), 120); };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  // a cubic-bezier curve for the roll: a slow start (the sheet has weight) and a long, soft stop
+  const bez = (x1, y1, x2, y2) => {
+    const A = (a, b) => 1 - 3 * b + 3 * a, B = (a, b) => 3 * b - 6 * a, C = a => 3 * a;
+    const f = (t, a, b) => ((A(a, b) * t + B(a, b)) * t + C(a)) * t, df = (t, a, b) => 3 * A(a, b) * t * t + 2 * B(a, b) * t + C(a);
+    return x => { if (x <= 0) return 0; if (x >= 1) return 1; let t = x; for (let i = 0; i < 8; i++) { const d = df(t, x1, x2); if (Math.abs(d) < 1e-6) break; t -= (f(t, x1, x2) - x) / d; } return f(clamp(t, 0, 1), y1, y2); };
   };
+  const ROLL = bez(0.6, 0, 0.18, 1), WRITE = bez(0.23, 1, 0.32, 1);
 
-  // Loose notes: each starts a little off true, tilted, showing the app it used to live in.
-  // Job 34: shifts stay inside the column (-10 to -4 px) and the tilts and drops are picked so no card covers the label of the card before it.
-  const seed = [[-10, 30, -3], [-4, 50, 3], [-8, 14, -3], [-5, 24, 4], [-10, -4, -4], [-6, 10, 3], [-9, -20, -3]];
-  let forced = false, lastK = -1;
-  function settle() {
-    if (forced || reduced()) { apply(0); return; }
-    const vh = innerHeight;
-    let p;
-    if (innerWidth >= 860) { const r = before.getBoundingClientRect(); p = (vh * 0.95 - r.top) / (vh * 0.9); }
-    else { const r = stage.getBoundingClientRect(); p = (vh * 1.0 - r.top) / (vh * 0.72); }
-    p = Math.min(1, Math.max(0, p));
-    apply(1 - p * p * (3 - 2 * p));
+  // the page's today: the visitor's date, never earlier than 12 Dec 2026, so no age is ever negative
+  const today = () => { const n = new Date(), f = new Date(2026, 11, 12); const d = n < f ? f : n; return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+  const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const ago = (from, to) => {
+    let m = (to.getFullYear() - from.getFullYear()) * 12 + (to.getMonth() - from.getMonth()); if (to.getDate() < from.getDate()) m--;
+    m = Math.max(0, m); const y = Math.floor(m / 12), mo = m % 12, p = [];
+    if (y) p.push(y + (y === 1 ? ' year' : ' years')); if (mo) p.push(mo + (mo === 1 ? ' month' : ' months'));
+    return p.length ? p.join(' and ') + ' ago' : 'This month';
+  };
+  const monthOf = d => MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+
+  let nb = null;
+  try {
+    folds(); film();
+    nb = notebook();
+    const dayApi = day();
+    if (nb && dayApi) nb.onReset(dayApi.reset);
+    coralBelow();
+    D.classList.add('lo-ready');
+    if (nb) nb.start();
+  } catch (err) {
+    D.classList.remove('lo-ready'); D.classList.add('lo-fail');
+    if (window.console) console.error(err);
   }
-  function apply(k) {
-    k = Math.round(k * 1000) / 1000;
-    if (k === lastK) return; lastK = k;
-    slips.forEach((s, i) => {
-      const [x, y, r] = seed[i % seed.length];
-      s.style.transform = k ? `translate3d(${x * k}px, ${y * k}px, 0) rotate(${r * k}deg)` : '';
-      s.style.setProperty('--k', k);
+
+  /* ---------- the two folds: a link or an address opens its section ---------- */
+  function folds() {
+    const openFold = id => { const d = document.getElementById(id); if (d && d.tagName === 'DETAILS') d.open = true; };
+    const fromHash = () => { const id = decodeURIComponent(location.hash.slice(1)); if (id === 'tested' || id === 'works') openFold(id); };
+    fromHash(); addEventListener('hashchange', fromHash);
+    $$('a[href="#tested"], a[href="#works"]').forEach(a => a.addEventListener('click', () => openFold(a.getAttribute('href').slice(1))));
+  }
+
+  /* ---------- the film: one press plays it with sound; a beat jumps to its place and stays marked while it plays ---------- */
+  function film() {
+    const video = $('#lo-video'), play = $('.film-play');
+    if (!video || !play) return;
+    video.controls = false;
+    const start = t => {
+      video.controls = true; play.hidden = true;
+      if (t != null) {
+        if (video.readyState >= 1) video.currentTime = t;
+        else video.addEventListener('loadedmetadata', () => { video.currentTime = t; }, { once: true });
+      }
+      const p = video.play(); if (p && p.catch) p.catch(() => {});
+    };
+    play.addEventListener('click', () => { start(null); video.focus({ preventScroll: true }); });
+    video.addEventListener('play', () => { play.hidden = true; video.controls = true; });
+    const beats = $$('.beat'), times = beats.map(b => parseFloat(b.dataset.t));
+    const mark = () => {
+      const t = video.currentTime; let k = -1;
+      if (!(video.paused && t === 0)) times.forEach((s, i) => { if (t >= s - 0.05) k = i; });
+      beats.forEach((b, i) => b.setAttribute('aria-current', i === k ? 'true' : 'false'));
+    };
+    ['timeupdate', 'seeked', 'play', 'emptied'].forEach(ev => video.addEventListener(ev, mark));
+    beats.forEach(b => {
+      b.setAttribute('role', 'button');
+      const go = e => { e.preventDefault(); start(parseFloat(b.dataset.t)); beats.forEach(o => o.setAttribute('aria-current', o === b ? 'true' : 'false')); };
+      b.addEventListener('click', go);
+      b.addEventListener('keydown', e => { if (e.key === ' ') go(e); });
     });
   }
-  let ticking = false;
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; settle(); }); } }, { passive: true });
-  addEventListener('resize', settle);
-  settle();
 
-  // The roll: one layer (the list) moves; the month counter follows it
-  let y = 0, raf = 0, run = 0;
-  const maxY = () => Math.max(0, target.offsetTop + target.offsetHeight - win.clientHeight + 18);
-  const mIndex = v => { const M = maxY(); return M ? Math.round((v / M) * lastM) : 0; };
-  function setY(v) { y = v; list.style.transform = v ? `translate3d(0, ${-v}px, 0)` : ''; month.textContent = months[mIndex(v)]; }
-  function rollTo(to, dur, id) {
-    return new Promise(res => {
-      cancelAnimationFrame(raf);
-      if (reduced() || dur === 0 || Math.abs(to - y) < 1) { setY(to); res(); return; }
-      const from = y, t0 = performance.now();
-      const step = t => {
-        if (id !== run) return res();
-        const p = Math.min(1, (t - t0) / dur);
-        setY(from + (to - from) * inOut(p));
-        p < 1 ? (raf = requestAnimationFrame(step)) : res();
+  /* ---------- the notebook ---------- */
+  function notebook() {
+    const stage = $('#stage'), sheet = $('#sheet'), win = $('#win'), list = $('#rows');
+    if (!stage || !sheet || !win || !list) return null;
+    const form = $('#wl'), input = $('#wl-in'), save = $('#save'), q1 = $('#q1'), q2 = $('#q2'), q3 = $('#q3'), again = $('#again');
+    const a1 = $('#a1'), a2 = $('#a2'), a3 = $('#a3'), a3t = $('#a3-t'), src = $('#src'), ans = $('#ans');
+    const roM = $('#ro-m'), roL = $('#ro-l'), live = $('#live'), yrs = $$('.yr'), row23 = $('#n2023'), endRow = $('.r.end', list);
+    const LINES = {}; $$('#say > p').forEach(p => { LINES[p.dataset.k] = p; });
+    const NOTES = {}; $$('#wl-note .wn').forEach(p => { NOTES[p.dataset.k] = p; });
+    const LABEL = { rest: '', used: 'The note it used', none: 'No matching note found' };
+    const TODAY = today();
+    const AGE23 = ago(parse('2023-03-14'), TODAY);
+    const SAY1 = 'Write the conclusion first. From the note saved on 14 Mar 2023, ' + AGE23 + ': “Mentor: write the conclusion first.”';
+    const SAY2 = 'Your notes don’t cover this.';
+
+    // ages beside every dated note, from the page's today
+    $$('.r.n[data-d]', list).forEach(r => { const a = $('.age', r); if (a) a.textContent = ago(parse(r.dataset.d), TODAY); });
+
+    /* ---------- state ---------- */
+    const S = { goal: 'rest', chip: null, lit: 'none', to: 'top', notes: [], pressed: new Set(), lastSave: false, label: 'rest', line: 'rest', note: 'where', busy: false };
+    let token = 0, y = 0, anim = null, resetHook = null, liveT = 0;
+    let geo = { tops: [], rows: [], winH: 300, rowH: 64, fillH: 32, phone: false, run: false };
+
+    const setLine = k => { S.line = k; Object.keys(LINES).forEach(n => LINES[n].classList.toggle('on', n === k)); };
+    const setNote = k => { S.note = k; Object.keys(NOTES).forEach(n => NOTES[n].classList.toggle('on', n === k)); };
+    const setLabel = k => { S.label = k; if (roL.textContent !== LABEL[k]) roL.textContent = LABEL[k]; };
+    const say = (t, my) => { clearTimeout(liveT); live.textContent = ''; if (!t) return; liveT = setTimeout(() => { if (my === token) live.textContent = t; }, 40); };
+    const showA = which => { [a1, a2, a3].forEach(a => a.classList.toggle('on', a === which)); ans.dataset.on = which ? which.id : ''; };
+    const chipOn = n => { [q1, q2, q3].forEach((c, i) => c.setAttribute('aria-pressed', n === i + 1 ? 'true' : 'false')); };
+
+    // the coral control on the stage: the next thing to press. Nothing while an act is running
+    const next = () => {
+      if (S.busy) return null;
+      if (S.lastSave && S.notes.length && !S.pressed.has('q3')) return q3;
+      const order = [['q1', q1], ['q2', q2], ['save', save]]; if (S.notes.length) order.push(['q3', q3]);
+      const f = order.find(([k]) => !S.pressed.has(k)); return f ? f[1] : null;
+    };
+    const coral = () => {
+      const c = next();
+      [q1, q2, q3, save].forEach(b => b.classList.toggle('on', b === c));
+      [['q1', q1], ['q2', q2], ['q3', q3]].forEach(([k, b]) => b.classList.toggle('done', S.pressed.has(k)));
+      dispatchEvent(new Event('lo-coral'));
+    };
+
+    /* ---------- geometry ---------- */
+    const rowsAll = () => $$('.r', list);
+    const measure = () => { geo.rows = rowsAll(); geo.tops = geo.rows.map(r => r.offsetTop); };
+    const rowAt = yy => { const t = geo.tops; let lo = 0, hi = t.length - 1, k = 0; while (lo <= hi) { const m = (lo + hi) >> 1; if (t[m] <= yy + 0.5) { k = m; lo = m + 1; } else hi = m - 1; } return geo.rows[k]; };
+    const dateOfRow = r => {
+      if (!r) return TODAY;
+      if (r.classList.contains('end')) return parse(row23.dataset.d);
+      if (r.classList.contains('mine')) return TODAY;
+      return parse(r.dataset.d);
+    };
+    const firstOfYear = yr => geo.rows.find(r => r.dataset.d && r.dataset.d.startsWith(yr + '-'));
+    const snap = v => { const p = geo.fillH; return Math.round(v / p) * p; };
+    const maxY = () => endRow.offsetTop;
+    const stopY = to => {
+      if (to === 'top') return 0;
+      if (to === 'n2023') return clamp(row23.offsetTop, 0, maxY());
+      if (to === 'end') return clamp(geo.phone ? row23.offsetTop : snap(row23.offsetTop + geo.rowH - geo.winH * 0.5), 0, maxY());
+      const yr = { y2025: '2025', y2024: '2024', y2023: '2023' }[to];
+      const r = yr && firstOfYear(yr); return r ? clamp(r.offsetTop, 0, maxY()) : 0;
+    };
+    // the month at the top of the window, and the year tab that matches it: one truth for both
+    const readout = () => {
+      const d = dateOfRow(rowAt(y)); const m = monthOf(d);
+      if (roM.textContent !== m) roM.textContent = m;
+      const yr = String(d.getFullYear()), top = yr >= '2026' ? '2026' : yr;
+      yrs.forEach(b => b.classList.toggle('cur', b.textContent === top));
+    };
+    const place = v => { y = v; list.style.transform = 'translate3d(0,' + (-v) + 'px,0)'; readout(); };
+
+    const layout = () => {
+      const phone = matchMedia('(max-width: 759px)').matches, land = matchMedia('(min-width: 700px) and (max-height: 560px) and (orientation: landscape)').matches;
+      geo.phone = phone;
+      const cs = getComputedStyle(sheet);
+      geo.rowH = phone ? parseFloat(cs.getPropertyValue('--rowh')) || 70 : (parseFloat(cs.getPropertyValue('--P')) || 32) * 2;
+      geo.fillH = phone ? parseFloat(cs.getPropertyValue('--fh')) || 35 : (parseFloat(cs.getPropertyValue('--P')) || 32);
+      let h;
+      if (phone) {
+        // two whole rows, and more on a tall phone while the questions and his line still fit above the fold
+        win.style.setProperty('--win-h', 2 * geo.rowH + 'px');
+        const sayEl = $('#say'), bottom = sayEl.getBoundingClientRect().bottom + scrollY;
+        const spare = innerHeight - 12 - bottom;
+        const extra = clamp(Math.floor(spare / geo.rowH), 0, 3);
+        h = 2 * geo.rowH + extra * geo.rowH;
+        geo.run = false; geo.fade = extra > 0;   // on a tall phone the rows run on and fade at the window's foot
+      
+      } else if (land) {
+        h = 2 * geo.rowH; geo.run = false; geo.fade = false;
+      } else {
+        // the sheet runs past the bottom of the window, so it reads as longer than the screen; its foot fades out
+        const top = win.getBoundingClientRect().top + scrollY;
+        h = Math.max(4 * geo.fillH * 2, Math.round(innerHeight - top + 40));
+        geo.run = true; geo.fade = false;
+      }
+      geo.winH = h;
+      win.style.setProperty('--win-h', h + 'px');
+      endRow.style.setProperty('--end-h', h + 'px');
+      sheet.classList.toggle('run', geo.run); sheet.classList.toggle('fade', !!geo.fade);
+      const hd = $('.sh-hd', sheet); sheet.style.setProperty('--ml-top', phone && hd ? hd.offsetTop + 'px' : '0px');
+      measure();
+      // the phone's answer band covers the rows under the top one
+      const sr = stage.getBoundingClientRect(), wr = win.getBoundingClientRect();
+      stage.style.setProperty('--band-top', Math.round(wr.top - sr.top + geo.rowH) + 'px');
+      stage.style.setProperty('--band-h', Math.round(h - geo.rowH) + 'px');
+      stage.classList.toggle('tall', phone && h - geo.rowH >= 2 * geo.rowH);
+    };
+
+    /* ---------- the roll ---------- */
+    const fullDist = () => Math.max(1, stopY('n2023'));
+    // roll the sheet to v; resolves true on arrival, false if something newer took over
+    const roll = (v, maxMs, my) => new Promise(res => {
+      if (anim) { anim.dead = true; anim = null; }
+      win.getAnimations().forEach(a => a.cancel());
+      const from = y, dist = Math.abs(v - from);
+      if (dist < 1) { place(v); res(my === token); return; }
+      if (reduced()) {
+        // no roll: the rows fade out, the sheet jumps, the rows fade back in (180 ms)
+        const me = { dead: false }; anim = me;
+        win.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 90, easing: 'ease', fill: 'forwards' });
+        setTimeout(() => {
+          if (me.dead || my !== token) { res(false); return; }
+          place(v); win.getAnimations().forEach(a => a.cancel());
+          win.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 90, easing: 'ease' });
+          setTimeout(() => { if (anim === me) anim = null; res(!me.dead && my === token); }, 90);
+        }, 90);
+        return;
+      }
+      const dur = Math.round(maxMs * clamp(Math.sqrt(dist / fullDist()), 0.42, 1));
+      const me = { dead: false, t0: performance.now() }; anim = me;
+      const step = now => {
+        if (me.dead) { res(false); return; }
+        const k = clamp((now - me.t0) / dur, 0, 1);
+        place(from + (v - from) * ROLL(k));
+        if (k < 1) requestAnimationFrame(step); else { anim = null; res(my === token); }
       };
-      raf = requestAnimationFrame(step);
+      requestAnimationFrame(step);
     });
-  }
-  const wait = ms => new Promise(r => setTimeout(r, reduced() ? 0 : ms));
+    const stopRoll = () => { if (anim) { anim.dead = true; anim = null; } win.getAnimations().forEach(a => a.cancel()); };
 
-  // On a phone the notebook sits above the questions: bring its header up so the note and the answer share one screen.
-  function frame() {
-    if (innerWidth >= 860) return;
-    const head = $('.nb-head', nb), bar = $('.bar'), top = (bar ? bar.offsetHeight : 56) + 8;
-    const d = head.getBoundingClientRect().top - top;
-    if (Math.abs(d) > 24) scrollBy({ top: d, behavior: reduced() ? 'auto' : 'smooth' });
-  }
-  function beginAsk(btn, auto) {
-    forced = true; apply(0); if (!auto) frame();
-    const id = ++run;
-    [q1, q2].forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-    nb.classList.add('asking');
-    list.classList.add('dim');
-    target.classList.remove('hit');
-    lk.textContent = 'Looking back';
-    ans.innerHTML = '';
-    return id;
-  }
+    /* ---------- drawing a state at once ---------- */
+    const light = which => {
+      geo.rows.forEach(r => r.classList.remove('lit'));
+      if (which === 'n2023') row23.classList.add('lit');
+      if (which === 'mine') $$('.r.mine', list).forEach(r => r.classList.add('lit'));
+      list.classList.toggle('dim', which !== 'none');
+      S.lit = which;
+    };
+    const mineRow = t => {
+      const li = document.createElement('li'); li.className = 'r n mine';
+      const d = document.createElement('span'); d.className = 'r-d';
+      const dt = document.createElement('span'); dt.className = 'dt'; dt.textContent = 'Today';
+      const k = document.createElement('span'); k.className = 'k'; k.textContent = 'My note';
+      d.append(dt, k);
+      const x = document.createElement('span'); x.className = 'r-x';
+      const tt = document.createElement('span'); tt.className = 't'; tt.textContent = t;   // plain text, never markup
+      x.append(tt);
+      const app = document.createElement('span'); app.className = 'r-app';
+      li.append(d, x, app); return li;
+    };
+    const syncMine = () => {
+      $$('.r.mine', list).forEach(r => r.remove());
+      const frag = document.createDocumentFragment(); S.notes.forEach(t => frag.append(mineRow(t)));
+      list.prepend(frag); measure();
+    };
+    const fillA3 = () => { const t = S.notes[0] || ''; a3t.textContent = '“' + t + '”'; a3t.classList.toggle('long', t.length > 60); };
 
-  // auto: the first question runs once by itself when the section is half in view (no page scroll is moved for it)
-  let asked = false;
-  async function askOne(auto) {
-    asked = true;
-    const id = beginAsk(q1, auto);
-    await rollTo(maxY(), 1300, id);
-    if (id !== run) return;
-    target.classList.add('hit');
-    lk.textContent = 'The note it used';
-    ans.innerHTML = `<p class="a1 fade">Write the conclusion first.<button class="chip" type="button" aria-label="Show note 1 in the notebook">1</button></p>`
-      + `<p class="a2 fade">[1] Saved on 14 Mar 2023, ${ago()}: “Mentor: write the conclusion first.”</p>`
-      + `<p class="a3 fade">Numbers in an answer are checked against the notes it shows. That is not a full check of every fact.</p>`;
-    if (auto && reduced()) ans.querySelectorAll('.fade').forEach(p => p.classList.remove('fade'));   // reduced motion: the answer is simply there
-    $('.chip', ans).addEventListener('click', () => {
-      if (innerWidth < 860) nb.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' });
-      target.focus({ preventScroll: innerWidth >= 860 });
+    const render = () => {
+      stopRoll();
+      if ($$('.r.mine', list).length !== S.notes.length) syncMine();
+      if (S.goal === 'answered') { light('n2023'); showA(a1); setLabel('used'); chipOn(1); setLine('ans'); }
+      else if (S.goal === 'refused') { light('none'); showA(a2); setLabel('rest'); chipOn(2); setLine('save'); }
+      else if (S.goal === 'mine') { light('mine'); fillA3(); showA(a3); setLabel('rest'); chipOn(3); }
+      else { light('none'); showA(null); setLabel('rest'); chipOn(0); }
+      if (S.goal === 'rest' && !S.pressed.size && !S.notes.length) setLine('rest');
+      q3.hidden = !S.notes.length;
+      again.hidden = !(S.pressed.size || S.notes.length);
+      S.busy = false;
+      place(stopY(S.to));
+      coral();
+    };
+
+    /* ---------- the acts ---------- */
+    // what every valid action does first, within the same frame: anything older stops, the old reply goes
+    const begin = () => {
+      const my = ++token;
+      stopRoll(); say('', my);
+      if ($$('.r.mine', list).length !== S.notes.length) syncMine();   // a save cut short by this action still keeps its line
+      light('none'); showA(null); chipOn(0);
+      again.hidden = false;
+      return my;
+    };
+
+    // a short landscape window cannot hold the hero and the stage: bring the reply into view with the press
+    const inView = () => {
+      if (innerHeight >= 560) return;
+      const r = $('.ans').getBoundingClientRect(), need = r.top + Math.max(r.height, 64) + 16 - innerHeight;
+      if (need > 0) scrollBy({ top: need, behavior: reduced() ? 'auto' : 'smooth' });
+    };
+
+    const ask1 = async () => {
+      press(q1);
+      if (S.chip === 1) return;                                   // its answer is showing or coming: feedback only
+      const my = begin();
+      Object.assign(S, { goal: 'answered', chip: 1, to: 'n2023', lastSave: false, busy: true });
+      inView(); S.pressed.add('q1'); chipOn(1); coral(); setLabel('rest');
+      // 0 to about 900 ms: the sheet rolls back through the years, the margin month running with it
+      if (!(await roll(stopY('n2023'), 880, my))) return;
+      light('n2023'); setLabel('used');                           // arrival: the line lit, every other row drops back
+      await wait(reduced() ? 0 : 50); if (my !== token) return;
+      showA(a1);                                                  // +50 to +230 ms: the answer, with its mark 1
+      say(SAY1, my);
+      await wait(reduced() ? 0 : 300); if (my !== token) return;
+      setLine('ans'); render();                                   // then his line, and coral moves on
+    };
+
+    const ask2 = async () => {
+      press(q2);
+      if (S.chip === 2) return;
+      const my = begin();
+      Object.assign(S, { goal: 'refused', chip: 2, to: 'top', lastSave: false, busy: true });
+      inView(); S.pressed.add('q2'); chipOn(2); coral(); setLabel('rest');
+      if (!(await roll(stopY('end'), 650, my))) return;           // 0 to about 650 ms: to the oldest end. No row lights
+      setLabel('none');
+      await wait(reduced() ? 0 : 150); if (my !== token) return;
+      showA(a2); say(SAY2, my);                                   // the refusal, readable while the sheet goes back
+      await wait(reduced() ? 0 : 100); if (my !== token) return;
+      if (!(await roll(0, 500, my))) return;                      // the sheet returns to the newest row
+      setLabel('rest'); render();
+    };
+
+    const ask3 = async () => {
+      press(q3);
+      if (S.chip === 3 || !S.notes.length) return;
+      const my = begin();
+      Object.assign(S, { goal: 'mine', chip: 3, to: 'top', lastSave: false, busy: true });
+      inView(); S.pressed.add('q3'); chipOn(3); coral(); setLabel('rest');
+      if (!(await roll(0, 500, my))) return;
+      light('mine'); fillA3(); showA(a3);
+      say('Your note, saved today: ' + S.notes[0], my);
+      render();
+    };
+
+    let composing = false;
+    input.addEventListener('compositionstart', () => { composing = true; });
+    input.addEventListener('compositionend', () => { composing = false; });
+    // a line that no longer fits on one row of paper moves up to use two
+    const fit = () => { input.classList.remove('two'); if (input.value && input.scrollHeight > 46) input.classList.add('two'); };
+    input.addEventListener('input', fit);
+    input.addEventListener('input', () => { if (S.note === 'empty' && input.value.trim()) setNote(S.notes.length ? 'saved' : 'where'); });
+    // Enter saves; while accents or Hindi input are still being composed, Enter only finishes them
+    input.addEventListener('keydown', e => {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      if (e.isComposing || composing || e.keyCode === 229) return;
+      if (form.requestSubmit) form.requestSubmit(); else doSave();
     });
+
+    const doSave = async e => {
+      if (e) e.preventDefault();
+      if (composing) return;
+      press(save);
+      const text = input.value.replace(/\s+/g, ' ').trim().slice(0, 140);
+      if (!text) { if (S.note !== 'saved') setNote('empty'); input.focus({ preventScroll: true }); return; }   // right after a save, an empty Save keeps "Saved."; otherwise it asks for words. Nothing else stops
+      const my = begin();
+      Object.assign(S, { goal: 'rest', chip: null, to: 'top', lastSave: true, busy: true });
+      S.notes.unshift(text);                                      // kept at once: a newer action cannot lose it
+      S.pressed.add('save'); coral(); setLabel('rest');
+      input.value = ''; fit(); setNote('saved'); setLine('save');
+      if (!(await roll(0, 500, my))) return;
+      // the line is written on top: the rows slide down one row and the new line fades in
+      syncMine();
+      const first = $('.r.mine', list); if (first) first.classList.add('new');
+      q3.hidden = false; if (!q3.dataset.seen) { q3.dataset.seen = '1'; q3.classList.add('new'); }
+      setNote('saved'); setLine('save');
+      if (!reduced()) {
+        const h = geo.rowH, t0 = performance.now(), me = { dead: false }; anim = me;
+        await new Promise(res => { const step = now => { if (me.dead) return res(); const k = clamp((now - t0) / 240, 0, 1); place(h * (1 - WRITE(k))); if (k < 1) requestAnimationFrame(step); else { anim = null; res(); } };
+          place(h); requestAnimationFrame(step); });
+        if (my !== token) return;
+      }
+      render();
+    };
+    form.addEventListener('submit', doSave);
+
+    const toYear = async b => {
+      press(b);
+      const my = begin();
+      Object.assign(S, { goal: 'year', chip: null, to: b.dataset.to, lastSave: false, busy: false });
+      S.pressed.add('year'); coral(); setLabel('rest');
+      if (S.line === 'ans') setLine(S.notes.length ? 'save' : 'rest');
+      if (!(await roll(stopY(b.dataset.to), 600, my))) return;
+      render();
+    };
+
+    const restart = async () => {
+      press(again);
+      const my = ++token;
+      stopRoll(); say('', my);
+      Object.assign(S, { goal: 'rest', chip: null, to: 'top', notes: [], lastSave: false, busy: false });
+      S.pressed.clear();
+      syncMine(); input.value = ''; fit(); setNote('where'); setLine('rest'); setLabel('rest');
+      q3.hidden = true; delete q3.dataset.seen; q3.classList.remove('new');
+      light('none'); showA(null); chipOn(0);
+      if (resetHook) resetHook();
+      coral();
+      q1.focus({ preventScroll: true });
+      if (!(await roll(0, 400, my))) return;
+      render();
+    };
+
+    // the mark 1 is a link to its source: the lit row takes the focus
+    row23.addEventListener('blur', () => row23.classList.remove('to'));
+    src.addEventListener('click', e => {
+      e.preventDefault();
+      if (S.lit !== 'n2023') return;
+      row23.classList.add('to'); row23.focus({ preventScroll: true });   // the ring shows for a tap or a click too, not only for keys
+      const r = row23.getBoundingClientRect(), bar = ($('header.bar') || { getBoundingClientRect: () => ({ bottom: 0 }) }).getBoundingClientRect().bottom;
+      if (r.top < bar || r.bottom > innerHeight) window.scrollBy({ top: r.top - bar - 80, behavior: reduced() ? 'auto' : 'smooth' });
+    });
+
+    q1.addEventListener('click', ask1);
+    q2.addEventListener('click', ask2);
+    q3.addEventListener('click', ask3);
+    yrs.forEach(b => b.addEventListener('click', () => toYear(b)));
+    again.addEventListener('click', restart);
+
+    /* ---------- size changes keep the state: a turned phone, a resized window, larger text ---------- */
+    const relayout = () => {
+      ++token;
+      if (S.goal === 'rest' && S.lastSave) { setNote('saved'); setLine('save'); }
+      layout(); render();
+    };
+    let rz = 0, lw = innerWidth, lh = innerHeight;
+    addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => {
+      if (innerWidth === lw && Math.abs(innerHeight - lh) < 100) return;   // a phone's browser bar showing or hiding is not a new layout
+      lw = innerWidth; lh = innerHeight; relayout();
+    }, 140); });
+    if ('ResizeObserver' in window) {
+      let roT = 0, sizes = '';
+      const watch = [$('.q'), $('.one'), $('.st-label'), q1, $('.r-x', list)].filter(Boolean);
+      const ro = new ResizeObserver(() => { clearTimeout(roT); roT = setTimeout(() => {
+        const k = watch.map(e => e.offsetHeight).join(','); if (k === sizes) return;
+        const first = !sizes; sizes = k; if (first) return;
+        relayout();
+      }, 120); });
+      watch.forEach(e => ro.observe(e));
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!S.busy) { layout(); render(); } });
+
+    layout(); render();
+    // a read-only view for the automated checks
+    window.__lo = {
+      get S() { return { goal: S.goal, chip: S.chip, lit: S.lit, to: S.to, notes: S.notes.slice(), pressed: [...S.pressed], line: S.line, note: S.note, label: S.label, busy: S.busy, lastSave: S.lastSave }; },
+      get y() { return y; }, get token() { return token; }, get rolling() { return !!anim; }, geo: () => ({ winH: geo.winH, rowH: geo.rowH, fillH: geo.fillH, phone: geo.phone, run: geo.run, fade: !!geo.fade }),
+      stopY, today: () => TODAY.getFullYear() + '-' + String(TODAY.getMonth() + 1).padStart(2, '0') + '-' + String(TODAY.getDate()).padStart(2, '0'), age23: AGE23, monthAtTop: () => monthOf(dateOfRow(rowAt(y))), coral: () => (next() || {}).id || null
+    };
+    return {
+      onReset(f) { resetHook = f; },
+      start() {
+        layout(); render();
+        // the paper waits for the site's light, so its first frame already has it; never longer than 900 ms
+        const t0 = performance.now(), noLight = matchMedia('(prefers-reduced-transparency: reduce)').matches;
+        const look = () => {
+          const l = document.getElementById('light');
+          if (noLight || (l && l.classList.contains('on')) || performance.now() - t0 > 900) D.classList.add('lo-lit'); else requestAnimationFrame(look);
+        };
+        look();
+      }
+    };
   }
-  q1.addEventListener('click', () => askOne(false));
 
-  q2.addEventListener('click', async () => {
-    asked = true;
-    const id = beginAsk(q2);
-    await rollTo(maxY(), 900, id);
-    if (id !== run) return;
-    await wait(120);
-    if (id !== run) return;
-    await rollTo(0, 650, id);
-    if (id !== run) return;
-    list.classList.remove('dim');
-    lk.textContent = 'Not in my notes';
-    ans.innerHTML = `<p class="a1 fade">Your notes don’t cover this.</p>`;
-  });
-
-  // The first question answers itself once: at once, still, under reduced motion; otherwise when the section is half in view.
-  const askSec = $('#ask');
-  if (reduced()) askOne(true);
-  else if (askSec && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => {
-      if (es.some(e => e.isIntersecting)) { io.disconnect(); if (!asked) askOne(true); }
-    }, { threshold: 0.5 });
-    io.observe(askSec);
-  }
-
-  // Saving: the reader's line becomes today's note at the top. It stays in this page.
-  input.addEventListener('focus', () => nb.classList.remove('asking'));
-  $('#nb-cap').addEventListener('submit', e => {
-    e.preventDefault();
-    const t = input.value.trim();
-    said.classList.remove('ok');
-    if (!t) { said.textContent = 'Type something first, then press Save.'; input.focus(); return; }
-    run++;
-    forced = true; apply(0);
-    target.classList.remove('hit'); list.classList.remove('dim'); nb.classList.remove('asking');
-    lk.textContent = 'Notebook, newest first';
-    rollTo(0, 500, run);
-    const row = mineT.closest('.e');
-    mineT.textContent = t; mineT.classList.remove('empty');
-    row.classList.remove('new'); void row.offsetWidth; row.classList.add('new');
-    said.textContent = 'Saved.'; said.classList.add('ok');
-    input.value = '';
-  });
-
-  /* ---- the day sheet: one press shows an earlier day ---- */
-  const btn = $('#sh-btn'), body = $('.sh-body'), dayName = $('#sh-day');
-  if (btn) {
-    let past = false;
+  /* ---------- the day sheet ---------- */
+  function day() {
+    const sh = $('#dsheet'), btn = $('#ds-btn'); if (!sh || !btn) return null;
+    const LINES = {}; $$('#day-say > p').forEach(p => { LINES[p.dataset.k] = p; });
+    const tds = $$('.ds-todo [data-day="today"] .td', sh), rts = $$('.ds-rout [data-day="today"] .rt', sh), past = $$('.ds-rout [data-day="past"] .rt', sh);
+    const WORD = { done: 'done', missed: 'missed', none: 'not reported' }, NEXT = { done: 'missed', missed: 'none', none: 'done' };
+    const START = ['done', 'none', 'none'];
+    const D2 = { day: 'today', todo: [false, false], rout: START.slice(), line: null };
+    let tok = 0;
+    const setLine = k => { D2.line = k; Object.keys(LINES).forEach(n => LINES[n].classList.toggle('on', n === k)); };
+    const draw = () => {
+      sh.dataset.day = D2.day; sh.classList.remove('swap');
+      tds.forEach((b, i) => b.setAttribute('aria-pressed', D2.todo[i] ? 'true' : 'false'));
+      rts.forEach((b, i) => { b.dataset.s = D2.rout[i]; $('.rw', b).textContent = WORD[D2.rout[i]]; b.setAttribute('aria-label', $('.rn', b).textContent + ': ' + WORD[D2.rout[i]] + '. Press to change.'); });
+      // that day keeps what it said; beside it, today's mark where the two differ
+      past.forEach((li, i) => { const w = $('.was', li); w.textContent = D2.rout[i] !== li.dataset.s ? 'Today: ' + WORD[D2.rout[i]] : ''; });
+    };
+    tds.forEach((b, i) => b.addEventListener('click', () => { if (D2.day !== 'today') return; D2.todo[i] = !D2.todo[i]; draw(); }));
+    rts.forEach((b, i) => b.addEventListener('click', () => { if (D2.day !== 'today') return; D2.rout[i] = NEXT[D2.rout[i]]; draw(); setLine('routine'); }));
     btn.addEventListener('click', () => {
-      past = !past;
-      const swap = () => {
-        $$('[data-day]', body).forEach(el => { el.hidden = el.dataset.day !== (past ? 'past' : 'today'); });
-        dayName.textContent = past ? '12 Jul 2026' : 'Today';
-        btn.textContent = past ? 'Back to today' : 'Go back to 12 Jul 2026';
-        body.classList.remove('swap');
-      };
-      body.classList.add('swap');
-      setTimeout(swap, 180);
+      press(btn); btn.dataset.done = '1'; dispatchEvent(new Event('lo-coral'));
+      const go = D2.day === 'today' ? 'past' : 'today', my = ++tok;
+      D2.day = go;                                                  // the state changes now; the sheet shows it after 180 ms
+      sh.classList.add('swap');
+      setTimeout(() => {
+        if (my !== tok) return;
+        draw(); if (go === 'past') setLine('back');
+      }, reduced() ? 90 : 180);
     });
+    draw();
+    return { reset() { tok++; D2.day = 'today'; D2.todo = [false, false]; D2.rout = START.slice(); setLine(null); delete btn.dataset.done; draw(); dispatchEvent(new Event('lo-coral')); },
+      get state() { return { day: D2.day, todo: D2.todo.slice(), rout: D2.rout.slice(), line: D2.line }; } };
   }
 
+  /* ---------- coral below the first screen: only the top-most control in view not yet pressed, and only when the stage shows none ---------- */
+  function coralBelow() {
+    const list = [$('#ds-btn'), $('.lo-end .cta')].filter(Boolean), hero = $$('#q1, #q2, #q3, #save');
+    if (!list.length || !('IntersectionObserver' in window)) { const b = $('#ds-btn'); if (b) b.classList.add('on'); return; }
+    const seen = new Map();
+    const pick = () => {
+      let top = null;
+      if (!hero.some(b => b.classList.contains('on') && seen.get(b))) top = list.find(el => el.dataset.done !== '1' && seen.get(el)) || null;
+      list.forEach(el => el.classList.toggle('on', el === top));
+    };
+    const io = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target, e.isIntersecting)); pick(); });
+    hero.concat(list).forEach(el => io.observe(el));
+    addEventListener('lo-coral', pick);
+    $('.lo-end .cta').addEventListener('click', e => { e.currentTarget.dataset.done = '1'; });
+    D.classList.add('lo-coral');
+  }
 })();
