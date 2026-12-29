@@ -81,6 +81,24 @@
     const LINES = {}; $$('#say > div').forEach(d => { LINES[d.dataset.k] = d; });
     if (!stage || !mac || !sw || !thread || !send) return null;
 
+    /* on phones the block under the stage is as tall as the line on show. It grows smoothly, and a line that comes
+       while the visitor reads further down waits until the block is back on screen, so the text being read never moves */
+    const say = $('#say'), PHONE = matchMedia('(max-width: 759px)');
+    let shown = null, sayA = null;
+    const showLine = () => {
+      if (S.line === shown) return;
+      const first = shown === null, ph = PHONE.matches && !!say;
+      if (ph && !first && say.getBoundingClientRect().top < 0) return;
+      const h0 = ph ? say.offsetHeight : 0;
+      if (sayA) { sayA.cancel(); sayA = null; }
+      shown = S.line;
+      Object.keys(LINES).forEach(k => LINES[k].classList.toggle('on', k === shown));
+      if (!ph || first || RM.matches || !say.animate) return;
+      const h1 = say.offsetHeight;
+      if (h1 !== h0) sayA = say.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 220, easing: 'cubic-bezier(.23,1,.32,1)' });
+    };
+    addEventListener('scroll', () => { if (S && S.line !== shown) showLine(); }, { passive: true });
+
     const WAVE = '<svg viewBox="0 0 46 14" aria-hidden="true"><g fill="currentColor"><rect x="0" y="5" width="2" height="4" rx="1"/><rect x="5" y="3" width="2" height="8" rx="1"/><rect x="10" y="1" width="2" height="12" rx="1"/><rect x="15" y="4" width="2" height="6" rx="1"/><rect x="20" y="2" width="2" height="10" rx="1"/><rect x="25" y="5" width="2" height="4" rx="1"/><rect x="30" y="3" width="2" height="8" rx="1"/><rect x="35" y="5" width="2" height="4" rx="1"/><rect x="40" y="6" width="2" height="2" rx="1"/></g></svg>';
     const TASKS = [
       { key: 'apple', text: 'Pull four quarters of revenue for Apple.' },
@@ -409,7 +427,7 @@
       [send, pill, finishB, sw].forEach(el => el.classList.toggle('on', el === c));
       if (c !== lastCoral) { lastCoral = c; dispatchEvent(new Event('ag-coral')); }
       again.hidden = !S.touched;
-      Object.keys(LINES).forEach(k => LINES[k].classList.toggle('on', k === S.line));
+      showLine();
       $$('button.b', thread).forEach(b => b.setAttribute('aria-disabled', idle() ? 'false' : 'true'));
       if (window.__agHook) window.__agHook(S);
     }
