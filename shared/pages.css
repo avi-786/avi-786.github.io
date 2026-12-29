@@ -2105,3 +2105,16 @@ html.m64-vt::view-transition-old(m64-hand), html.m64-vt::view-transition-new(m64
 @keyframes m64-i-sheet { from { transform: translateY(40px); } }
 @keyframes m64-hold { from { opacity: 1; } to { opacity: 1; } }
 @keyframes m64-wait { from { opacity: 0; } to { opacity: 0; } }
+/* the way in: the tapped sheet grows into the page's own sheet, and folds back on Back */
+html.ph-vt::view-transition-group(ph-sheet) { animation-duration: 460ms; animation-timing-function: cubic-bezier(.32,.72,0,1); z-index: 2; }
+html.ph-vt::view-transition-image-pair(ph-sheet) { overflow: clip; border-radius: 8px; background: #F4EDE0; }
+html.ph-vt::view-transition-old(ph-sheet), html.ph-vt::view-transition-new(ph-sheet) { height: auto; width: 100%; mix-blend-mode: normal; }
+html.ph-vt::view-transition-old(ph-sheet) { animation: m64-o-fade 160ms linear both; }
+html.ph-vt::view-transition-new(ph-sheet) { animation: m64-i-fade 260ms linear 140ms both; }
+/* an app's icon and name go to the top of its page, and come back */
+html.ph-vt::view-transition-group(ph-ic), html.ph-vt::view-transition-group(ph-nm) { animation-duration: 440ms; animation-timing-function: cubic-bezier(.32,.72,0,1); z-index: 4; }
+html.ph-vt::view-transition-old(ph-ic), html.ph-vt::view-transition-old(ph-nm) { animation: none; opacity: 0; }
+html.ph-vt::view-transition-new(ph-ic), html.ph-vt::view-transition-new(ph-nm) { animation: none; opacity: 1; mix-blend-mode: normal; }
+html.ph-vt::view-transition-old(ph-ic):only-child, html.ph-vt::view-transition-old(ph-nm):only-child { animation: m64-o-fade 110ms linear both; }
+html.ph-vt::view-transition-new(ph-ic):only-child, html.ph-vt::view-transition-new(ph-nm):only-child { animation: m64-i-fade 220ms linear 90ms both; }
+html.ph .tools-part .tools[hidden] { display: none !important; }

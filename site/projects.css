@@ -108,3 +108,60 @@
   .pj-js .pj-sr { display: block; margin-top: 2px; }
   .pj-js .pj-sw::after { content: none; }
 }
+.ph-dock { display: grid; grid-template-columns: repeat(4, 1fr); margin: 20px -8px 0; }
+.ph-dock button { --a: 0; display: grid; justify-items: center; gap: 8px; padding: 4px 0 12px; border: 0; background: none; color: var(--text-1); font: inherit; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.ph-dock .ic { width: 60px; height: 60px; border-radius: 14px; overflow: hidden; transform: scale(calc(.82 + .18 * var(--a))); box-shadow: 0 6px 18px rgba(3,7,18,calc(.5 * var(--a))); }
+.ph-dock .ic > *, .ph-app .ic > * { display: block; width: 100%; height: 100%; }
+.ph-dock .n { position: relative; font-size: 15px; line-height: 20px; }
+.ph-dock .n::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 2px; border-radius: 2px; background: #F4EDE0; transform: scaleX(var(--a)); }
+.ph-dock button:active .ic { transform: scale(.88); }
+.ph-track { display: flex; align-items: stretch; gap: 10px; margin: 10px calc(var(--pad-x) * -1) 0; padding: 4px 24px 8px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.ph-track::-webkit-scrollbar { display: none; }
+.ph-app { flex: 0 0 calc(100% - 22px); min-width: 0; display: flex; flex-direction: column; scroll-snap-align: center; scroll-snap-stop: always; border-radius: 22px; padding: 18px 18px 18px; border: 1px solid rgba(244,237,224,.2); background: linear-gradient(170deg, var(--g1), rgba(11,20,40,.86) 62%); }
+.ph-app[data-k="verbatim"] { --g1: #1D3C6E; --app: #4F9BFF; } .ph-app[data-k="agentos"] { --g1: #3B3550; --app: #F4EDE0; } .ph-app[data-k="lifeos"] { --g1: #343840; --app: #CB7B47; } .ph-app[data-k="hora"] { --g1: #4F2A1D; --app: #EA7D45; }
+.ph-app header { display: flex; align-items: center; gap: 12px; }
+.ph-app .ic { flex: none; width: 44px; height: 44px; border-radius: 10px; overflow: hidden; }
+.ph-app h3 { margin: 0; font-size: 21px; font-weight: 500; line-height: 24px; letter-spacing: -.015em; }
+.ph-app .what { font-size: 15px; line-height: 20px; color: var(--text-2); }
+.ph-app .q { margin-top: 14px; font-size: 20px; font-weight: 300; line-height: 25px; letter-spacing: -.015em; text-wrap: balance; min-height: 50px; }
+.ph-app .say { margin-top: 12px; font-size: 17px; line-height: 24px; color: var(--text-2); }
+.ph-app footer { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 14px; }
+.ph-app footer > * { box-sizing: border-box; margin: 0; padding: 0 14px; white-space: nowrap; display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 500; text-decoration: none; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: transform 120ms var(--ease-out); }
+.ph-app footer > *:active { transform: scale(.97); }
+.ph-app .open { flex: 1; background: #F4EDE0; color: #14213D; }
+/* the film: the picture edge to edge in the card, and the player's bar under it */
+.ph-app { max-width: 420px; }
+.ph-app .pj-film { position: relative; flex: none; width: auto; aspect-ratio: 16 / 9; margin: 12px -18px 0; border-radius: 0; overflow: hidden; background: #0E182E; cursor: pointer; touch-action: pan-x pan-y; -webkit-tap-highlight-color: transparent; }
+.ph-app .pj-film video { display: block; width: 100%; height: 100%; object-fit: cover; background: #0E182E; }
+.fp-big { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; background: #F4EDE0; color: #14213D; display: grid; place-items: center; box-shadow: 0 6px 20px rgba(3,7,18,.45); transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out); pointer-events: none; }
+.fp-big svg { width: 32px; height: 32px; fill: currentColor; } .pj-film.on .fp-big { opacity: 0; transform: scale(.9); } .pj-film:active .fp-big { transform: scale(.94); }
+.fp { display: flex; align-items: center; height: 44px; margin: 0 -18px; padding: 0 6px; background: #090E1A; border-bottom: 1px solid rgba(244,237,224,.12); color: #F4EDE0; font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
+.fp button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; background: none; color: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.fp button svg { width: 24px; height: 24px; fill: currentColor; transition: transform 120ms var(--ease-out); } .fp button:active svg { transform: scale(.86); }
+.fp .fp-now, .fp .fp-len { flex: none; width: 32px; margin: 0; font-size: 14px; line-height: 20px; } .fp .fp-len { text-align: right; color: var(--text-2); }
+.fp-s { --p: 0; position: relative; flex: 1; min-width: 0; height: 44px; margin: 0 2px; touch-action: none; cursor: pointer; }
+.fp-s::before, .fp-s i { content: ""; position: absolute; left: 8px; right: 8px; top: 20px; height: 4px; border-radius: 2px; background: rgba(244,237,224,.28); }
+.fp-s i { background: var(--coral-500, #FF6B5B); transform: scaleX(var(--p)); transform-origin: 0 50%; }
+.fp-s b { position: absolute; left: calc(8px + (100% - 16px) * var(--p)); top: 22px; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #F4EDE0; transition: transform 120ms var(--ease-out); } .fp.held .fp-s b { transform: scale(1.35); }
+.fp :is(button, .fp-s):focus-visible { outline: 2px solid #F4EDE0; outline-offset: -4px; border-radius: 8px; }
+.fp.wait .fp-p svg { animation: fp-wait 900ms ease-in-out infinite alternate; } @keyframes fp-wait { to { opacity: .3; } }
+.fp.bad .fp-s { opacity: .4; }
+@media (max-width: 384px) { .ph-app footer > * { font-size: 16px; } .ph-app .what { font-size: 14px; } .ph-app .q { font-size: 18px; line-height: 23px; min-height: 46px; } }
+html.ph .hello.room { margin-top: 0; }
+
+
+/* the Projects page: the same cards with the film in each (src/p68-projects.js; html.ph-pj is set in the page's head) */
+html.ph-pj:not(.ph-on) :is(.pj-h, .pj-p) { visibility: hidden; }
+html.ph-pj .pj { max-width: none; padding-top: calc(var(--bar-h) + 8px); overflow: clip; }
+html.ph-pj .pj .pj-head { padding: 0; } html.ph-pj .pj-head h1 { margin: 0; font-size: 26px; line-height: 30px; letter-spacing: -.02em; }
+html.ph-pj .ph-dock { margin-top: 8px; max-width: 420px; } html.ph-pj .ph-dock .ic { width: 52px; height: 52px; border-radius: 12px; } html.ph-pj .ph-dock button { gap: 5px; padding: 2px 0 10px; } html.ph-pj .ph-track { margin-top: 4px; padding-top: 2px; }
+.ph-app.film { padding: 12px 18px; } .ph-app.film header .ic { width: 42px; height: 42px; } .ph-app.film h2 { margin: 0; font-size: 21px; font-weight: 500; line-height: 24px; letter-spacing: -.015em; color: var(--text-1); }
+.ph-app.film p { margin-bottom: 0; } .ph-app.film .what { margin-top: 0; }
+.ph-app.film .pj-film { margin-top: 10px; }
+.ph-app.film .res { margin-top: 10px; font-size: 15px; line-height: 20px; color: var(--text-2); } .ph-app.film .res b { font-weight: 500; color: var(--text-1); }
+.ph-app.film .say { margin-top: 6px; max-width: none; }
+.ph-app.film .q { margin-top: 8px; } .ph-app.film footer { padding-top: 10px; } .ph-app.film footer > * { height: 46px; }
+@media (max-width: 384px) { .ph-app.film .q { font-size: 18px; line-height: 23px; min-height: 46px; } .ph-app.film .what { font-size: 14px; } .ph-app.film .say { font-size: 16px; line-height: 22px; } .ph-app.film header { gap: 10px; } }
+html.ph-pj .tp-end { margin-top: 24px; }
+
+

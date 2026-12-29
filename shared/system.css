@@ -484,3 +484,30 @@ html.vb-ready .rv.rv { transition: none; }
 @media (prefers-reduced-motion: reduce) {
   .m64 :is(.slip .btn, .end .btn, .menu-btn, .pj-open, .pj-play):is(.is-press, .is-going), .m64 .ix13-row.is-going .ar { transform: none; }
 }
+/* the app pages: its icon beside its name, and the four icons at the end (shared/system.css) */
+.ph-h1 .ic, .ph-end { display: none; }
+@media (max-width: 759px) {
+  .ph-h1.ph-h1 { display: flex; align-items: center; gap: 12px; font-size: 21px; margin-bottom: 8px; }
+  .ph-h1 .ic { display: block; flex: none; width: 40px; height: 40px; border-radius: 10px; overflow: hidden; }
+  .ph-h1 .ic > *, .ph-end .ic > * { display: block; width: 100%; height: 100%; }
+  .ph-end { display: grid; grid-template-columns: repeat(4, 1fr); margin: 20px -8px 12px; }
+  nav:has(> .ph-end) { display: flex; flex-direction: column; } nav:has(> .ph-end) p:has(> .next-a) { display: none; } .ph-end { order: 1; } nav:has(> .ph-end) p:last-of-type { order: 2; }
+  .ph-end > * { display: grid; justify-items: center; gap: 6px; padding: 4px 0 12px; color: var(--text-1); text-decoration: none; font-size: 15px; line-height: 20px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .ph-end .ic { width: 60px; height: 60px; border-radius: 14px; overflow: hidden; transform: scale(.82); transition: transform 120ms cubic-bezier(.23,1,.32,1); }
+  .ph-end .nx .ic { transform: none; } .ph-end a:active .ic { transform: scale(.76); }
+  .ph-end .me { opacity: .62; }
+  .ph-end a:focus-visible { outline: 2px solid var(--cream-100); outline-offset: 2px; border-radius: 12px; }
+}
+/* the way in: the tapped sheet grows into the page's own sheet, and folds back on Back */
+html.ph-vt::view-transition-group(ph-sheet) { animation-duration: 460ms; animation-timing-function: cubic-bezier(.32,.72,0,1); z-index: 2; }
+html.ph-vt::view-transition-image-pair(ph-sheet) { overflow: clip; border-radius: 8px; background: #F4EDE0; }
+html.ph-vt::view-transition-old(ph-sheet), html.ph-vt::view-transition-new(ph-sheet) { height: auto; width: 100%; mix-blend-mode: normal; }
+html.ph-vt::view-transition-old(ph-sheet) { animation: m64-o-fade 160ms linear both; }
+html.ph-vt::view-transition-new(ph-sheet) { animation: m64-i-fade 260ms linear 140ms both; }
+/* an app's icon and name go to the top of its page, and come back */
+html.ph-vt::view-transition-group(ph-ic), html.ph-vt::view-transition-group(ph-nm) { animation-duration: 440ms; animation-timing-function: cubic-bezier(.32,.72,0,1); z-index: 4; }
+html.ph-vt::view-transition-old(ph-ic), html.ph-vt::view-transition-old(ph-nm) { animation: none; opacity: 0; }
+html.ph-vt::view-transition-new(ph-ic), html.ph-vt::view-transition-new(ph-nm) { animation: none; opacity: 1; mix-blend-mode: normal; }
+html.ph-vt::view-transition-old(ph-ic):only-child, html.ph-vt::view-transition-old(ph-nm):only-child { animation: m64-o-fade 110ms linear both; }
+html.ph-vt::view-transition-new(ph-ic):only-child, html.ph-vt::view-transition-new(ph-nm):only-child { animation: m64-i-fade 220ms linear 90ms both; }
+html.ph .tools-part .tools[hidden] { display: none !important; }
