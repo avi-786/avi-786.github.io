@@ -2118,3 +2118,8 @@ html.ph-vt::view-transition-new(ph-ic), html.ph-vt::view-transition-new(ph-nm) {
 html.ph-vt::view-transition-old(ph-ic):only-child, html.ph-vt::view-transition-old(ph-nm):only-child { animation: m64-o-fade 110ms linear both; }
 html.ph-vt::view-transition-new(ph-ic):only-child, html.ph-vt::view-transition-new(ph-nm):only-child { animation: m64-i-fade 220ms linear 90ms both; }
 html.ph .tools-part .tools[hidden] { display: none !important; }
+/* dk-line */
+@media (min-width: 1100px) {   /* Investing: when each piece was done, as one line across the page */
+  .iv .iv-grid + .trail { max-width: none; margin: 64px 0 0; } .iv-grid + .trail ol { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px; } .iv-grid + .trail ol::before { left: 0; right: 0; top: 7px; bottom: auto; width: auto; height: 1px; }
+  .iv-grid + .trail li { padding: 28px 0 0; } .iv-grid + .trail .dot { left: 0; top: 2px; } .iv-grid + .trail .what { margin-top: 3px; text-wrap: pretty; }
+}

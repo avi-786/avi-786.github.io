@@ -183,3 +183,19 @@ html.ph-pj .ph-dock { margin-top: 8px; max-width: 420px; } html.ph-pj .ph-dock .
 html.ph-pj .tp-end { margin-top: 24px; }
 
 
+/* dk-pages */
+.dk-pi { display: none; }
+@media (min-width: 1100px) {
+  .ph-h1.ph-h1 { display: flex; align-items: center; gap: 14px; }
+  .ph-h1 .ic { display: block; flex: none; width: 52px; height: 52px; border-radius: 12px; overflow: hidden; } .ph-h1 .ic > *, .ph-end .ic > *, .dk-pi > * { display: block; width: 100%; height: 100%; }
+  .ph-end { display: flex; gap: 22px; margin: 22px 0 8px -14px; } nav:has(> .ph-end) { display: flex; flex-direction: column; align-items: flex-start; } nav:has(> .ph-end) p:has(> .next-a) { display: none; } .ph-end { order: 1; } nav:has(> .ph-end) p:last-of-type { order: 2; }
+  .ph-end > * { display: grid; justify-items: center; gap: 8px; width: 92px; padding: 6px 0; color: var(--text-2); text-decoration: none; font-size: 15px; line-height: 20px; }
+  .ph-end .ic { width: 60px; height: 60px; border-radius: 14px; overflow: hidden; transform-origin: 50% 100%; transition: transform 200ms cubic-bezier(.23,1,.32,1), box-shadow 200ms ease; }
+  .ph-end .nx { color: var(--text-1); } .ph-end .nx .ic { transform: scale(1.16); } .ph-end .me .ic { opacity: .45; }
+  .ph-end a:active .ic { transform: scale(.97); } .ph-end a:focus-visible { outline: 2px solid #F4EDE0; outline-offset: 2px; border-radius: 12px; }
+  .pj-js .pj-q:has(> .dk-pi) { position: relative; padding-left: 78px; } .pj-js .pj-q:has(> .dk-pi) .pj-ask { font-size: clamp(20px, 1.6vw, 23px); line-height: 1.28; }
+  .pj-js .pj-q > .dk-pi { display: block; position: absolute; left: 18px; top: 10px; width: 46px; height: 46px; border-radius: 12px; overflow: hidden; transform-origin: 50% 100%; transition: transform 200ms cubic-bezier(.23,1,.32,1), opacity 200ms ease; } .pj-js .pj-q[aria-expanded="false"] > .dk-pi { opacity: .7; transform: scale(.9); }
+}
+@media (min-width: 1100px) and (hover: hover) and (pointer: fine) { .pj-js .pj-q[aria-expanded="false"]:hover > .dk-pi { opacity: 1; transform: none; } .ph-end a:hover { color: var(--text-1); } .ph-end a:hover .ic { transform: translateY(-6px) scale(1.16); box-shadow: 0 12px 20px -8px rgba(2,6,18,.8); } }
+@media (prefers-reduced-motion: reduce) { .ph-end .ic { transition: none; } .ph-end a:hover .ic { transform: none; } }
+/* dk-pages ends */
